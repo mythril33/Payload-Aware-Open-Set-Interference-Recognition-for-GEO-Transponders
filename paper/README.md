@@ -9,6 +9,10 @@ reproducibility / comparative-methods paper: no new recognizer, no measured GEO
 data, negative results kept.
 
 Download the [editable Word paper](geo_cnn_paper.docx) or [PDF](geo_cnn_paper.pdf).
+A condensed version of at most eight A4 pages is [geo_cnn_short.docx](geo_cnn_short.docx)
+(text source `geo_cnn_short.src.md`, built by `paper/build_geo_cnn_short.sh`). It adds no
+result: `check_geo_cnn_short.py` requires every number in it to occur in the full
+manuscript, and the build fails if the LibreOffice rendering exceeds eight pages.
 
 | File | Role |
 |---|---|

@@ -1,6 +1,8 @@
 """Assemble paper/geo_cnn_paper.md from its text source and the generated tables.
 
     python paper/assemble_geo_cnn.py [--check]
+    python paper/assemble_geo_cnn.py --source paper/geo_cnn_short.src.md \
+        --out paper/geo_cnn_short.md [--check]
 
 The text source (`geo_cnn_paper.src.md`) holds the prose and one `@@KEY@@`
 marker per generated table.  Every marker is replaced by the table with that
@@ -67,13 +69,15 @@ def assemble(source: Path = SOURCE, sources=SOURCES) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--source", type=Path, default=SOURCE, help="text source with @@KEY@@ markers")
+    parser.add_argument("--out", type=Path, default=HERE / "geo_cnn_paper.md", help="assembled manuscript")
     args = parser.parse_args()
-    text = assemble()
-    target = HERE / "geo_cnn_paper.md"
+    text = assemble(args.source)
+    target = args.out
     if args.check:
         if not target.exists() or target.read_text(encoding="utf-8") != text:
-            sys.exit("geo_cnn_paper.md is not the assembly of geo_cnn_paper.src.md and the generated tables")
-        print("geo_cnn_paper.md matches its source and the generated tables")
+            sys.exit(f"{target.name} is not the assembly of {args.source.name} and the generated tables")
+        print(f"{target.name} matches its source and the generated tables")
         return
     target.write_text(text, encoding="utf-8")
     print(f"wrote {target} ({len(text.split())} words)")
