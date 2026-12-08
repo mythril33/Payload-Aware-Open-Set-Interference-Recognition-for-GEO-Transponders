@@ -23,11 +23,12 @@ def posthoc(results: Path) -> dict:
     labels = summary["known_labels"]
     bins = cfg["c_over_i_bins_db"]
     out = {"status": "post hoc, descriptive, not pre-declared", "protocol": cfg["protocol"],
-           "cw_recall_by_c_over_i": {}, "recall_under_plan_shift": {}}
+           "cw_recall_by_c_over_i": {}, "recall_under_plan_shift": {}, "clean_assigned_under_plan_shift": {}}
     cw = labels.index("cw")
     for arm in cfg["arms"]:
         rows = {}
         shifts = {}
+        clean = {}
         for seed in cfg["training_seeds"]:
             t = np.load(results / "scores" / f"{arm}-s{seed}.npz")
             y, pred, level = t["test_id__y"], t["test_id__pred"], t["test_id__c_over_i_db"]
@@ -40,9 +41,13 @@ def posthoc(results: Path) -> dict:
                 shifted = t[key]
                 for c, label in enumerate(labels):
                     shifts.setdefault(name, {}).setdefault(label, []).append(float(np.mean(shifted[y == c] == c)))
+                clean[name] = clean.get(name, 0) + np.bincount(shifted[y == labels.index("clean")], minlength=len(labels))
         for entry in rows.values():
             entry["recall_seed_mean"] = float(np.mean(entry["correct_by_seed"]) / entry["n"]) if entry["n"] else None
         out["cw_recall_by_c_over_i"][arm] = rows
+        if clean:
+            out["clean_assigned_under_plan_shift"][arm] = {
+                name: {label: float(v[c] / v.sum()) for c, label in enumerate(labels)} for name, v in clean.items()}
         if shifts:
             out["recall_under_plan_shift"][arm] = {name: {label: float(np.mean(v)) for label, v in per.items()}
                                                    for name, per in shifts.items()}
@@ -55,7 +60,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     out = posthoc(args.results)
     (args.results / "posthoc.json").write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
-    for arm in ("A40", "A320", "M320", "N320"):
+    for arm in out["cw_recall_by_c_over_i"]:
         print(arm, {k: (v["n"], round(v["recall_seed_mean"], 3)) for k, v in out["cw_recall_by_c_over_i"][arm].items()})
     for arm, block in out["recall_under_plan_shift"].items():
         if arm in ("A320", "M320"):

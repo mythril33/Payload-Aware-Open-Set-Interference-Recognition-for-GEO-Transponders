@@ -37,6 +37,30 @@ def _report(labels, y, pred) -> dict:
     return {"n": int(len(y)), "accuracy": float(np.mean(pred == y)), "macro_f1": float(np.mean(f1)), "recall": recall}
 
 
+def spike_statistic(cfg, run: Path) -> dict:
+    """Hand-written narrowband statistic on the validation groups: is a CW tone visible in the spectrogram at all?
+
+    Statistic: largest excess of the time-averaged spectrum over its 9-bin running median, inner 320 bins.
+    AUROC of CW (positive) against clean; no model and no fitted parameter.
+    """
+    from scipy.ndimage import median_filter
+    from . import data as gd, stats
+    val = gd.load(run / "data", "known_val")
+    family = np.asarray(val["family"])
+    average = 10 * np.log10((10 ** (val["spec"].astype(np.float32) / 10)).mean(1))
+    statistic = (average - median_filter(average, size=(1, 9), mode="nearest"))[:, 96:416].max(1)
+    level = np.array([R._event_level(meta)[0] for meta in val["meta"]])
+    clean, cw = statistic[family == "clean"], family == "cw"
+    bins = cfg["c_over_i_bins_db"]
+    out = {"n_clean": int(len(clean)), "n_cw": int(cw.sum()), "auroc_cw_vs_clean": stats.auroc(clean, statistic[cw]),
+           "by_c_over_i": {}}
+    for low, high in zip(bins[:-1], bins[1:]):
+        rows = cw & (level >= low) & (level < high if high < bins[-1] else level <= high)
+        out["by_c_over_i"][f"{low:g}-{high:g}"] = {"n_cw": int(rows.sum()),
+                                                  "auroc_cw_vs_clean": stats.auroc(clean, statistic[rows])}
+    return out
+
+
 def fit(run: Path, variant: str, log=print) -> None:
     from geoml.train import fit as train, save
     cfg = R.config()
@@ -65,6 +89,7 @@ def report(run: Path, out: Path) -> dict:
     cal = parts["calibration"]
     result = {"status": "post hoc development diagnostic; calibration half of validation only; no test data read",
               "protocol": cfg["protocol"], "calibration_groups": int(len(np.unique(cal["seed"]))), "variants": {}}
+    result["spike_statistic_validation"] = spike_statistic(cfg, run)
     sources = {name: [(run / "fits" / f"{name}-s{s}", None) for s in cfg["training_seeds"]]}
     for variant in VARIANTS:
         folders = [run / "devfits" / f"{variant}-s{s}" for s in cfg["training_seeds"]]
@@ -80,7 +105,8 @@ def report(run: Path, out: Path) -> dict:
                          "best_val_macro_f1": record["best_val_macro_f1"], "n_parameters": record["n_parameters"],
                          "epochs": fitted["config"]["epochs"], "width": fitted["config"]["width"]})
         result["variants"][variant] = {
-            "by_seed": rows, "accuracy_mean": float(np.mean([r["accuracy"] for r in rows])),
+            "by_seed": rows, "selection_macro_f1_mean": float(np.mean([r["best_val_macro_f1"] for r in rows])),
+            "accuracy_mean": float(np.mean([r["accuracy"] for r in rows])),
             "macro_f1_mean": float(np.mean([r["macro_f1"] for r in rows])),
             "recall_mean": {c: float(np.mean([r["recall"][c] for r in rows])) for c in labels}}
     out.write_text(json.dumps(result, indent=1, allow_nan=False) + "\n")

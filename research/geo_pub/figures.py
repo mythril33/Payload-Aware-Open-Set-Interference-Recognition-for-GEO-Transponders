@@ -71,8 +71,7 @@ def geo(summary: dict, out: Path) -> None:
     save(fig, out, "geo_pub_scores_by_family")
 
     arms = [a for a in ("A40", "A40x80", "A160", "A320") if a in mean]
-    labels = {"A40": "40 groups\n10 epochs", "A40x80": "40 groups\n80 epochs", "A160": "160 groups\n10 epochs",
-              "A320": "320 groups\n10 epochs"}
+    labels = {"A40": "40 / 10", "A40x80": "40 / 80", "A160": "160 / 10", "A320": "320 / 10"}
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7))
     for i, arm in enumerate(arms):
         entry = mean[arm]["test_id"]["accuracy"]
@@ -83,6 +82,7 @@ def geo(summary: dict, out: Path) -> None:
             dots(axes[2], i, mean[arm]["test_id"][f"{m}|pooled|unknown_rejection"], m, offset)
     for ax, label in zip(axes, ("Known-class accuracy", "Pooled AUROC", "Unknowns rejected")):
         ax.set_xticks(range(len(arms)), [labels[a] for a in arms], fontsize=6.5)
+        ax.set_xlabel("Training groups / epochs")
         ax.set_ylabel(label)
         ax.set_ylim(0, 1)
     axes[1].axhline(0.5, color="#888888", linewidth=0.8, linestyle="--")
@@ -122,7 +122,8 @@ def geo(summary: dict, out: Path) -> None:
             y = [np.mean([f["plan_shift"][s]["accuracy"] for f in fits]) for s in shifts]
             x, y = zip(*sorted(list(zip(x, y)) + [(0.0, float(np.mean([f["accuracy"] for f in fits])))]))
             axes[1].plot(x, y, marker="o", markersize=4, linewidth=1.5, color=view_colors[arm], label=label)
-    axes[0].set_xticks(range(len(classes)), [c.replace("unauthorized", "unauth.\ncarrier") for c in classes])
+    axes[0].set_xticks(range(len(classes)), [{"clean": "Clean", "cw": "CW", "unauthorized": "Unauthorized\ncarrier", "overdrive": "Overdrive"}[c]
+                                               for c in classes])
     axes[0].set_ylabel("Recall (mean of 3 fits)")
     axes[0].set_ylim(0, 1)
     legend(axes[0])
@@ -130,6 +131,39 @@ def geo(summary: dict, out: Path) -> None:
     axes[1].set_ylabel("Known-class accuracy")
     axes[1].set_ylim(0, 1)
     save(fig, out, "geo_pub_plan_input")   # lines reuse the bar colours; one legend serves both panels
+
+
+def follow_up(summary: dict, out: Path) -> None:
+    """GEO-PUB/2: the 10-epoch and 40-epoch recipes on one fresh test set."""
+    scorers = list(COLORS)
+    mean = summary["seed_mean"]
+    arms = {"A320": "10 epochs", "L320": "40 epochs"}
+    offsets = np.linspace(-0.3, 0.3, len(scorers))
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7))
+    classes = summary["known_labels"]
+    shades = {"A320": "#9aa0a6", "L320": INK}
+    for j, (arm, label) in enumerate(arms.items()):
+        fits = [summary["fits"][k]["test_id"] for k in summary["fits"] if k.rsplit("-s", 1)[0] == arm]
+        recall = [np.mean([f["recall_per_class"][c] for f in fits]) for c in classes]
+        axes[0].bar(np.arange(len(classes)) + (j - 0.5) * 0.38, recall, 0.36, color=shades[arm])
+        axes[0].text(0.02, 0.97 - 0.07 * j, f"■ {label}", color=shades[arm], transform=axes[0].transAxes,
+                     fontsize=6.5, va="top")
+        for m, offset in zip(scorers, offsets):
+            dots(axes[1], j, mean[arm]["test_id"][f"{m}|pooled|auroc"], m, offset)
+            dots(axes[2], j, mean[arm]["test_id"][f"{m}|pooled|unknown_rejection"], m, offset)
+    axes[0].set_xticks(range(len(classes)), [{"clean": "Clean", "cw": "CW", "unauthorized": "Unauth.",
+                                              "overdrive": "Overdrive"}[c] for c in classes], fontsize=6.5)
+    axes[0].set_ylabel("Recall (mean of 3 fits)")
+    axes[0].set_ylim(0, 1.18)
+    axes[0].set_yticks(np.arange(0, 1.01, 0.2))
+    for ax, label in ((axes[1], "Pooled AUROC"), (axes[2], "Unknowns rejected")):
+        ax.set_xticks(range(len(arms)), arms.values())
+        ax.set_xlim(-0.6, len(arms) - 0.4)
+        ax.set_ylabel(label)
+        ax.set_ylim(0, 1)
+    axes[1].axhline(0.5, color="#888888", linewidth=0.8, linestyle="--")
+    legend(axes[1])
+    save(fig, out, "geo_pub2_training_length")
 
 
 def float_shift(name: str) -> float:
@@ -161,12 +195,15 @@ def fiot(summary: dict, out: Path) -> None:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--geo", type=Path)
+    parser.add_argument("--geo2", type=Path)
     parser.add_argument("--fiot", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     if args.geo:
         geo(json.loads(args.geo.read_text()), args.out)
+    if args.geo2:
+        follow_up(json.loads(args.geo2.read_text()), args.out)
     if args.fiot:
         fiot(json.loads(args.fiot.read_text()), args.out)
 

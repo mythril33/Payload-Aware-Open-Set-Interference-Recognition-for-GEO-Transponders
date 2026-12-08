@@ -41,9 +41,12 @@ def spread(values, digits=3) -> str:
 
 
 def table(title, header, rows) -> str:
+    """Pipe table; the separator dash counts follow the widest cell so that pandoc sets proportional widths."""
+    rows = [[str(c) for c in row] for row in rows]
+    widths = [max(len(header[i]), *(len(row[i]) for row in rows)) + 2 for i in range(len(header))]
     lines = [f"**{title}**", "", "| " + " | ".join(header) + " |",
-             "|" + "|".join("---" if i == 0 else "---:" for i in range(len(header))) + "|"]
-    lines += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
+             "|" + "|".join("-" * w if i == 0 else "-" * (w - 1) + ":" for i, w in enumerate(widths)) + "|"]
+    lines += ["| " + " | ".join(row) + " |" for row in rows]
     return "\n".join(lines) + "\n"
 
 
@@ -58,12 +61,13 @@ def geo_tables(s: dict) -> list:
 
     first = fits(primary)[0]
     families = sorted(first["test_id"]["unknown_per_family"])
+    slash = lambda values: " / ".join(str(v) for v in values)
     out.append(table("Table G1. GEO-PUB/1 test populations (simulated; counts are observations)",
-                     ["Condition", "Groups", "Known", *[CLASS[c] for c in labels], "Unknown",
-                      *[FAMILY[f] for f in families]],
+                     ["Condition", "Groups", "Known", "Clean / CW / unauthorized / overdrive", "Unknown",
+                      "Bursts / pulsed / swept CW / wideband noise"],
                      [[CONDITION[c], first[c]["n_groups"], first[c]["n_known"],
-                       *[first[c]["known_per_class"][x] for x in labels], first[c]["n_unknown"],
-                       *[first[c]["unknown_per_family"][f] for f in families]] for c in CONDITION]))
+                       slash(first[c]["known_per_class"][x] for x in labels), first[c]["n_unknown"],
+                       slash(first[c]["unknown_per_family"][f] for f in families)] for c in CONDITION]))
 
     dev = first["development"]["partitions"]
     out.append(table("Table G2. GEO-PUB/1 development roles of the primary arm (known classes only)",
@@ -127,10 +131,17 @@ def geo_tables(s: dict) -> list:
         rows.append([CONDITION[cond], ci(b["accuracy"]), *[ci(b[f"{m}|pooled|known_acceptance"]) for m in scorers]])
     out.append(table("Table G12. Primary arm under payload shift: accuracy and known acceptance at the threshold frozen on nominal calibration data (target 0.95)",
                      ["Condition", "Accuracy", *[f"Acceptance {NAMES[m]}" for m in scorers]], rows))
-    out.append(table("Table G13. Primary arm under payload shift: pooled AUROC and unknown rejection",
-                     ["Condition", *[f"AUROC {NAMES[m]}" for m in scorers], *[f"Rejection {NAMES[m]}" for m in scorers]],
-                     [[CONDITION[c], *[ci(s["seed_mean"][primary][c][f"{m}|pooled|auroc"], 2) for m in scorers],
-                       *[ci(s["seed_mean"][primary][c][f"{m}|pooled|unknown_rejection"], 2) for m in scorers]]
+    out.append(table("Table G12b. Primary arm under payload shift: recall per known class (seed mean)",
+                     ["Condition", *[CLASS[c] for c in labels]],
+                     [[CONDITION[c], *[f"{np.mean([x[c]['recall_per_class'][k] for x in fits(primary)]):.3f}" for k in labels]]
+                      for c in CONDITION]))
+    out.append(table("Table G13a. Primary arm under payload shift: pooled AUROC",
+                     ["Condition", *[NAMES[m] for m in scorers]],
+                     [[CONDITION[c], *[ci(s["seed_mean"][primary][c][f"{m}|pooled|auroc"]) for m in scorers]]
+                      for c in CONDITION]))
+    out.append(table("Table G13b. Primary arm under payload shift: pooled unknown rejection at the frozen threshold",
+                     ["Condition", *[NAMES[m] for m in scorers]],
+                     [[CONDITION[c], *[ci(s["seed_mean"][primary][c][f"{m}|pooled|unknown_rejection"]) for m in scorers]]
                       for c in CONDITION]))
 
     for arm in (primary, "M320"):
@@ -220,13 +231,161 @@ def fiot_tables(s: dict) -> list:
     return out
 
 
+ARM2 = {"A320": "A320 (10 epochs, GEO-PUB/1 recipe)", "L320": "L320 (40 epochs)"}
+
+
+def follow_up_tables(s: dict, posthoc=None) -> list:
+    """GEO-PUB/2: two arms on one fresh in-distribution test set."""
+    arms = [a for a in ARM2 if a in s["seed_mean"]]
+    primary = s["contrasts"]["primary_arm"]
+    seeds = sorted({int(k.rsplit("-s", 1)[1]) for k in s["fits"]})
+    fits = lambda arm: [s["fits"][f"{arm}-s{seed}"]["test_id"] for seed in seeds]
+    scorers, labels = list(NAMES), s["known_labels"]
+    first = fits(primary)[0]
+    families = sorted(first["unknown_per_family"])
+    slash = lambda values: " / ".join(str(v) for v in values)
+    out = [table("Table H1. GEO-PUB/2 test population (simulated, fresh seeds; counts are observations)",
+                 ["Condition", "Groups", "Known", "Clean / CW / unauthorized / overdrive", "Unknown",
+                  "Bursts / pulsed / swept CW / wideband noise"],
+                 [["In-distribution (fresh)", first["n_groups"], first["n_known"],
+                   slash(first["known_per_class"][x] for x in labels), first["n_unknown"],
+                   slash(first["unknown_per_family"][f] for f in families)]])]
+    out.append(table("Table H2. GEO-PUB/2 known-class recognition (seed mean; accuracy with 95 % group-bootstrap interval; macro-F1 and ECE with seed range)",
+                     ["Arm", "Accuracy", "Macro-F1", "ECE", *[f"Recall {CLASS[c]}" for c in labels]],
+                     [[ARM2[arm], ci(s["seed_mean"][arm]["test_id"]["accuracy"]),
+                       spread([x["macro_f1"] for x in fits(arm)]), spread([x["ece_15_bins"] for x in fits(arm)]),
+                       *[f"{np.mean([x['recall_per_class'][c] for x in fits(arm)]):.3f}" for c in labels]] for arm in arms]))
+    rows = []
+    for arm in arms:
+        block = s["seed_mean"][arm]["test_id"]
+        for m in scorers:
+            rows.append([f"{arm} {NAMES[m]}", ci(block[f"{m}|pooled|auroc"]),
+                         spread([x["scorers"][m]["pooled"]["oscr"] for x in fits(arm)]),
+                         ci(block[f"{m}|pooled|known_acceptance"]), ci(block[f"{m}|pooled|unknown_rejection"])])
+    out.append(table("Table H3. GEO-PUB/2 open-set scores, pooled unknown mixture (unknown positive; seed mean with 95 % group-bootstrap interval; OSCR with seed range)",
+                     ["Arm and score", "AUROC", "OSCR", "Known acceptance", "Unknown rejection"], rows))
+    d = s["contrasts"]["arm_differences"]["L320-A320"]
+    out.append(table("Table H4. GEO-PUB/2 pre-declared paired contrast L320 − A320 (difference of seed means, same group resamples)",
+                     ["Quantity", "Difference"],
+                     [["Known-class accuracy", signed(d["accuracy"])],
+                      *[[f"{label}, {NAMES[m]}", signed(d[f"{m}|pooled|{q}"])]
+                        for q, label in (("auroc", "Pooled AUROC"), ("unknown_rejection", "Unknown rejection"),
+                                         ("known_acceptance", "Known acceptance")) for m in scorers]]))
+    contrast = s["contrasts"]["scorer_minus_msp_pooled_auroc"]
+    out.append(table("Table H5. GEO-PUB/2 paired difference in pooled AUROC, score minus MSP",
+                     ["Arm", *[NAMES[m] for m in scorers if m != "msp"]],
+                     [[ARM2[arm], *[signed(contrast[arm][m]) for m in scorers if m != "msp"]] for arm in arms]))
+    for arm in arms:
+        f = fits(arm)
+        out.append(table(f"Table H6-{arm}. GEO-PUB/2 pooled-unknown AUROC against each single known class, arm {arm} (seed mean; descriptive)",
+                         ["Score", *[CLASS[c] for c in labels]],
+                         [[NAMES[m], *[f"{np.mean([x['auroc_vs_known_class'][m][c] for x in f]):.3f}" for c in labels]]
+                          for m in scorers]))
+    f = fits(primary)
+    block = s["seed_mean"][primary]["test_id"]
+    out.append(table(f"Table H7. GEO-PUB/2 AUROC by unknown family, arm {primary}",
+                     ["Score", *[FAMILY[x] for x in families]],
+                     [[NAMES[m], *[ci(block[f"{m}|{x}|auroc"]) for x in families]] for m in scorers]))
+    out.append(table(f"Table H8. GEO-PUB/2 unknown rejection at the frozen threshold by family, arm {primary}",
+                     ["Score", *[FAMILY[x] for x in families]],
+                     [[NAMES[m], *[ci(block[f"{m}|{x}|unknown_rejection"]) for x in families]] for m in scorers]))
+    total = {fam: sum(sum(x["unknown_predicted_as"][fam].values()) for x in f) for fam in families}
+    out.append(table(f"Table H9. GEO-PUB/2 class assigned to unknown observations before rejection, arm {primary}, summed over {len(seeds)} seeds (share of the family)",
+                     ["Unknown family", "n × seeds", *[CLASS[c] for c in labels]],
+                     [[FAMILY[fam], total[fam],
+                       *[f"{sum(x['unknown_predicted_as'][fam][c] for x in f) / total[fam]:.3f}" for c in labels]]
+                      for fam in families]))
+    bins = list(f[0]["auroc_by_c_over_i"]["msp"])
+    out.append(table(f"Table H10. GEO-PUB/2 AUROC and rejection by event carrier-to-interference bin, arm {primary} (seed mean; descriptive)",
+                     ["Score", *[f"AUROC {b} dB (n={f[0]['auroc_by_c_over_i']['msp'][b]['n_unknown']})" for b in bins],
+                      *[f"Rejection {b} dB" for b in bins]],
+                     [[NAMES[m], *[f"{np.mean([x['auroc_by_c_over_i'][m][b]['auroc'] for x in f]):.3f}" for b in bins],
+                       *[f"{np.mean([x['auroc_by_c_over_i'][m][b]['unknown_rejection'] for x in f]):.3f}" for b in bins]]
+                      for m in scorers]))
+    rows = []
+    for arm in arms:
+        g = fits(arm)
+        rows.append([f"{arm} MSP", f"{np.mean([x['any_alarm']['msp']['clean_false_alarm'] for x in g]):.3f}",
+                     f"{np.mean([x['any_alarm']['msp']['pooled_unknown'] for x in g]):.3f}",
+                     *[f"{np.mean([x['any_alarm']['msp'][fam] for x in g]):.3f}" for fam in families]])
+    out.append(table(f"Table H11. GEO-PUB/2 any-alarm rate with the MSP threshold (rejected or assigned a non-clean class; seed mean; descriptive; n clean = {f[0]['any_alarm']['msp']['n_clean']})",
+                     ["Arm and score", "Clean false alarm", "All unknowns", *[FAMILY[x] for x in families]], rows))
+    shifts = sorted(f[0]["plan_shift"], key=float_shift)
+    rows = [["0 (as planned)", f"{np.mean([x['accuracy'] for x in f]):.3f}",
+             *[f"{np.mean([x['scorers'][m]['pooled']['known_acceptance'] for x in f]):.3f}" for m in scorers]]]
+    rows += [[shift.replace("MHz", " MHz"), f"{np.mean([x['plan_shift'][shift]['accuracy'] for x in f]):.3f}",
+              *[f"{np.mean([x['plan_shift'][shift][m]['known_acceptance'] for x in f]):.3f}" for m in scorers]]
+             for shift in shifts]
+    out.append(table(f"Table H12. GEO-PUB/2 plan-mask misregistration at inference, arm {primary} (seed means)",
+                     ["Mask shift", "Accuracy", *[f"Acceptance {NAMES[m]}" for m in scorers]], rows))
+    if posthoc:
+        block = posthoc["cw_recall_by_c_over_i"]
+        bins = list(next(iter(block.values())))
+        out.append(table("Table H13. GEO-PUB/2 recall of the CW class by carrier-to-interference ratio (seed mean; descriptive)",
+                         ["Arm", *[f"{b} dB (n={next(iter(block.values()))[b]['n']})" for b in bins]],
+                         [[ARM2[arm], *[f"{block[arm][b]['recall_seed_mean']:.3f}" for b in bins]] for arm in arms]))
+    return out
+
+
+def extra_tables(posthoc, dev, repro) -> list:
+    out = []
+    if posthoc:
+        block = posthoc["cw_recall_by_c_over_i"]
+        bins = list(next(iter(block.values())))
+        out.append(table("Table P1. Post hoc: recall of the CW class by carrier-to-interference ratio, in-distribution test (seed mean; not pre-declared)",
+                         ["Arm", *[f"{b} dB (n={next(iter(block.values()))[b]['n']})" for b in bins]],
+                         [[ARM[arm], *[f"{block[arm][b]['recall_seed_mean']:.3f}" for b in bins]] for arm in ARM if arm in block]))
+        shift = posthoc["recall_under_plan_shift"]
+        for arm in ("A320", "M320"):
+            if arm in shift:
+                out.append(table(f"Table P2{'a' if arm == 'A320' else 'b'}. Post hoc: per-class recall under plan-mask misregistration, arm {arm} (seed mean; not pre-declared)",
+                                 ["Mask shift", *[CLASS[c] for c in CLASS]],
+                                 [[name.replace("MHz", " MHz"), *[f"{shift[arm][name][c]:.3f}" for c in CLASS]]
+                                  for name in sorted(shift[arm], key=float_shift)]))
+        assigned = posthoc["clean_assigned_under_plan_shift"]["A320"]
+        out.append(table("Table P3. Post hoc: class assigned to clean observations under plan-mask misregistration, arm A320 (share of 360 clean observation-fits; not pre-declared)",
+                         ["Mask shift", *[CLASS[c] for c in CLASS]],
+                         [[name.replace("MHz", " MHz"), *[f"{assigned[name][c]:.3f}" for c in CLASS]]
+                          for name in sorted(assigned, key=float_shift)]))
+    if dev:
+        names = {"A320": "A320 as frozen (width 8, 10 epochs)", "E40": "E40 (width 8, 40 epochs)",
+                 "W16": "W16 (width 16, 10 epochs)"}
+        rows = []
+        for key, block in dev["variants"].items():
+            seeds = block["by_seed"]
+            rows.append([names[key], seeds[0]["n_parameters"], spread([r["accuracy"] for r in seeds]),
+                         f"{block['macro_f1_mean']:.3f}", *[f"{block['recall_mean'][c]:.3f}" for c in CLASS]])
+        out.append(table(f"Table D1. Post hoc development diagnostic on the calibration half of the validation groups ({dev['variants']['A320']['by_seed'][0]['n']} known observations, {dev['calibration_groups']} groups; no test data)",
+                         ["Variant", "Parameters", "Accuracy mean [seed range]", "Macro-F1", *[f"Recall {CLASS[c]}" for c in CLASS]], rows))
+    if repro:
+        for key, title, quantities in (
+                ("cpu_delivery", "Table R1. Archived CPU-delivery-B1/1 campaign (4 November 2026) and its rerun in a different software environment (seed means; same code, configuration and scenario seeds)",
+                 (("known_closed_accuracy", "Known accuracy"), ("unknown_auroc", "AUROC"), ("unknown_rejection", "Unknown rejection"))),
+                ("fiot_cnn_1", "Table R2. Archived FIOT-CNN/1 run (24 November 2026) and its rerun in a different software environment (seed means; Chirp held out)",
+                 (("unknown_auroc", "AUROC"), ("known_acceptance", "Known acceptance"), ("unknown_rejection", "Unknown rejection")))):
+            means = repro[key]["seed_means"]
+            out.append(table(title, ["Score", *[f"{label}, {which}" for _, label in quantities for which in ("archived", "rerun")]],
+                             [[NAMES[m], *[f"{means[m][q][which]:.3f}" for q, _ in quantities for which in ("archived", "rerun")]]
+                              for m in ("msp", "energy", "mahalanobis")]))
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--geo", type=Path, required=True)
-    parser.add_argument("--fiot", type=Path, required=True)
+    parser.add_argument("--geo", type=Path)
+    parser.add_argument("--geo2", type=Path, help="GEO-PUB/2 summary; writes only the follow-up tables")
+    parser.add_argument("--fiot", type=Path)
+    parser.add_argument("--posthoc", type=Path)
+    parser.add_argument("--dev", type=Path)
+    parser.add_argument("--repro", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    blocks = geo_tables(json.loads(args.geo.read_text())) + fiot_tables(json.loads(args.fiot.read_text()))
+    load = lambda path: json.loads(path.read_text()) if path else None
+    if args.geo2:
+        blocks = follow_up_tables(load(args.geo2), load(args.posthoc))
+    else:
+        blocks = (geo_tables(load(args.geo)) + fiot_tables(load(args.fiot))
+                  + extra_tables(load(args.posthoc), load(args.dev), load(args.repro)))
     args.out.write_text("# Generated tables (do not edit; see research/geo_pub/tables.py)\n\n" + "\n".join(blocks))
     print(f"wrote {len(blocks)} tables to {args.out}")
 

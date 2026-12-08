@@ -1,6 +1,7 @@
 """Independent audit of the committed GEO-PUB/1 evidence (no model, checkpoint or observation).
 
     python -m research.geo_pub.audit --results docs/results/geo_pub_1 [--paper paper/geo_cnn_paper.md]
+    python -m research.geo_pub.audit --results docs/results/geo_pub_2 --config configs/geo_pub2.json
 
 The analysis (``analyze.py``) computes its numbers with ``research.geo_pub.stats``.
 This audit recomputes them from the committed per-observation score tables with
@@ -47,17 +48,18 @@ def same(a, b, what=""):
     assert math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12), (what, a, b)
 
 
-def identities(results: Path, freeze: dict) -> list:
+def identities(results: Path, freeze: dict, config: Path) -> list:
     notes = []
     code = freeze["code"]
-    assert freeze["config"] == read(ROOT / "configs/geo_pub.json"), "configuration differs from the freeze record"
-    assert code["config_sha256"] == sha(ROOT / "configs/geo_pub.json")
+    assert freeze["config"] == read(config), "configuration differs from the freeze record"
+    assert code["config_sha256"] == sha(config)
     assert code["protocol_sha256"] == sha(ROOT / "research/geo_pub/PROTOCOL.md"), "PROTOCOL.md changed after the freeze"
-    for name in EXECUTION:
+    execution = [name for name in EXECUTION + ("analyze2.py",) if f"research/geo_pub/{name}" in code["geo_pub_sha256"]]
+    for name in execution:
         key = f"research/geo_pub/{name}"
         assert code["geo_pub_sha256"][key] == sha(ROOT / key), f"{key} changed after the freeze"
     for key, expected in code["geo_pub_sha256"].items():
-        if key.rsplit("/", 1)[1] not in EXECUTION and (not (ROOT / key).exists() or sha(ROOT / key) != expected):
+        if key.rsplit("/", 1)[1] not in execution and (not (ROOT / key).exists() or sha(ROOT / key) != expected):
             notes.append(f"reporting file changed after the freeze (does not affect scores): {key}")
     for name, expected in code["src_sha256"].items():
         assert sha(ROOT / "src" / name) == expected, f"src/{name} changed after the freeze"
@@ -185,20 +187,42 @@ def intervals(cfg, summary, tables) -> int:
 
 def paper(results: Path, manuscript: Path) -> int:
     text = manuscript.read_text()
-    rows = [line for line in (results / "tables.md").read_text().splitlines() if line.startswith("|")]
+    rows = [line for line in (results / "tables.md").read_text().splitlines()
+            if line.startswith("|") and set(line) - set("|-: ")]   # separator rows carry no data
     missing = [line for line in rows if line not in text]
     assert not missing, f"{len(missing)} generated table rows are absent from {manuscript}: {missing[:3]}"
     return len(rows)
 
 
-def audit(results: Path, manuscript=None, log=print) -> None:
+def follow_up(results: Path, freeze: dict) -> list:
+    """GEO-PUB/2 reuses the GEO-PUB/1 development data and refits its primary recipe: report both identities."""
+    first = ROOT / "docs/results/geo_pub_1"
+    notes = []
+    ours, theirs = read(results / "data_manifest.json")["artifacts"], read(first / "data_manifest.json")["artifacts"]
+    for name in ("known_train", "known_val"):
+        assert ours[name]["sha256"] == theirs[name]["sha256"], f"{name} differs from the GEO-PUB/1 artifact"
+    for name in ours:
+        if name not in ("known_train", "known_val"):
+            assert ours[name]["request"] != theirs.get(name, {}).get("request"), f"{name} repeats a GEO-PUB/1 test request"
+    earlier = read(first / "FREEZE.json")["fits"]
+    same = [key for key, fit in freeze["fits"].items()
+            if key in earlier and fit["checkpoint_sha256"] == earlier[key]["checkpoint_sha256"]]
+    shared = [key for key in freeze["fits"] if key in earlier]
+    notes.append(f"development artifacts identical to GEO-PUB/1; {len(same)} of {len(shared)} refitted "
+                 f"GEO-PUB/1 checkpoints are bit-identical ({', '.join(same) or 'none'})")
+    return notes
+
+
+def audit(results: Path, manuscript=None, config=ROOT / "configs/geo_pub.json", log=print) -> None:
     sys.path.insert(0, str(ROOT / "src"))
     freeze, summary = read(results / "FREEZE.json"), read(results / "summary.json")
     cfg = freeze["config"]
     labels = summary["known_labels"]
-    assert summary["protocol"] == cfg["protocol"] == "GEO-PUB/1"
+    assert summary["protocol"] == cfg["protocol"] == read(config)["protocol"]
     assert summary["code_revision"] == freeze["code"]["revision"]
-    notes = identities(results, freeze)
+    notes = identities(results, freeze, config)
+    if cfg["protocol"] != "GEO-PUB/1":
+        notes += follow_up(results, freeze)
     tables = {key: dict(np.load(results / "scores" / f"{key}.npz")) for key in freeze["fits"]}
     assert set(tables) == set(summary["fits"]) == {f"{a}-s{s}" for a in cfg["arms"] for s in cfg["training_seeds"]}
     for key, fit in freeze["fits"].items():
@@ -224,8 +248,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=Path, default=ROOT / "docs/results/geo_pub_1")
     parser.add_argument("--paper", type=Path)
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/geo_pub.json")
     args = parser.parse_args(argv)
-    audit(args.results, args.paper)
+    audit(args.results, args.paper, args.config.resolve())
 
 
 if __name__ == "__main__":
