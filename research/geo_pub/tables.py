@@ -18,11 +18,10 @@ import numpy as np
 NAMES = {"msp": "MSP", "energy": "Energy", "mahalanobis": "Mahalanobis", "knn": "k-NN", "vim": "ViM"}
 FAMILY = {"pooled": "All unknowns", "swept_cw": "Swept CW", "pulsed": "Pulsed",
           "intermittent_bursts": "Intermittent bursts", "wideband_noise": "Wideband noise"}
-CONDITION = {"test_id": "In-distribution", "test_ibo": "Back-off shift", "test_bw72": "72 MHz transponder",
+CONDITION = {"test_id": "In-distribution", "test_ibo": "Back-off shift", "test_bw72": "72 MHz",
              "test_amp_lin": "Linearized TWTA", "test_amp_saleh": "Saleh TWTA"}
-ARM = {"A40": "A40 (40 groups, 10 epochs)", "A160": "A160 (160 groups, 10 epochs)",
-       "A320": "A320 (320 groups, 10 epochs)", "A40x80": "A40x80 (40 groups, 80 epochs)",
-       "M320": "M320 (plan-free level + mask)", "N320": "N320 (plan-free level, no mask)"}
+# Short labels keep the tables narrow; Table 5 of the manuscript and the configuration define the arms.
+ARM = {arm: arm for arm in ("A40", "A160", "A320", "A40x80", "M320", "N320")}
 CLASS = {"clean": "Clean", "cw": "CW", "unauthorized": "Unauthorized", "overdrive": "Overdrive"}
 
 
@@ -41,9 +40,14 @@ def spread(values, digits=3) -> str:
 
 
 def table(title, header, rows) -> str:
-    """Pipe table; the separator dash counts follow the widest cell so that pandoc sets proportional widths."""
+    """Pipe table; pandoc sets column widths in proportion to the separator dash counts.
+
+    A column gets the width of its widest data cell or of the longest word of its header, so a long
+    header wraps instead of starving the other columns.
+    """
     rows = [[str(c) for c in row] for row in rows]
-    widths = [max(len(header[i]), *(len(row[i]) for row in rows)) + 2 for i in range(len(header))]
+    word = lambda text: max(len(part) for part in text.split()) if text.split() else 0
+    widths = [max(word(header[i]) + 1, *(len(row[i]) for row in rows), 6) + 2 for i in range(len(header))]
     lines = [f"**{title}**", "", "| " + " | ".join(header) + " |",
              "|" + "|".join("-" * w if i == 0 else "-" * (w - 1) + ":" for i, w in enumerate(widths)) + "|"]
     lines += ["| " + " | ".join(row) + " |" for row in rows]
@@ -91,11 +95,15 @@ def geo_tables(s: dict) -> list:
 
     block = s["seed_mean"][primary]["test_id"]
     f = [x["test_id"]["scorers"] for x in fits(primary)]
-    out.append(table("Table G5. Open-set scores of the primary arm on the in-distribution test, pooled unknown mixture (unknown positive)",
-                     ["Score", "AUROC", "AUPR", "FPR at 95 % TPR", "OSCR", "Known acceptance", "Unknown rejection"],
-                     [[NAMES[m], ci(block[f"{m}|pooled|auroc"]), spread([x[m]["pooled"]["aupr"] for x in f]),
-                       spread([x[m]["pooled"]["fpr_at_95_tpr"] for x in f]), spread([x[m]["pooled"]["oscr"] for x in f]),
+    out.append(table("Table G5. Open-set scores of the primary arm on the in-distribution test, pooled unknown mixture (unknown positive; seed mean with 95 % group-bootstrap interval)",
+                     ["Score", "AUROC", "Known acceptance", "Unknown rejection"],
+                     [[NAMES[m], ci(block[f"{m}|pooled|auroc"]),
                        ci(block[f"{m}|pooled|known_acceptance"]), ci(block[f"{m}|pooled|unknown_rejection"])]
+                      for m in scorers]))
+    out.append(table("Table G5b. Further ranking metrics of the primary arm, pooled unknown mixture (seed mean with seed range)",
+                     ["Score", "AUPR", "FPR at 95 % TPR", "OSCR"],
+                     [[NAMES[m], spread([x[m]["pooled"]["aupr"] for x in f]),
+                       spread([x[m]["pooled"]["fpr_at_95_tpr"] for x in f]), spread([x[m]["pooled"]["oscr"] for x in f])]
                       for m in scorers]))
 
     out.append(table("Table G6. AUROC by unknown family, primary arm, in-distribution test",
@@ -120,10 +128,13 @@ def geo_tables(s: dict) -> list:
                       for arm in arms]))
 
     differences = s["contrasts"]["arm_differences"]
-    out.append(table("Table G11. Pre-declared paired arm contrasts on the in-distribution test (difference of seed means)",
-                     ["Contrast", "Accuracy", *[f"AUROC {NAMES[m]}" for m in scorers]],
-                     [[name.replace("-", " − "), signed(d["accuracy"]), *[signed(d[f"{m}|pooled|auroc"]) for m in scorers]]
-                      for name, d in differences.items()]))
+    contrast_rows = lambda keys: [[name.replace("-", " − "), *[signed(d[k]) for k in keys]] for name, d in differences.items()]
+    out.append(table("Table G11. Pre-declared paired arm contrasts on the in-distribution test (difference of seed means): accuracy and pooled AUROC of the logit-based scores",
+                     ["Contrast", "Accuracy", "AUROC MSP", "AUROC Energy"],
+                     contrast_rows(["accuracy", "msp|pooled|auroc", "energy|pooled|auroc"])))
+    out.append(table("Table G11b. Pre-declared paired arm contrasts: pooled AUROC of the feature-based scores",
+                     ["Contrast", "AUROC Mahalanobis", "AUROC k-NN", "AUROC ViM"],
+                     contrast_rows([f"{m}|pooled|auroc" for m in ("mahalanobis", "knn", "vim")])))
 
     rows = []
     for cond in CONDITION:
@@ -231,7 +242,7 @@ def fiot_tables(s: dict) -> list:
     return out
 
 
-ARM2 = {"A320": "A320 (10 epochs, GEO-PUB/1 recipe)", "L320": "L320 (40 epochs)"}
+ARM2 = {"A320": "A320 (10 epochs)", "L320": "L320 (40 epochs)"}
 
 
 def follow_up_tables(s: dict, posthoc=None) -> list:
