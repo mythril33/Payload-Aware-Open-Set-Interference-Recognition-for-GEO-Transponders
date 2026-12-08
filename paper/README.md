@@ -13,6 +13,9 @@ A condensed version of at most eight A4 pages is [geo_cnn_short.docx](geo_cnn_sh
 (text source `geo_cnn_short.src.md`, built by `paper/build_geo_cnn_short.sh`). It adds no
 result: `check_geo_cnn_short.py` requires every number in it to occur in the full
 manuscript, and the build fails if the LibreOffice rendering exceeds eight pages.
+A bounded literature review of ten A4 pages, [geo_cnn_literature_review.docx](geo_cnn_literature_review.docx)
+(source `geo_cnn_literature_review.md`, built by `paper/build_geo_cnn_review.sh`), covers the 75
+sources of `geo_cnn_references.bib` with the verification depth of `literature_audit.md` marked per source.
 
 | File | Role |
 |---|---|
