@@ -7,7 +7,9 @@
 The text source (`geo_cnn_paper.src.md`) holds the prose and one `@@KEY@@`
 marker per generated table.  Every marker is replaced by the table with that
 key from `docs/results/geo_pub_1/tables.md` (keys G*, F*, P*, D*, R*) or
-`docs/results/geo_pub_2/tables.md` (keys H*), rows copied verbatim.  No number
+`docs/results/geo_pub_2/tables.md` (keys H*), rows copied verbatim.  A marker
+`@@KEY:1,2,5@@` keeps only the listed columns (counted from 1) of every row,
+for narrow layouts; the cells themselves are still copied verbatim.  No number
 is typed into a table by hand.  `--check` fails if the committed manuscript
 differs from a fresh assembly.
 """
@@ -23,7 +25,7 @@ ROOT = HERE.parent
 SOURCES = (ROOT / "docs/results/geo_pub_1/tables.md", ROOT / "docs/results/geo_pub_2/tables.md")
 SOURCE = HERE / "geo_cnn_paper.src.md"
 TITLE = re.compile(r"^\*\*Table ([A-Za-z0-9-]+)\. ")
-MARKER = re.compile(r"^@@([A-Za-z0-9-]+)@@$")
+MARKER = re.compile(r"^@@([A-Za-z0-9-]+)(?::([0-9,]+))?@@$")
 
 
 def blocks(path: Path) -> dict[str, str]:
@@ -41,6 +43,17 @@ def blocks(path: Path) -> dict[str, str]:
     return {name: "\n".join(rows) for name, rows in found.items() if rows}
 
 
+def select(block: str, columns: list[int]) -> str:
+    """The listed columns (1-based) of every row of a pipe table, cells untouched."""
+    rows = []
+    for line in block.splitlines():
+        cells = line.strip().strip("|").split("|")
+        if max(columns) > len(cells):
+            raise SystemExit(f"column {max(columns)} does not exist in: {line[:60]}")
+        rows.append("|" + "|".join(cells[c - 1] for c in columns) + "|")
+    return "\n".join(rows)
+
+
 def assemble(source: Path = SOURCE, sources=SOURCES) -> str:
     tables: dict[str, str] = {}
     for path in sources:
@@ -52,13 +65,16 @@ def assemble(source: Path = SOURCE, sources=SOURCES) -> str:
     for line in source.read_text(encoding="utf-8").splitlines():
         match = MARKER.match(line.strip())
         if match:
-            key = match.group(1)
+            key, columns = match.group(1), match.group(2)
             if key not in tables:
                 raise SystemExit(f"no generated table with key {key}")
-            if key in used:
+            if match.group(0) in used:
                 raise SystemExit(f"table {key} is used twice")
-            used.add(key)
-            out.append(tables[key])
+            used.add(match.group(0))
+            block = tables[key]
+            if columns:
+                block = select(block, [int(c) for c in columns.split(",")])
+            out.append(block)
         else:
             if "@@" in line:
                 raise SystemExit(f"unresolved marker in: {line[:80]}")

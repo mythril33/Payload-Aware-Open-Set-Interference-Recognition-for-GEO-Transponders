@@ -11,6 +11,7 @@ on:
       - "paper/assemble_geo_cnn.py"
       - "paper/geo_cnn_short*"
       - "paper/check_geo_cnn_short.py"
+      - "paper/geo_cnn_ieee*"
       - "research/__init__.py"
       - ".github/workflows/public-data-ci.yml"
       - "docs/results/public_data*"
@@ -47,5 +48,7 @@ jobs:
           python paper/assemble_geo_cnn.py --check
           python paper/assemble_geo_cnn.py --source paper/geo_cnn_short.src.md --out paper/geo_cnn_short.md --check
           python paper/check_geo_cnn_short.py
+          python paper/assemble_geo_cnn.py --source paper/geo_cnn_ieee.src.md --out paper/geo_cnn_ieee.md --check
+          python paper/check_geo_cnn_short.py paper/geo_cnn_ieee.md
           python -m research.geo_pub.audit --results docs/results/geo_pub_1 --paper paper/geo_cnn_paper.md
           python -m research.geo_pub.audit --results docs/results/geo_pub_2 --config configs/geo_pub2.json --paper paper/geo_cnn_paper.md

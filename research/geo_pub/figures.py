@@ -2,6 +2,10 @@
 
     python -m research.geo_pub.figures --geo docs/results/geo_pub_1/summary.json \
         --fiot docs/results/fiot_cnn2_2026-12-08.json --out docs/figures/geo_pub_1
+
+`--layout column` stacks the panels of every figure in a 3.5 in column (the
+width of one column of a two-column page) and appends `_column` to the file
+names; the data, colours and marks are the same.
 """
 from __future__ import annotations
 
@@ -28,8 +32,27 @@ plt.rcParams.update({"font.size": 8, "axes.edgecolor": "#888888", "axes.labelcol
                      "legend.frameon": False, "pdf.fonttype": 42, "savefig.dpi": 300})
 
 
+LAYOUT = {"column": False}  # set by --layout column
+
+
+def panels(n: int, height: float, sharex: bool = False, same_x: bool = False):
+    """`n` panels side by side across a 7.2 in page or, in the column layout, stacked in a 3.5 in column.
+
+    `same_x` marks panels whose x axes carry the same categories, so that the stacked layout labels
+    them once at the bottom; the row layout keeps every panel's labels.
+    """
+    if LAYOUT["column"]:
+        return plt.subplots(n, 1, figsize=(3.5, 2.15 * n + 0.35), sharex=sharex or same_x)
+    return plt.subplots(1, n, figsize=(7.2, height), sharex=sharex)
+
+
 def save(fig, out: Path, name: str) -> None:
-    fig.tight_layout(rect=(0, 0, 1, 0.93 if fig.legends else 1))
+    if LAYOUT["column"]:
+        name += "_column"
+        top = 1 - 0.4 / fig.get_figheight() if fig.legends else 1  # two legend rows above the panels
+    else:
+        top = 0.93 if fig.legends else 1
+    fig.tight_layout(rect=(0, 0, 1, top))
     for suffix in ("png", "pdf"):
         fig.savefig(out / f"{name}.{suffix}", metadata=None if suffix == "png" else {"CreationDate": None})
     plt.close(fig)
@@ -46,7 +69,8 @@ def legend(ax, **kwargs):
     """One entry per series in a figure-level row above the panels, so that it never covers a mark."""
     handles, labels = ax.get_legend_handles_labels()
     unique = dict(zip(labels, handles))
-    options = {"loc": "upper center", "bbox_to_anchor": (0.5, 1.0), "ncol": len(unique), "fontsize": 7,
+    options = {"loc": "upper center", "bbox_to_anchor": (0.5, 1.0), "fontsize": 7,
+               "ncol": min(len(unique), 3) if LAYOUT["column"] else len(unique),
                "columnspacing": 1.2, "handletextpad": 0.3}
     ax.figure.legend(unique.values(), unique.keys(), **{**options, **kwargs})
 
@@ -57,7 +81,7 @@ def geo(summary: dict, out: Path) -> None:
     mean = summary["seed_mean"]
     offsets = np.linspace(-0.3, 0.3, len(scorers))
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharex=True)
+    fig, axes = panels(2, 2.9, sharex=True)
     for ax, quantity, label in ((axes[0], "auroc", "AUROC (unknown positive)"),
                                 (axes[1], "unknown_rejection", "Unknowns rejected at frozen threshold")):
         for i, family in enumerate(FAMILY):
@@ -72,7 +96,7 @@ def geo(summary: dict, out: Path) -> None:
 
     arms = [a for a in ("A40", "A40x80", "A160", "A320") if a in mean]
     labels = {"A40": "40 / 10", "A40x80": "40 / 80", "A160": "160 / 10", "A320": "320 / 10"}
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7))
+    fig, axes = panels(3, 2.7, same_x=True)
     for i, arm in enumerate(arms):
         entry = mean[arm]["test_id"]["accuracy"]
         axes[0].errorbar(i, entry["mean"], yerr=[[entry["mean"] - entry["ci95"][0]], [entry["ci95"][1] - entry["mean"]]],
@@ -82,7 +106,8 @@ def geo(summary: dict, out: Path) -> None:
             dots(axes[2], i, mean[arm]["test_id"][f"{m}|pooled|unknown_rejection"], m, offset)
     for ax, label in zip(axes, ("Known-class accuracy", "Pooled AUROC", "Unknowns rejected")):
         ax.set_xticks(range(len(arms)), [labels[a] for a in arms], fontsize=6.5)
-        ax.set_xlabel("Training groups / epochs")
+        if ax is axes[-1] or not LAYOUT["column"]:  # the stacked layout shares one x axis
+            ax.set_xlabel("Training groups / epochs")
         ax.set_ylabel(label)
         ax.set_ylim(0, 1)
     axes[1].axhline(0.5, color="#888888", linewidth=0.8, linestyle="--")
@@ -90,7 +115,7 @@ def geo(summary: dict, out: Path) -> None:
     save(fig, out, "geo_pub_training_size")
 
     conds = [c for c in CONDITION if c in mean[primary]]
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.9))
+    fig, axes = panels(3, 2.9, same_x=True)
     for i, cond in enumerate(conds):
         entry = mean[primary][cond]["accuracy"]
         axes[0].errorbar(i, entry["mean"], yerr=[[entry["mean"] - entry["ci95"][0]], [entry["ci95"][1] - entry["mean"]]],
@@ -110,7 +135,7 @@ def geo(summary: dict, out: Path) -> None:
     views = {"A320": "Plan-referenced + mask", "M320": "Plan-free + mask", "N320": "No plan"}
     view_colors = {"A320": "#257de0", "M320": "#f47230", "N320": "#00b894"}
     classes = summary["known_labels"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8))
+    fig, axes = panels(2, 2.8)
     width = 0.26
     for j, (arm, label) in enumerate(views.items()):
         fits = [summary["fits"][k]["test_id"] for k in summary["fits"] if k.rsplit("-s", 1)[0] == arm]
@@ -139,7 +164,7 @@ def follow_up(summary: dict, out: Path) -> None:
     mean = summary["seed_mean"]
     arms = {"A320": "10 epochs", "L320": "40 epochs"}
     offsets = np.linspace(-0.3, 0.3, len(scorers))
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7))
+    fig, axes = panels(3, 2.7)
     classes = summary["known_labels"]
     shades = {"A320": "#9aa0a6", "L320": INK}
     for j, (arm, label) in enumerate(arms.items()):
@@ -174,7 +199,7 @@ def fiot(summary: dict, out: Path) -> None:
     scorers = list(COLORS)
     offsets = np.linspace(-0.3, 0.3, len(scorers))
     blocks = summary["holdouts"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharex=True)
+    fig, axes = panels(2, 3.0, sharex=True)
     for i, (name, block) in enumerate(blocks.items()):
         for m, offset in zip(scorers, offsets):
             dots(axes[0], i, block["seed_mean_auroc"][m], m, offset)
@@ -198,7 +223,10 @@ def main(argv=None):
     parser.add_argument("--geo2", type=Path)
     parser.add_argument("--fiot", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--layout", choices=("row", "column"), default="row",
+                        help="row: panels side by side (default); column: panels stacked in a 3.5 in column")
     args = parser.parse_args(argv)
+    LAYOUT["column"] = args.layout == "column"
     args.out.mkdir(parents=True, exist_ok=True)
     if args.geo:
         geo(json.loads(args.geo.read_text()), args.out)

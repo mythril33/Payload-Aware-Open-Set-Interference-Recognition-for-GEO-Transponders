@@ -1,6 +1,6 @@
-"""Check the condensed manuscript against the audited full manuscript.
+"""Check a condensed manuscript against the audited full manuscript.
 
-    python paper/check_geo_cnn_short.py
+    python paper/check_geo_cnn_short.py [paper/geo_cnn_short.md]
 
 Every number in `geo_cnn_short.md` that has a decimal point or at least three
 digits must also occur in `geo_cnn_paper.md`, whose table rows are verified
@@ -33,15 +33,19 @@ def cells(line: str) -> list[str]:
     return [cell.strip().replace("\u2212", "-") for cell in line.strip().strip("|").split("|")]
 
 
-def unmatched_rows(short: str) -> list[str]:
-    """Table rows of the condensed text whose number cells match no generated row."""
+def unmatched_rows(short: str, full: str) -> list[str]:
+    """Table rows of the condensed text whose number cells match no generated row.
+
+    A row copied verbatim from the full manuscript (its hand-typed tables) passes.
+    """
+    verbatim = set(line.strip() for line in full.splitlines() if line.startswith("|"))
     generated = []
     for name in ("geo_pub_1", "geo_pub_2"):
         table = HERE.parent / "docs" / "results" / name / "tables.md"
         generated += [cells(line) for line in table.read_text(encoding="utf-8").splitlines() if line.startswith("|")]
     bad = []
     for line in short.splitlines():
-        if not line.startswith("|"):
+        if not line.startswith("|") or line.strip() in verbatim:
             continue
         values = [cell for cell in cells(line)[1:] if re.match(r"^[+\-]?\d", cell)]
         if not values:
@@ -56,11 +60,12 @@ def unmatched_rows(short: str) -> list[str]:
 
 
 def main() -> None:
-    short = (HERE / "geo_cnn_short.md").read_text(encoding="utf-8")
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "geo_cnn_short.md"
+    short = target.read_text(encoding="utf-8")
     full = (HERE / "geo_cnn_paper.md").read_text(encoding="utf-8")
     body = short.split("\n---\n", 1)[1] if short.startswith("---") else short
     reference = numbers(full) | {value.lstrip("-") for value in numbers(full)}
-    prose = re.sub(r"^#.*$|Sections? \d+(?:\.\d+)?", "", short, flags=re.M)  # own section numbers
+    prose = re.sub(r"^#.*$|Sections? [IVX\d]+(?:[.-][A-Z\d]+)?", "", short, flags=re.M)  # own section numbers
     wanted = {n for n in numbers(prose) if "." in n or len(n.lstrip("-")) >= 3}
     missing = sorted(n for n in wanted if n not in reference and n.lstrip("-") not in reference and n not in OWN)
     keys = set(re.findall(r"@([A-Za-z][A-Za-z0-9]+)", body))
@@ -68,7 +73,7 @@ def main() -> None:
     unknown = sorted(keys - bib)
     words = len(re.sub(r"^\|.*$", "", body, flags=re.M).split())
     print(f"numbers checked: {len(wanted)}; citation keys: {len(keys)}; words outside tables: {words}")
-    rows = unmatched_rows(short)
+    rows = unmatched_rows(short, full)
     if missing or unknown or rows:
         sys.exit(f"not in the full manuscript: {missing}; unknown citation keys: {unknown}; unmatched table rows: {rows}")
     print("every checked number occurs in geo_cnn_paper.md; every table row matches a generated row; all citation keys resolve")

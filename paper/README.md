@@ -13,9 +13,21 @@ A condensed version of at most eight A4 pages is [geo_cnn_short.docx](geo_cnn_sh
 (text source `geo_cnn_short.src.md`, built by `paper/build_geo_cnn_short.sh`). It adds no
 result: `check_geo_cnn_short.py` requires every number in it to occur in the full
 manuscript, and the build fails if the LibreOffice rendering exceeds eight pages.
-A bounded literature review of ten A4 pages, [geo_cnn_literature_review.docx](geo_cnn_literature_review.docx)
-(source `geo_cnn_literature_review.md`, built by `paper/build_geo_cnn_review.sh`), covers the 75
-sources of `geo_cnn_references.bib` with the verification depth of `literature_audit.md` marked per source.
+Two IEEE-style two-column Word versions are built by `paper/build_geo_cnn_ieee.sh`:
+a ten-page paper, [geo_cnn_ieee.docx](geo_cnn_ieee.docx) (text source `geo_cnn_ieee.src.md`,
+assembled into `geo_cnn_ieee.md`; markers may select table columns, `@@G1:1,2,4,6@@`), and a
+twelve-page bounded literature review, [geo_cnn_literature_review.docx](geo_cnn_literature_review.docx)
+(source `geo_cnn_literature_review.md`), which covers the 79 sources of `geo_cnn_references.bib`
+with the verification depth of `literature_audit.md` marked per source and adds no source
+beyond that audit. The ten-page paper passes the same `check_geo_cnn_short.py` number check;
+it omits the paired-contrast tables and two figures of the full manuscript. Page counts are
+LibreOffice renderings (US Letter, 10 pt, two columns) and may differ by a few lines in Word.
+Build pieces: `geo_cnn_ieee_reference.py` (styles), `geo_cnn_ieee_docx.lua` (single-column
+title block, column widths, captions), `geo_cnn_ieee_tables.py` (fixed table widths) and
+`ieee.csl` (numeric references; from the Citation Style Language project, CC BY-SA 3.0).
+Column-width figure variants (`docs/figures/*/*_column.png`) come from
+`python -m research.geo_pub.figures --layout column`; the row layout is unchanged.
+The earlier single-column ten-page review build (`build_geo_cnn_review.sh`) is retired.
 
 | File | Role |
 |---|---|
