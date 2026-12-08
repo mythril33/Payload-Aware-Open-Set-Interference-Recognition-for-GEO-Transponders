@@ -56,8 +56,12 @@
 - **Bilinen test durumu:** altı yeni üst düzey sonuç dosyası panonun kanıt
   haritasında (`dashboard/data/evidence_map.json`) henüz sınıflandırılmadı.
   Pano bu çalışmanın kapsamı dışında tutulduğu için dosya değiştirilmedi;
-  `tests/test_dashboard_evidence.py` içindeki envanter testi bu dalda
-  başarısız. Önerilen satırlar değerlendirme belgesinin 8. bölümünde.
+  `tests/test_dashboard_evidence.py` ve `tests/test_dashboard_diagnostics.py`
+  içindeki iki envanter testi bu dalda başarısız. Önerilen satırlar
+  değerlendirme belgesinin 8. bölümünde. Tam test koşusu (çalışma kabı,
+  8 Aralık): 4.986 geçti, 19 atlandı, 2 başarısız (ikisi de bu envanter),
+  407 hata (tamamı kapta `ssh-keygen` bulunmamasından); `streamlit` ve
+  `xgboost` kurulu olmadığı için üç test modülü toplanmadı.
 
 ## Fraunhofer FIOT ile CNN deneyi — 2026-11-24
 

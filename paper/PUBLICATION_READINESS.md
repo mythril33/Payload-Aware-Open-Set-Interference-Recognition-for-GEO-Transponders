@@ -153,7 +153,7 @@ to the chosen venue's policy; the authors remain responsible for all content.
 | 4 | Re-read the sources marked `SE`, `2nd` or `MD` in the literature audit before making any detailed statement about them | Researchers | Open; the manuscript currently makes only existence/topic statements about them |
 | 5 | Confirm venue facts on the live pages | Researchers | Open |
 | 6 | Pin the software environment for anyone who needs bit-identical reruns | Researchers | Partly done: environment recorded; results are not bit-identical across environments |
-| 7 | Register the six new top-level result files in `dashboard/data/evidence_map.json` (see below) | Researchers | **Open**: the dashboard was out of scope for this work and was not edited, so `tests/test_dashboard_evidence.py::test_every_scanned_result_and_gate_file_is_classified_and_no_entry_is_stale` fails on this branch |
+| 7 | Register the six new top-level result files in `dashboard/data/evidence_map.json` (see below) | Researchers | **Open**: the dashboard was out of scope for this work and was not edited, so two inventory tests fail on this branch (`tests/test_dashboard_evidence.py::test_every_scanned_result_and_gate_file_is_classified_and_no_entry_is_stale` and `tests/test_dashboard_diagnostics.py::test_no_provenance_check_fails_on_the_committed_repository`) |
 
 Proposed evidence-map entries for condition 7 (held-out seed-range match counts
 are 0 / 0 for every file; counted with a seven-digit-number scan):
@@ -188,4 +188,4 @@ fixed fits.
 | Author metadata present | **Not met** |
 | Measured GEO evidence | **Not available** (disclosed) |
 | `.md`, `.docx`, `.pdf` rebuilt from one source | Met (`sh paper/build_geo_cnn.sh`) |
-| Tests pass | Package tests pass; **one repository test fails** until condition 7 is met (dashboard evidence inventory); three CI-policy tests error in the working container only because `ssh-keygen` is not installed there |
+| Tests pass | Package tests pass (83). Full repository run on 8 December 2026 in the working container: 4,986 passed, 19 skipped, **2 failed** (both are the dashboard evidence inventory of condition 7), 407 errors that are all `FileNotFoundError: /usr/bin/ssh-keygen` (the tool is not installed in that container); three test modules were not collected because `streamlit` and `xgboost` are not installed there |
