@@ -242,7 +242,7 @@ def fiot_tables(s: dict) -> list:
     return out
 
 
-ARM2 = {"A320": "A320 (10 epochs)", "L320": "L320 (40 epochs)"}
+ARM2 = {"A320": "A320", "L320": "L320"}   # ten and 40 epochs; defined in the captions and in PROTOCOL2.md
 
 
 def follow_up_tables(s: dict, posthoc=None) -> list:

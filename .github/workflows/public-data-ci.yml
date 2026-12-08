@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - "research/public_data/**"
+      - "research/geo_pub/**"
+      - "configs/geo_pub*.json"
+      - "docs/results/geo_pub_*/**"
+      - "paper/geo_cnn_paper*"
+      - "paper/assemble_geo_cnn.py"
       - "research/__init__.py"
       - ".github/workflows/public-data-ci.yml"
       - "docs/results/public_data*"
@@ -30,6 +35,13 @@ jobs:
       - name: Install numerical and test dependencies only
         run: python -m pip install -e ".[dev]"
       - name: Compile external-data research code
-        run: python -m compileall -q research/public_data
+        run: python -m compileall -q research/public_data research/geo_pub
       - name: Test published schemas, recording isolation and detection arithmetic
         run: python -m pytest -q -rs research/public_data/tests tests/test_openset_metrics.py
+      - name: Test the added unknown scores and interval helpers
+        run: python -m pytest -q -rs research/geo_pub/tests
+      - name: Audit the frozen GEO-PUB results and the manuscript tables (no simulation, no fitting)
+        run: |
+          python paper/assemble_geo_cnn.py --check
+          python -m research.geo_pub.audit --results docs/results/geo_pub_1 --paper paper/geo_cnn_paper.md
+          python -m research.geo_pub.audit --results docs/results/geo_pub_2 --config configs/geo_pub2.json --paper paper/geo_cnn_paper.md
