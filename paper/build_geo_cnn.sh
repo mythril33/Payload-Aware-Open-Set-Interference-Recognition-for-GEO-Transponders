@@ -17,6 +17,7 @@ export SOURCE_DATE_EPOCH=1796688000
 export FORCE_SOURCE_DATE=1
 
 common="--from=markdown-implicit_figures --standalone --citeproc --fail-if-warnings
+  --lua-filter=keep_captions.lua
   --bibliography=geo_cnn_references.bib --metadata=link-citations:true"
 # shellcheck disable=SC2086
 pandoc geo_cnn_paper.md $common --output="$build_dir/geo_cnn_paper.docx"

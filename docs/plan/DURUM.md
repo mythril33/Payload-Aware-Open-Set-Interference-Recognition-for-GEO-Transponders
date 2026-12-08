@@ -42,7 +42,7 @@
   sayımlar aynı, ağırlıklar bit düzeyinde aynı değil (GEO doğruluk 0,703 →
   0,658). Makale bit düzeyinde tekrarlanabilirliği yalnız sabitlenmiş ortam
   için iddia ediyor.
-- **Makale:** yeni başlık, 14 bölüm, 18 + 26 tablo, 6 şekil, 25 sayfa.
+- **Makale:** yeni başlık, 14 bölüm, 18 + 26 tablo, 6 şekil, 27 sayfa.
   Tablolar üretilmiş dosyalardan satır satır kopyalanıyor
   (`paper/assemble_geo_cnn.py`); `sh paper/build_geo_cnn.sh` arşiv denetimini,
   iki GEO-PUB denetimini ve Word/PDF derlemesini çalıştırıyor.
