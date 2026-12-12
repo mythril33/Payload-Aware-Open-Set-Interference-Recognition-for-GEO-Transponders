@@ -39,7 +39,7 @@ The archived result files were not modified. All new evidence is in new files.
 | Diagnosis of the negative result | Pre-declared diagnostics plus a development-only check on validation data | manuscript Section 9.3, `docs/results/geo_pub_1/development_diagnostic.json` |
 | GEO-PUB/2 follow-up, fixed before its test data were generated | Decision rule on development data met (40 epochs: selection macro-F1 0.876 against 0.797); two arms × three seeds on a further fresh test set (240 groups; 474 known, 480 unknown) | `research/geo_pub/PROTOCOL2.md`, `docs/results/GEO_PUB_2_2026-12-08.md` |
 | Independent recomputation | `research/geo_pub/audit.py` recomputes every ranking metric and count with `geoml.openset_metrics`, reproduces the primary bootstrap intervals, checks role disjointness and that every manuscript table row equals the generated value | `sh paper/build_geo_cnn.sh` |
-| Literature and novelty audit | Bounded search, 73 + 6 verified bibliography entries, verification depth per entry | `paper/literature_audit.md` |
+| Literature and novelty audit | Bounded search, 73 + 6 verified bibliography entries, verification depth per entry | `paper/geo_cnn_literature_audit.md` |
 | Licence review | BLOCKED for redistribution; aggregate reporting only | `paper/DATASET_LICENSE_REVIEW.md` |
 | Author metadata | Requirements listed; nothing invented | `paper/AUTHOR_METADATA_REQUIRED.md` |
 | Manuscript rewritten | New title, 14 sections, limits per evidence domain, all tables generated | `paper/geo_cnn_paper.{md,docx,pdf}` |
@@ -102,7 +102,7 @@ to claim.
 
 ## 6. Novelty and contribution statement
 
-Defensible statement (from `paper/literature_audit.md`, Part I, Section 4):
+Defensible statement (from `paper/geo_cnn_literature_audit.md`, Section 4):
 
 > To our knowledge from a bounded search, this is the first openly reproducible
 > study that evaluates a multi-class interference classifier with post-hoc

@@ -34,7 +34,7 @@ verisi yok.
   araştırmacılardan bekleniyor
   ([yazar bilgileri](paper/AUTHOR_METADATA_REQUIRED.md),
   [lisans incelemesi](paper/DATASET_LICENSE_REVIEW.md),
-  [literatür denetimi](paper/literature_audit.md)).
+  [literatür denetimi](paper/geo_cnn_literature_audit.md)).
 
 Aşağıdaki bölümler 4 ve 24 Kasım 2026 tarihli ilk deneyleri anlatır ve
 değiştirilmeden korunmuştur.
