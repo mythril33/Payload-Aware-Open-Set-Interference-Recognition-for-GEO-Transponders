@@ -315,6 +315,7 @@ def _scores_block(run_dir: Path, committed_dir: Path, notes: list) -> dict:
     committed = sorted(p.name for p in (committed_dir / "scores").glob("*.npz"))
     run_scores = run_dir / "scores"
     identical, differing, missing = 0, [], []
+    value_differences = {}
     for name in committed:
         actual = _sha_or_none(run_scores / name)
         if actual is None:
@@ -323,10 +324,67 @@ def _scores_block(run_dir: Path, committed_dir: Path, notes: list) -> dict:
             identical += 1
         else:
             differing.append(name)
+            value_differences[name] = score_value_difference(run_scores / name, committed_dir / "scores" / name)
     extra = sorted(p.name for p in run_scores.glob("*.npz") if p.name not in committed) if run_scores.is_dir() else []
     if extra:
         notes.append(f"score tables without a committed counterpart: {', '.join(extra)}")
-    return {"total": len(committed), "identical": identical, "differing": differing, "missing": missing}
+    return {"total": len(committed), "identical": identical, "differing": differing, "missing": missing,
+            "value_differences": value_differences}
+
+
+def score_value_difference(run_file: Path, committed_file: Path):
+    """Describe how two score tables whose bytes differ differ in value, without copying any value.
+
+    Returns ``None`` when either file cannot be read as an ``.npz`` archive. Otherwise returns the
+    names of arrays whose structure (presence, dtype, shape) or non-float content differs, the
+    number of differing floating-point entries (NaN equal to NaN), the largest absolute and
+    relative difference among them and, for ``*__scores`` arrays, the scorer columns involved
+    (names from the table's ``scorers`` array). Only difference magnitudes enter the report: a
+    rounding-level difference (for example in the last bit of a BLAS product) is distinguishable
+    from a real change without exposing held-out scores.
+    """
+    import numpy as np  # local import: the rest of this module needs no numpy
+
+    try:
+        with np.load(run_file, allow_pickle=False) as a, np.load(committed_file, allow_pickle=False) as b:
+            run_arrays = {key: a[key] for key in a.files}
+            committed_arrays = {key: b[key] for key in b.files}
+    except Exception:  # noqa: BLE001 - any unreadable archive is reported as not comparable
+        return None
+    scorers = [str(x) for x in committed_arrays.get("scorers", [])]
+    structural, entries, max_abs, max_rel, columns = [], 0, 0.0, 0.0, set()
+    for key in sorted(set(run_arrays) | set(committed_arrays)):
+        x, y = run_arrays.get(key), committed_arrays.get(key)
+        if x is None or y is None or x.dtype != y.dtype or x.shape != y.shape:
+            structural.append(key)
+            continue
+        if x.dtype.kind != "f":
+            if not np.array_equal(x, y):
+                structural.append(key)
+            continue
+        unequal = ~((x == y) | (np.isnan(x) & np.isnan(y)))
+        if not unequal.any():
+            continue
+        if (np.isnan(x) != np.isnan(y)).any():
+            structural.append(key)
+            continue
+        entries += int(unequal.sum())
+        delta = np.abs(x[unequal] - y[unequal])
+        max_abs = max(max_abs, float(delta.max()))
+        max_rel = max(max_rel, float((delta / np.maximum(np.abs(y[unequal]), np.finfo(float).tiny)).max()))
+        if key.endswith("__scores") and x.ndim == 2 and len(scorers) == x.shape[1]:
+            columns.update(scorers[i] for i in np.nonzero(unequal.any(axis=0))[0])
+    return {"arrays_with_other_differences": structural, "float_entries_differing": entries,
+            "max_abs_difference": max_abs, "max_rel_difference": max_rel,
+            "scorer_columns": [s for s in scorers if s in columns]}
+
+
+def rounding_only(scores: dict, tolerance: float = 1e-12) -> bool:
+    """True when every differing score table differs only by float entries within ``tolerance`` (relative)."""
+    diffs = [scores.get("value_differences", {}).get(name) for name in scores["differing"]]
+    return bool(diffs) and not scores["missing"] and all(
+        d is not None and not d["arrays_with_other_differences"] and d["max_rel_difference"] <= tolerance
+        for d in diffs)
 
 
 def _analysis_block(analysis_dir, committed_dir: Path, arms: list):
@@ -493,6 +551,13 @@ def component_lines(report: dict) -> list:
             "MISSING" if len(scores["missing"]) == scores["total"] else "DIFFERENT")
         detail = "" if state == "SAME" else (f"({scores['identical']} identical, {len(scores['differing'])} differ, "
                                              f"{len(scores['missing'])} missing)")
+        if state == "DIFFERENT" and rounding_only(scores):
+            diffs = [scores["value_differences"][name] for name in scores["differing"]]
+            cols = sorted({c for d in diffs for c in d["scorer_columns"]})
+            detail += (f"; the differing tables differ only by floating-point rounding: "
+                       f"{sum(d['float_entries_differing'] for d in diffs)} entries, "
+                       f"max |diff| {max(d['max_abs_difference'] for d in diffs):.1e}"
+                       + (f", scorer columns {', '.join(cols)}" if cols else ""))
         rows.append((f"test score tables ({scores['total']})", state, detail))
     return rows
 
@@ -513,7 +578,11 @@ def result_line(report: dict) -> str:
     if total and same == total:
         line = f"RESULT: {same}/{total} fits reproduced bit for bit."
         if not result["bit_identical"]:
-            line += " Data manifest or test score tables are not all identical (see above)."
+            if report["data_manifest"]["match"] is not False and rounding_only(report["scores"]):
+                line += (" Some test score tables differ only by floating-point rounding (see above); "
+                         "they are not bit-identical.")
+            else:
+                line += " Data manifest or test score tables are not all identical (see above)."
         return line
     missing = sum(f["verdict"] == "MISSING" for f in report["fits"])
     different = sum(f["verdict"] == "DIFFERENT" for f in report["fits"])
@@ -589,6 +658,16 @@ def format_markdown(report: dict) -> str:
     if report["scores"]["differing"] or report["scores"]["missing"]:
         out += ["", "Score tables that differ: " + (", ".join(report["scores"]["differing"]) or "none") + ".  ",
                 "Score tables missing: " + (", ".join(report["scores"]["missing"]) or "none") + "."]
+        for name in report["scores"]["differing"]:
+            d = report["scores"].get("value_differences", {}).get(name)
+            if d is None:
+                out.append(f"- {name}: not readable as a score table; values not compared.")
+            else:
+                out.append(f"- {name}: {d['float_entries_differing']} float entries differ, max |diff| "
+                           f"{d['max_abs_difference']:.2e} (relative {d['max_rel_difference']:.2e})"
+                           + (f", scorer columns {', '.join(d['scorer_columns'])}" if d["scorer_columns"] else "")
+                           + (f"; other differences in {', '.join(d['arrays_with_other_differences'])}"
+                              if d["arrays_with_other_differences"] else "") + ".")
     if report["result"]["notes"]:
         out += ["", "## Notes", ""] + [f"- {note}" for note in report["result"]["notes"]]
     out += ["", "Simulation only; a reproduced checkpoint is evidence of computational reproducibility, not of "

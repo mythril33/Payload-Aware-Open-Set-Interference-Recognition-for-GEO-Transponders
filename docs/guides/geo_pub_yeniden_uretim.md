@@ -205,6 +205,30 @@ ayrıca gösterir. Eğitimi etkileyen bir dosya farklıysa satırda
 "TRAINING-RELEVANT" yazar. Yeni bir çalıştırmanın kaydettiği git revizyonu her
 zaman farklıdır; bu tek başına kod farkı sayılmaz.
 
+### Skor tablolarında yuvarlama farkı
+
+Bir skor tablosunun baytları farklıysa betik tabloyu açıp değerleri
+karşılaştırır. Değerlerin kendisini rapora yazmaz; yalnızca kaç girdinin
+farklı olduğunu, en büyük mutlak ve göreli farkı ve hangi skor sütunlarında
+olduğunu yazar. Bütün farklar göreli olarak 10⁻¹²'nin altındaysa satırda
+"differ only by floating-point rounding" görünür. Bu durumda tablolar bit bit
+aynı sayılmaz ve `--strict` yine 3 ile çıkar.
+
+2026-12-12'de, kayıtlı ortamda yapılan tam bir GEO-PUB/1 yeniden eğitiminde
+bu durum gerçekten görüldü:
+
+* 18 modelin ağırlıkları, eğitim çıktıları, seçilen epokları ve donmuş
+  değerleri kayıtla bit bit aynı çıktı.
+* 18 skor tablosunun 15'i bayt bayt aynıydı.
+* A160 kolunun üç tablosunda 14 girdi, en fazla 3,6 × 10⁻¹⁵ farkla
+  ayrıldı. Hepsi k-NN skor sütunlarındaydı (bu skor bir matris çarpımından
+  hesaplanıyor).
+* Analiz özeti (`summary.json`), kod revizyonu dışında kayıtla tamamen aynı
+  çıktı.
+
+Bu yüzden "bit bit aynı" iddiası bu çalıştırmada modeller için doğrulandı,
+skor tablolarının hepsi için doğrulanmadı.
+
 ## Ortam uyarısı (makale §9.7)
 
 Python, NumPy, PyTorch sürümü ya da iş parçacığı sayısı makaledekinden

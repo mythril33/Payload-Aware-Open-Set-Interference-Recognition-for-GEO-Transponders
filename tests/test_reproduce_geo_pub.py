@@ -122,7 +122,7 @@ def test_identical_run_is_same_bit_for_bit(repo, tmp_path):
     assert report["code"]["training_sources"] == {"total": 3, "changed": [], "missing": [], "added": [], "match": True}
     assert report["code"]["geo_pub_package"]["match"] and report["code"]["protocol_text"]["match"]
     assert report["code"]["current_checkout"]["geo_pub_package"]["match"]
-    assert report["scores"] == {"total": 4, "identical": 4, "differing": [], "missing": []}
+    assert report["scores"] == {"total": 4, "identical": 4, "differing": [], "missing": [], "value_differences": {}}
     assert report["environment"]["run_matches_committed"] is True
     json.dumps(report, allow_nan=False)                                     # strict-JSON serialisable
     assert "RESULT: 4/4 fits reproduced bit for bit." in compare.format_terminal(report)
@@ -577,3 +577,44 @@ def test_original_paper_runs_reproduce_the_committed_record(key, capsys):
     assert report["scores"]["identical"] == n and report["data_manifest"]["match"]
     assert report["code"]["training_sources"]["match"] and report["code"]["current_checkout"]["training_sources"]["match"]
     assert snapshot(run) == before
+
+
+def _score_table(path, values):
+    import numpy as np
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(path, scorers=np.array(["msp", "knn_k1"]), test_id__scores=np.asarray(values, dtype=float),
+             test_id__family=np.array(["clean", "cw"]))
+
+
+def test_rounding_level_score_difference_is_reported_without_values(repo, tmp_path):
+    run = make_run(repo, tmp_path / "run")
+    committed = repo / "docs" / "results" / "geo_pub_1" / "scores" / "A160-s0.npz"
+    _score_table(committed, [[0.5, 0.25], [0.75, 0.125]])
+    _score_table(run / "scores" / "A160-s0.npz", [[0.5, 0.25 + 2.0 ** -54], [0.75, 0.125]])
+    report = compare.compare_run(run, "geo-pub-1", repo_root=repo)
+    diff = report["scores"]["value_differences"]["A160-s0.npz"]
+    assert diff["float_entries_differing"] == 1 and diff["scorer_columns"] == ["knn_k1"]
+    assert diff["arrays_with_other_differences"] == [] and 0 < diff["max_abs_difference"] < 1e-15
+    assert compare.rounding_only(report["scores"]) and not report["result"]["bit_identical"]
+    text = compare.format_terminal(report)
+    assert "differ only by floating-point rounding" in text and "not bit-identical" in text
+    assert "0.25" not in json.dumps(report["scores"])                     # no score value is copied
+
+
+def test_real_score_difference_is_not_called_rounding(repo, tmp_path):
+    run = make_run(repo, tmp_path / "run")
+    committed = repo / "docs" / "results" / "geo_pub_1" / "scores" / "A160-s0.npz"
+    _score_table(committed, [[0.5, 0.25], [0.75, 0.125]])
+    _score_table(run / "scores" / "A160-s0.npz", [[0.5, 0.3], [0.75, 0.125]])
+    report = compare.compare_run(run, "geo-pub-1", repo_root=repo)
+    assert not compare.rounding_only(report["scores"])
+    text = compare.format_terminal(report)
+    assert "floating-point rounding" not in text and "not all identical" in text
+
+
+def test_unreadable_score_table_is_not_comparable(repo, tmp_path):
+    run = make_run(repo, tmp_path / "run")
+    write(run / "scores" / "A160-s0.npz", b"other scores")
+    report = compare.compare_run(run, "geo-pub-1", repo_root=repo)
+    assert report["scores"]["value_differences"] == {"A160-s0.npz": None}
+    assert not compare.rounding_only(report["scores"])
