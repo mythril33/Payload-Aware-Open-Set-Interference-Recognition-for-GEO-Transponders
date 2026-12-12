@@ -30,6 +30,7 @@ DASHBOARD_TESTS = (
     "tests/test_dashboard_rf.py",
     "tests/test_dashboard_diagnostics.py",
     "tests/test_dashboard_app.py",
+    "tests/test_dashboard_geo_pub.py",
     "tests/test_geo_pilot.py",
 )
 CPU_EXECUTION_TESTS = (
