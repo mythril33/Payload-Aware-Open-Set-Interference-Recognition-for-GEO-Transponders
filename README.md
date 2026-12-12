@@ -10,6 +10,35 @@ skorunun eğitimde bulunmayan sinyal türlerini ayırt etme başarısını ölç
 [Makale (Word)](paper/geo_cnn_paper.docx) ·
 [Makale (PDF)](paper/geo_cnn_paper.pdf) · [Markdown kaynak](paper/geo_cnn_paper.md)
 
+## 8 Aralık 2026: yeniden üretilebilirlik / karşılaştırmalı yöntem makalesi
+
+Makale, "A Reproducible CNN Baseline and Open-Set Evaluation for Simulated GEO
+Transponder Spectrograms and Measured GNSS Laboratory Data" başlığıyla baştan
+yazıldı. Yeni bir yöntem önermiyor. Simüle GEO kanıtı ile ölçülmüş GNSS
+laboratuvar kanıtını ayrı tutuyor ve olumsuz sonuçları koruyor. Ölçülmüş GEO
+verisi yok.
+
+- **GEO-PUB/1 (simülasyon, 18 eğitim, beş skor):** 240 yeni senaryo grubunda
+  474 bilinen ve 480 bilinmeyen test gözlemi. Bilinen doğruluk 0,793
+  (%95 aralık 0,774–0,813). En iyi AUROC 0,730 (MSP). Yalnız bilinen veriyle
+  ayarlanan eşiklerde hiçbir skor bilinmeyenlerin %16'sından fazlasını
+  reddetmedi. [Kayıt](docs/results/GEO_PUB_1_2026-12-08.md)
+- **GEO-PUB/2 (önceden ilan edilen takip deneyi):** dört kat uzun eğitim
+  doğruluğu yeni bir test kümesinde 0,795'ten 0,890'a çıkardı. Bilinmeyen reddi
+  en fazla %16,9'da kaldı. [Kayıt](docs/results/GEO_PUB_2_2026-12-08.md)
+- **FIOT-CNN/2 (ölçülmüş GNSS laboratuvar verisi, 31 eğitim):** sekiz sınıf
+  sırayla dışarıda bırakıldı. Hangi skorun işe yaradığı dışarıda bırakılan
+  sınıfa bağlı. [Kayıt](docs/results/FIOT_CNN2_2026-12-08.md)
+- [Yayın hazırlık değerlendirmesi](paper/PUBLICATION_READINESS.md):
+  **koşullu olarak yayına hazır**. Yazar bilgileri ve Fraunhofer lisans kararı
+  araştırmacılardan bekleniyor
+  ([yazar bilgileri](paper/AUTHOR_METADATA_REQUIRED.md),
+  [lisans incelemesi](paper/DATASET_LICENSE_REVIEW.md),
+  [literatür denetimi](paper/geo_cnn_literature_audit.md)).
+
+Aşağıdaki bölümler 4 ve 24 Kasım 2026 tarihli ilk deneyleri anlatır ve
+değiştirilmeden korunmuştur.
+
 Fraunhofer FIOT ölçümleriyle ikinci bir deney tamamlandı. CNN, hazır RGB
 spektrogramları üzerinde yeniden eğitildi ve 227 bilinen GNSS test kaydında
 **%91,63 doğruluk** elde etti. Energy skoru, eğitim dışında bırakılan 16 Chirp

@@ -1,0 +1,603 @@
+{
+  "protocol": "FIOT-CNN/2",
+  "publisher_revision": "2ae2c4d092db5a86de3ecdc058d8c3f2cbf97c26",
+  "split_sha256": {
+    "train": "d295bababaa6938626be0fd43bc190479b6aec6d730ea4bb7cf3ec94cbb663b5",
+    "test": "7fa00209df88ec5bcf42c08f22e5f26dfe02f727be75375f7121360a65a51155"
+  },
+  "recipe": {
+    "width": 8,
+    "epochs": 10,
+    "batch": 16,
+    "max_lr": 0.001,
+    "weight_decay": 0.0001,
+    "methods": [
+      "msp",
+      "energy",
+      "mahalanobis",
+      "knn",
+      "vim"
+    ],
+    "knn_k": 5,
+    "vim_principal_dim": 64,
+    "target_known_acceptance": 0.95
+  },
+  "source_revision": "a63828a2343180022ed747f1056f8971256566b2",
+  "source_sha256": {
+    "research/public_data/fiot_cnn2.py": "b3f150194ce4688d401f8dc5e1b2ddb8e4cbcd42db13620b5bd285e12df68233",
+    "research/public_data/fiot_cnn.py": "830a48d6231cbbdf84564311c49c8745c9d33b897b872c634a11c48ff5ddcf4b",
+    "research/public_data/FIOT_CNN2_PROTOCOL.md": "0bc3574ac513bc6bd57df457766bec8bfefa111e63bb7e989c71286f36684f03",
+    "research/geo_pub/scores.py": "8596c2c273af312edbb695efac6a8e12630bf49f7497c8d010282a1b0901e622",
+    "research/geo_pub/stats.py": "bbaa88011d2d1a00ef79363967233441fdea29c5682779e62a44ee7ec5f860d1",
+    "src/geoml/model.py": "0abe5bc4f76e5aa54a5e6080dcd8b05151536f12d058e7cf0b61951848a8d1f9",
+    "src/geoml/mahalanobis.py": "0fbbc984e0af6317ce12b100efeeec46f36e0e7ea9f1e8efd5e774b9d2713ac0",
+    "src/geoml/openset.py": "d1cd61b4d2a398ae547718573d3403acc1ed24310b8b6415b7096e8f6e87a4a9"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "torch_threads": 2
+  },
+  "fits": [
+    {
+      "holdout": 2,
+      "seed": 0,
+      "selected_epoch": 10,
+      "state_sha256": "a431f40249e9a78b62b1c002393a5ce30e1e4e8fbf13377d32d31dc695894c22",
+      "thresholds": {
+        "msp": 0.38127885710807186,
+        "energy": -3.7575899037455907,
+        "mahalanobis": 196.56080693341335,
+        "knn": 0.35367925196520505,
+        "vim": 8.394570766962072
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 1,
+      "selected_epoch": 6,
+      "state_sha256": "d609973c3b4e87cd4d0ecbba01807923e9c7fbf18f571ab4bf0b14f43f51365e",
+      "thresholds": {
+        "msp": 0.575352605310549,
+        "energy": -2.2412647082961437,
+        "mahalanobis": 188.9984692954376,
+        "knn": 0.34001604935737384,
+        "vim": 3.4111637800078323
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 2,
+      "selected_epoch": 9,
+      "state_sha256": "419651d5fb19eb0ac8fb7f634427e95655fb1467d794bdc2bb57c52d2a43a333",
+      "thresholds": {
+        "msp": 0.4405420816665987,
+        "energy": -3.3569494097797756,
+        "mahalanobis": 202.0950154004219,
+        "knn": 0.34198719476720163,
+        "vim": 10.403005716904927
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 3,
+      "selected_epoch": 9,
+      "state_sha256": "2469ff53e20710f68b108b2ff5857dd472a71d44cda57c8c4fe56e827e197672",
+      "thresholds": {
+        "msp": 0.416006326722401,
+        "energy": -3.6678718238979022,
+        "mahalanobis": 192.6887459056677,
+        "knn": 0.31141773652936416,
+        "vim": 6.636492202499013
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 4,
+      "selected_epoch": 10,
+      "state_sha256": "aefd0b36c3eeb659a976005baa4ec16aef373705fe4cea315986cd1ef4de5323",
+      "thresholds": {
+        "msp": 0.4518437980853013,
+        "energy": -3.482614174483706,
+        "mahalanobis": 223.42046797994809,
+        "knn": 0.32075370353250066,
+        "vim": 8.282609853794057
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 5,
+      "selected_epoch": 8,
+      "state_sha256": "5e5c61c3fdacddc39c9a8af1d922fb0114b4106f90687f63c0574a69c312c08e",
+      "thresholds": {
+        "msp": 0.39611118924312017,
+        "energy": -2.880102701336262,
+        "mahalanobis": 190.40600331517606,
+        "knn": 0.363606245139853,
+        "vim": 8.781967211045089
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 6,
+      "selected_epoch": 8,
+      "state_sha256": "30b65f7d5f5d1b959477ec578cb4405c1d72cae548b493a4149397b659f98155",
+      "thresholds": {
+        "msp": 0.41581913168470697,
+        "energy": -2.8953185570532574,
+        "mahalanobis": 204.69473792381717,
+        "knn": 0.34422192349821135,
+        "vim": 8.619817837514137
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 7,
+      "selected_epoch": 6,
+      "state_sha256": "e71f421aa239dd067b66b7c6558e5315041be25a331d0dc1ceab1e6e88996639",
+      "thresholds": {
+        "msp": 0.45843693686538345,
+        "energy": -2.8779904336728883,
+        "mahalanobis": 181.86734107482712,
+        "knn": 0.3190631678659331,
+        "vim": 5.746336283187597
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 8,
+      "selected_epoch": 9,
+      "state_sha256": "aee8c294adad461b527e857994efcb218864bc6eb9fd010dab27dbdeb1b27c2f",
+      "thresholds": {
+        "msp": 0.41269045014625216,
+        "energy": -3.2143183092520506,
+        "mahalanobis": 187.70019041562807,
+        "knn": 0.32273571054302935,
+        "vim": 6.335777657698739
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 2,
+      "seed": 9,
+      "selected_epoch": 8,
+      "state_sha256": "cca14f926c7b16c164f43f57510667652f32c7db183603b0d49eaee86ea2ddce",
+      "thresholds": {
+        "msp": 0.30707957333788594,
+        "energy": -4.2600312891969665,
+        "mahalanobis": 196.4970423058236,
+        "knn": 0.34514420321103967,
+        "vim": 8.769131405271125
+      },
+      "n": {
+        "fit": 504,
+        "selection": 163,
+        "calibration": 163
+      }
+    },
+    {
+      "holdout": 1,
+      "seed": 0,
+      "selected_epoch": 8,
+      "state_sha256": "ebeeff6ac2817d6ea28dad0292afd9b415ceaa6cac43396c87b3ddc0fa34d16a",
+      "thresholds": {
+        "msp": 0.40046463540957455,
+        "energy": -3.84989810242592,
+        "mahalanobis": 190.7634891452504,
+        "knn": 0.35105166707718183,
+        "vim": 9.222047371562477
+      },
+      "n": {
+        "fit": 453,
+        "selection": 145,
+        "calibration": 145
+      }
+    },
+    {
+      "holdout": 1,
+      "seed": 1,
+      "selected_epoch": 7,
+      "state_sha256": "97aeabb6ed86ab083feac7e982a776585cfb27ff9c85a26a9ae146e1a2fa2f53",
+      "thresholds": {
+        "msp": 0.47580083991524147,
+        "energy": -2.623676401050218,
+        "mahalanobis": 240.73874672763418,
+        "knn": 0.3231348041620195,
+        "vim": 8.306379256882344
+      },
+      "n": {
+        "fit": 453,
+        "selection": 145,
+        "calibration": 145
+      }
+    },
+    {
+      "holdout": 1,
+      "seed": 2,
+      "selected_epoch": 9,
+      "state_sha256": "2397347a25ab0d13c32d0e2ac37eec68e959c974be8addf3c48e4104f25c3657",
+      "thresholds": {
+        "msp": 0.46931217764276656,
+        "energy": -3.131394579247123,
+        "mahalanobis": 207.10730352687398,
+        "knn": 0.33913498819358984,
+        "vim": 10.732992923519703
+      },
+      "n": {
+        "fit": 453,
+        "selection": 145,
+        "calibration": 145
+      }
+    },
+    {
+      "holdout": 3,
+      "seed": 0,
+      "selected_epoch": 10,
+      "state_sha256": "20bdcac1db0ff207d0bc6232bb437a641ca5fe4fefa44e06e9da802daa43db02",
+      "thresholds": {
+        "msp": 0.3390663253997771,
+        "energy": -4.261176577574036,
+        "mahalanobis": 184.99393938969953,
+        "knn": 0.3316778713651218,
+        "vim": 10.834793872338347
+      },
+      "n": {
+        "fit": 503,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 3,
+      "seed": 1,
+      "selected_epoch": 9,
+      "state_sha256": "04aaacfc8dc482bd25fbeab277b01fefe1d16241505db8f1c8f8727777405836",
+      "thresholds": {
+        "msp": 0.407505744085743,
+        "energy": -2.9938226383551334,
+        "mahalanobis": 211.40546608354774,
+        "knn": 0.3500852624669327,
+        "vim": 8.985132078820714
+      },
+      "n": {
+        "fit": 503,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 3,
+      "seed": 2,
+      "selected_epoch": 7,
+      "state_sha256": "110c373f38e246ca23e670540707e62992d71d037460dc25823e0e348ab4760f",
+      "thresholds": {
+        "msp": 0.4506403135614915,
+        "energy": -3.265813602197212,
+        "mahalanobis": 200.94213764635208,
+        "knn": 0.32747953825649057,
+        "vim": 9.046068755355046
+      },
+      "n": {
+        "fit": 503,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 4,
+      "seed": 0,
+      "selected_epoch": 10,
+      "state_sha256": "1239ace229822dfbea2f6b5f192cda6ebf0df36b962de6b8258bb41c43d49930",
+      "thresholds": {
+        "msp": 0.35447632805335305,
+        "energy": -4.14728039489181,
+        "mahalanobis": 191.52657421255356,
+        "knn": 0.31516880404391023,
+        "vim": 10.191036309006819
+      },
+      "n": {
+        "fit": 502,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 4,
+      "seed": 1,
+      "selected_epoch": 8,
+      "state_sha256": "c67fa11ee0ea7ca097ff96a2d942d08ec7971f350c24afc277f03961ab5a7115",
+      "thresholds": {
+        "msp": 0.4803080599089943,
+        "energy": -2.8309956128165656,
+        "mahalanobis": 196.28430686309287,
+        "knn": 0.326576542674072,
+        "vim": 5.929800100467055
+      },
+      "n": {
+        "fit": 502,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 4,
+      "seed": 2,
+      "selected_epoch": 9,
+      "state_sha256": "e8365de040ffaf9996c7bf624daa84147b125a819271cb679931ffaea7aff115",
+      "thresholds": {
+        "msp": 0.3529785871027413,
+        "energy": -3.5653179055392576,
+        "mahalanobis": 165.12763022515742,
+        "knn": 0.30803650027705715,
+        "vim": 7.477032447885021
+      },
+      "n": {
+        "fit": 502,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 5,
+      "seed": 0,
+      "selected_epoch": 9,
+      "state_sha256": "ba8a5d676065c5b04b252918b853db88f905df0385aa8cdcef46a2a6efbeb970",
+      "thresholds": {
+        "msp": 0.5074468501453033,
+        "energy": -3.981972089663857,
+        "mahalanobis": 179.17599958460914,
+        "knn": 0.3199726767988352,
+        "vim": 8.815349830325816
+      },
+      "n": {
+        "fit": 500,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 5,
+      "seed": 1,
+      "selected_epoch": 9,
+      "state_sha256": "f1e997a8f70d65758880787f2b02fc76afbd50a11d6e745b9a057a3e8bcac5db",
+      "thresholds": {
+        "msp": 0.4475462215789576,
+        "energy": -3.2405188807901033,
+        "mahalanobis": 186.54574783342676,
+        "knn": 0.33514617730364443,
+        "vim": 7.044069482412999
+      },
+      "n": {
+        "fit": 500,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 5,
+      "seed": 2,
+      "selected_epoch": 8,
+      "state_sha256": "cf822cd38f2b3b4990a24adf351ae93a0cce1fada17be3947ba0f43a8cb3a9db",
+      "thresholds": {
+        "msp": 0.35668069109326306,
+        "energy": -3.3807029761666043,
+        "mahalanobis": 227.065757611835,
+        "knn": 0.31634402015068724,
+        "vim": 7.427200560900216
+      },
+      "n": {
+        "fit": 500,
+        "selection": 162,
+        "calibration": 162
+      }
+    },
+    {
+      "holdout": 6,
+      "seed": 0,
+      "selected_epoch": 8,
+      "state_sha256": "fff9c6f2cf6662a0b1b027873b3f67a8ac91b609b3f981e8face5eabab4ffeeb",
+      "thresholds": {
+        "msp": 0.5241280122906324,
+        "energy": -3.7895000662310827,
+        "mahalanobis": 181.92275452071735,
+        "knn": 0.34303895167686255,
+        "vim": 9.713674951117987
+      },
+      "n": {
+        "fit": 452,
+        "selection": 146,
+        "calibration": 146
+      }
+    },
+    {
+      "holdout": 6,
+      "seed": 1,
+      "selected_epoch": 8,
+      "state_sha256": "12959042d3bca0bbdd3bd38f8c7251fb0e76add290d50b9f6309f51d956a9308",
+      "thresholds": {
+        "msp": 0.48759583429578335,
+        "energy": -3.021938203182527,
+        "mahalanobis": 199.70195917837475,
+        "knn": 0.33908534987844585,
+        "vim": 7.2633246563768665
+      },
+      "n": {
+        "fit": 452,
+        "selection": 146,
+        "calibration": 146
+      }
+    },
+    {
+      "holdout": 6,
+      "seed": 2,
+      "selected_epoch": 8,
+      "state_sha256": "f29f0d4dc653b62f20900efc22f63d7b078b4fcee118d1c85f1dc74ad6522408",
+      "thresholds": {
+        "msp": 0.4619461313564871,
+        "energy": -3.2711629874194306,
+        "mahalanobis": 185.59916233355443,
+        "knn": 0.3185848571846128,
+        "vim": 8.8220438110332
+      },
+      "n": {
+        "fit": 452,
+        "selection": 146,
+        "calibration": 146
+      }
+    },
+    {
+      "holdout": 7,
+      "seed": 0,
+      "selected_epoch": 10,
+      "state_sha256": "919c0b9545a596e47f54d601b6199f1685f21561dafb527cdcc688419a4ba294",
+      "thresholds": {
+        "msp": 0.47436185147512233,
+        "energy": -3.5761013132807333,
+        "mahalanobis": 202.55294508168703,
+        "knn": 0.35011264910742,
+        "vim": 9.269738509224794
+      },
+      "n": {
+        "fit": 488,
+        "selection": 157,
+        "calibration": 157
+      }
+    },
+    {
+      "holdout": 7,
+      "seed": 1,
+      "selected_epoch": 8,
+      "state_sha256": "274a3cf8974637bc780ee3314ae10cc7d86941d7a11a12c025b6a5fd46a47467",
+      "thresholds": {
+        "msp": 0.549113758626597,
+        "energy": -2.704822441521263,
+        "mahalanobis": 219.8324194174657,
+        "knn": 0.33178029262575215,
+        "vim": 7.649186059557143
+      },
+      "n": {
+        "fit": 488,
+        "selection": 157,
+        "calibration": 157
+      }
+    },
+    {
+      "holdout": 7,
+      "seed": 2,
+      "selected_epoch": 8,
+      "state_sha256": "35a6ae7333fce0791f4e15ad91138b57a7f2f85dad2bd3d37b5979d489c093db",
+      "thresholds": {
+        "msp": 0.47145330965472043,
+        "energy": -3.293090737348119,
+        "mahalanobis": 255.3255225551078,
+        "knn": 0.3221703194473553,
+        "vim": 9.061916794271657
+      },
+      "n": {
+        "fit": 488,
+        "selection": 157,
+        "calibration": 157
+      }
+    },
+    {
+      "holdout": 8,
+      "seed": 0,
+      "selected_epoch": 9,
+      "state_sha256": "f7df6b64d41264c9b5ccf5ba058e145dac2d462e2240e061dd46d4e71effe633",
+      "thresholds": {
+        "msp": 0.4781145621135704,
+        "energy": -4.000347782606007,
+        "mahalanobis": 194.68692595792766,
+        "knn": 0.3360762041878006,
+        "vim": 8.766729888459361
+      },
+      "n": {
+        "fit": 531,
+        "selection": 171,
+        "calibration": 171
+      }
+    },
+    {
+      "holdout": 8,
+      "seed": 1,
+      "selected_epoch": 9,
+      "state_sha256": "8da3d58753ee463a78fb581d91172cacb488747787d980c9da21c978e64e7095",
+      "thresholds": {
+        "msp": 0.4522586416718942,
+        "energy": -2.9444742395783114,
+        "mahalanobis": 210.86348704671082,
+        "knn": 0.34071107175995874,
+        "vim": 7.46207089018968
+      },
+      "n": {
+        "fit": 531,
+        "selection": 171,
+        "calibration": 171
+      }
+    },
+    {
+      "holdout": 8,
+      "seed": 2,
+      "selected_epoch": 9,
+      "state_sha256": "f6a953ccf98e5557022ca5fe8ccf3ff2ac3a5f5b90dce222dc9c282f8f063eeb",
+      "thresholds": {
+        "msp": 0.42997541446375387,
+        "energy": -3.6055921814693437,
+        "mahalanobis": 197.22688184350648,
+        "knn": 0.33592424596407805,
+        "vim": 10.247847456834528
+      },
+      "n": {
+        "fit": 531,
+        "selection": 171,
+        "calibration": 171
+      }
+    }
+  ],
+  "statement": "No publisher-test image had been read when this record was written."
+}

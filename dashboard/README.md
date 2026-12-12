@@ -8,6 +8,7 @@ A local Streamlit application for understanding and inspecting this repository. 
 - **RF Explorer**: simulator-generated spectra, co- and cross-polarization observations, carrier plans and cancellation residuals, with units on every plot. Development roles only.
 - **Development runner**: starts a fixed list of bounded, CPU-only commands and shows progress, logs, errors and outputs.
 - **Model analysis**: confusion matrices, ROC curves, FPR at 95 % TPR, AUROC, training history and calibration, when they are stored in a result record.
+- **GEO-PUB training**: per-epoch training loss and validation-select macro-F1 of the GEO-PUB/1 and GEO-PUB/2 fits (comparative-methods paper), with the selected epoch marked, and whether each checkpoint matches the committed `FREEZE.json` by SHA-256. Read-only; see "GEO-PUB training page" below.
 - **Experiment browser**: each record labelled as verified historical, development pilot, unexecuted, gate or approval, or restricted.
 - **System diagnostics**: Python and package versions, CPU, memory, storage, GPU presence, test results and provenance checks.
 - **Setup guide**: this page.
@@ -22,7 +23,7 @@ A local Streamlit application for understanding and inspecting this repository. 
 
 The dashboard runs natively on Windows 10/11 with Python 3.12, without WSL2 and without administrator rights. The "Windows package CI" workflow runs the test suite on `windows-latest`.
 
-- **Runs natively**: every page (Dashboard, RF Explorer, Development runner, Model analysis, Experiment browser, System diagnostics, Setup guide), and the runner commands `preflight-gates`, `host-inventory`, `test-dashboard` and `test-cpu-execution`.
+- **Runs natively**: every page (Dashboard, RF Explorer, Development runner, Model analysis, GEO-PUB training, Experiment browser, System diagnostics, Setup guide), and the runner commands `preflight-gates`, `host-inventory`, `test-dashboard` and `test-cpu-execution`.
 - **Does not run natively**: the runner command `real-exercise`. Its governed script chain uses POSIX-only file locks (`fcntl`), so on native Windows the runner shows it as unavailable, with that reason, and refuses to start it. To run it on a Windows machine, use the WSL2 guide below, which remains the full-functionality path.
 - For a guided native-Windows install with launcher scripts, see the Turkish quick start `windows/BENIOKU.md`.
 
@@ -145,7 +146,7 @@ Each job has its own folder with `log.txt`, `job.json` and its outputs. Nothing 
 The dashboard has its own tests (`tests/test_dashboard_*.py`). They use synthetic fixtures and the simulator, and they never open held-out values. Run them from the dashboard's **System diagnostics** page, or from the repository folder with:
 
 ```bash
-python -m pytest -q tests/test_dashboard_commands.py tests/test_dashboard_jobs.py tests/test_dashboard_portable.py tests/test_dashboard_results.py tests/test_dashboard_evidence.py tests/test_dashboard_rf.py tests/test_dashboard_diagnostics.py tests/test_dashboard_app.py tests/test_geo_pilot.py
+python -m pytest -q tests/test_dashboard_commands.py tests/test_dashboard_jobs.py tests/test_dashboard_portable.py tests/test_dashboard_results.py tests/test_dashboard_evidence.py tests/test_dashboard_rf.py tests/test_dashboard_diagnostics.py tests/test_dashboard_app.py tests/test_dashboard_geo_pub.py tests/test_geo_pilot.py
 ```
 
 ## 11. One-click pilot backend (geo_pilot.py)
@@ -170,3 +171,12 @@ python dashboard/geo_pilot.py ui-status --json
 - Exit codes: 0 OK, 3 nothing running or found, 10 a pilot is already running (its `JOB_ID=` is printed), 11 the UI is already running, 12 port busy, 18 another job is running (its `JOB_ID=` is printed), 19 a job record is unreadable, 20 source not verified, 21 platform cannot run the pilot (native Windows, WSL1), 22 `torch`, `numpy` or `scipy` missing, 23 less than 5 GiB free in the run folder, 24 groups refused, 25 source verified but not a Git checkout, 30 failed, 31 cancelled, 32 timed out, 33 finished without a recorded exit status, 34 job record unreadable, 40 command refused, 41 process ownership could not be verified, 42 the UI still serves after `ui-stop` waited. When several preflight checks fail, the exit code is the first of 10, 18, 21, 24, 22, 20, 25, 19, 23; every code is listed in the JSON report.
 - WSL2 is recognised from the kernel release (`microsoft-standard` or `wsl2`); any other Microsoft kernel is WSL1, which cannot run the pilot, whatever `WSL_INTEROP` says.
 - A successful pilot proves the functional RF to train to calibrate to freeze flow. It is not a recognition-performance result and not the 21,350-observation benchmark.
+
+## 12. GEO-PUB training page
+
+The **GEO-PUB training** page shows how the GEO-PUB/1 (18 fits) and GEO-PUB/2 (6 fits) models of the comparative-methods paper trained. It reads a run directory through `research/geo_pub_repro/compare.py` and the committed `docs/results/geo_pub_1/FREEZE.json` or `docs/results/geo_pub_2/FREEZE.json`.
+
+- **Run directory**: a directory that contains `fits/` or `FREEZE.json`. It is either the `--out` directory of `scripts/reproduce_geo_pub.py` or the original paper run. The default is `$GEO_PUB_RUN_DIR` (GEO-PUB/1) or `$GEO_PUB2_RUN_DIR` (GEO-PUB/2) when set. Otherwise the default is the original run directory (`/opt/runs/geo-pub` or `/opt/runs/geo-pub2`), but only if it exists on this machine. You can type any other path; a path that is not such a directory is refused, with the reason shown.
+- **With a run directory**: the page draws two charts for the three seeds of the chosen arm. One shows the per-epoch training loss; the other shows the validation-select macro-F1, with the selected checkpoint marked. Both use 0-based epochs, as stored. The page also shows whether each checkpoint matches the committed `FREEZE.json` by SHA-256, the recorded Python/NumPy/PyTorch environment, and an "All fits" table. Clicking a table row selects that arm. For GEO-PUB/2, the page reports whether the A320 refits are byte-identical to the GEO-PUB/1 A320 checkpoints. It names the source of each side: a run directory, or the committed `FREEZE.json` when no run directory is available.
+- **Without a run directory**: the page shows only the committed summaries (selected epoch, validation-select macro-F1, checkpoint hash and environment per fit). The repository stores no per-epoch histories, so a run directory is needed for the curves.
+- It is read-only. It has no button, starts no process, trains nothing and writes no file. It shows the training role's loss, the selection role's macro-F1, recorded runtimes and hashes only. It shows no test observation, test score, threshold or test result.

@@ -1,5 +1,68 @@
 # Proje durumu ve eksik kaydı
 
+## Yayın iyileştirme çalışması: GEO-PUB/1, GEO-PUB/2, FIOT-CNN/2 ve yeni makale — 2026-12-08
+
+- Kapsam yalnız CNN makalesidir (`paper/geo_cnn_paper.*`). B2 kapıları
+  değişmedi: tam üretim, GPU, LOKO ve korumalı test **NO-GO**,
+  `benchmark_complete=false`. `src/` altında hiçbir dosya değişmedi. 4 ve
+  24 Kasım sonuç dosyaları değiştirilmedi. Çalışma dalı
+  `claude/charming-mendel-eauiz2`; PR açılmadı.
+- **GEO-PUB/1** ([protokol](../../research/geo_pub/PROTOCOL.md),
+  [kayıt](../results/GEO_PUB_1_2026-12-08.md)): protokol veri üretiminden önce
+  donduruldu. Altı kol × üç tohum = 18 eğitim, beş skor (MSP, Energy,
+  Mahalanobis ve iki ek skor: k-NN, ViM). Test: 240 yeni senaryo grubu, 474
+  bilinen + 480 bilinmeyen gözlem; ayrıca dört yük kayması testi (her biri 120
+  grup). Birincil kol A320: doğruluk 0,793 (0,774–0,813). Havuzlanmış AUROC
+  (bilinmeyen pozitif): MSP 0,730, Energy 0,720, ViM 0,626, k-NN 0,612,
+  Mahalanobis 0,321. Yaklaşık %92–94 bilinen kabulünde bilinmeyen reddi
+  %2–16. İki ek skor MSP'yi geçmedi. Plan maskesi yetkisiz taşıyıcıyı tanımak
+  için gerekli (duyarlılık 1,000 → 0,652), 0,25 MHz kaydırılınca temiz
+  gözlemlerin çoğu girişim olarak etiketleniyor. ViM ve Mahalanobis eşikleri
+  72 MHz transpondere taşınmıyor.
+- **Tanı (yalnız doğrulama verisi):** el yazımı bir tepe istatistiği güçlü
+  CW'yi kusursuz ayırıyor (AUROC 1,00; 5–15 dB), yani 10 epoch'luk tarif
+  yetersiz eğitilmiş. 40 epoch seçim makro-F1'ini 0,797'den 0,876'ya çıkardı.
+- **GEO-PUB/2** ([protokol](../../research/geo_pub/PROTOCOL2.md),
+  [kayıt](../results/GEO_PUB_2_2026-12-08.md)): test verisi üretilmeden önce
+  ilan edilen takip deneyi; karar kuralı sağlandı. Yeni test kümesinde (240
+  grup, 474 + 480 gözlem) 40 epoch doğruluğu 0,795'ten 0,890'a çıkardı
+  (+0,095; +0,076 … +0,114). AUROC dört skorda arttı (k-NN +0,134, MSP +0,031),
+  ancak en yüksek red oranı %16,9 (k-NN). Daha iyi sınıflandırıcı zayıf
+  bilinmeyen olayları güvenle "temiz" sayıyor. Sonuç: zayıf red yalnız
+  yetersiz eğitimle açıklanmıyor. A320 yeniden eğitimleri GEO-PUB/1 ağırlıklarıyla
+  bit düzeyinde aynı.
+- **FIOT-CNN/2** ([protokol](../../research/public_data/FIOT_CNN2_PROTOCOL.md),
+  [kayıt](../results/FIOT_CNN2_2026-12-08.md)): ölçülmüş GNSS laboratuvar
+  verisinde sekiz sınıf sırayla dışarıda bırakıldı (31 eğitim, Chirp için on
+  tohum). En iyi skor dışarıda bırakılan sınıfa göre değişiyor. Chirp'te MSP
+  on tohumda 16 kayıttan 0–9'unu reddetti. FIOT görüntüleri, kayıt bazlı
+  skorlar ve ağırlıklar lisans belirsizliği nedeniyle depoya konmadı.
+- **Arşiv tekrarları:** 4 Kasım ve 24 Kasım deneyleri aynı kod, ayar ve
+  tohumlarla farklı yazılım ortamında yeniden çalıştırıldı. Bölmeler ve
+  sayımlar aynı, ağırlıklar bit düzeyinde aynı değil (GEO doğruluk 0,703 →
+  0,658). Makale bit düzeyinde tekrarlanabilirliği yalnız sabitlenmiş ortam
+  için iddia ediyor.
+- **Makale:** yeni başlık, 14 bölüm, 18 + 26 tablo, 6 şekil, 27 sayfa.
+  Tablolar üretilmiş dosyalardan satır satır kopyalanıyor
+  (`paper/assemble_geo_cnn.py`); `sh paper/build_geo_cnn.sh` arşiv denetimini,
+  iki GEO-PUB denetimini ve Word/PDF derlemesini çalıştırıyor.
+- **Açık engeller:** yazar bilgileri yok
+  ([liste](../../paper/AUTHOR_METADATA_REQUIRED.md)); Fraunhofer lisansı
+  çözülmedi, yeniden dağıtım **BLOCKED**
+  ([inceleme](../../paper/DATASET_LICENSE_REVIEW.md)); ölçülmüş GEO verisi yok.
+  Sınıflandırma: **koşullu olarak yayına hazır**
+  ([değerlendirme](../../paper/PUBLICATION_READINESS.md)). Kimseyle iletişime
+  geçilmedi, izin alındığı iddia edilmedi.
+- **Bilinen test durumu:** altı yeni üst düzey sonuç dosyası panonun kanıt
+  haritasında (`dashboard/data/evidence_map.json`) henüz sınıflandırılmadı.
+  Pano bu çalışmanın kapsamı dışında tutulduğu için dosya değiştirilmedi;
+  `tests/test_dashboard_evidence.py` ve `tests/test_dashboard_diagnostics.py`
+  içindeki iki envanter testi bu dalda başarısız. Önerilen satırlar
+  değerlendirme belgesinin 8. bölümünde. Tam test koşusu (çalışma kabı,
+  8 Aralık): 4.986 geçti, 19 atlandı, 2 başarısız (ikisi de bu envanter),
+  407 hata (tamamı kapta `ssh-keygen` bulunmamasından); `streamlit` ve
+  `xgboost` kurulu olmadığı için üç test modülü toplanmadı.
+
 ## Fraunhofer FIOT ile CNN deneyi — 2026-11-24
 
 - Gerçek GNSS laboratuvar verisindeki 1.121 RGB spektrogram, yayımlanan

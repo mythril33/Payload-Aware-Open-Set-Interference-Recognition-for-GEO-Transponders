@@ -24,6 +24,7 @@ PAGES = {
     "rf": "from ui import rf_explorer; rf_explorer.render()",
     "runner": "from ui import runner; runner.render()",
     "models": "from ui import models; models.render()",
+    "geo_pub": "from ui import geo_pub; geo_pub.render()",
     "experiments": "from ui import experiments; experiments.render()",
     "diagnostics": "from ui import diagnostics; diagnostics.render()",
     "setup": "from ui import setup_guide; setup_guide.render()",
@@ -42,7 +43,7 @@ def test_each_page_renders_without_an_exception(name, tmp_path, monkeypatch):
     assert [str(e.value) for e in at.exception] == []
 
 
-def test_the_full_application_entry_point_loads_with_all_seven_pages(tmp_path, monkeypatch):
+def test_the_full_application_entry_point_loads_with_all_eight_pages(tmp_path, monkeypatch):
     monkeypatch.setenv("GEO_DASHBOARD_HOME", str(tmp_path / "run-home"))
     at = AppTest.from_file(str(DASHBOARD / "app.py"), default_timeout=240).run()
     assert [str(e.value) for e in at.exception] == []

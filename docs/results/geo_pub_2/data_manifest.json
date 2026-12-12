@@ -1,0 +1,125 @@
+{
+ "protocol": "GEO-PUB/2",
+ "generator_sha256": {
+  "__init__.py": "fed3f675bdd0ce44073fec6a170ec73f752e5225927215dc460de04dab6da007",
+  "asi.py": "f229e259dfef0ab46f7408c59d2dfa1cb2a5509cd69ff37bf7313e2bc535fb21",
+  "b2_dataset.py": "2a215a438e04ccd0d53a7ffa9d72fcc8f7700c9862e172f633f6a9de58bdd62c",
+  "b2_features.py": "5172e59228c1a54aa0aa866c9a5bdfb7e4e558bb54cca750b24e89ee3b98143e",
+  "b2_k17d.py": "6c2d80e2cf13445ea1cf7826c464e48661baae0248d280d7d8b19d1c6c6248e9",
+  "b2_matched_dataset.py": "cb175fed5f5fdd7c5a1738f62c3c52e72fd9df3682ea4b1ad1bdbf52d939883f",
+  "b2_protocol.py": "510f6dcd1e8ce0bda98b23cd8ec19ff7bbcfbdd4e3373bfe82876fc15ae2feb5",
+  "b2_scenarios.py": "688e5275af0d44527e152d6c520087f5a0f2464f5e1bc382851c916e0dc66012",
+  "b2_test_dataset.py": "9f6371fa8112cb88c2b7ea9837b5c1b431242929adca1a4229caec0c5948408c",
+  "cancellation.py": "0e93258e565fde5d568a3a74d2c0e8b694a7c70d993be663aaf02bf0ffe6c3b2",
+  "cid.py": "1b52f9289b72146af70350846b7147c307b878ff6da75fb2d7f1b5072950f350",
+  "classes.py": "0c28a077afe3e9da49718aed04588cc519febc19b96e85352007f8b094a36c7b",
+  "dataset.py": "4f743e89428a76dd79b2234edbac7d2364a71d75fe113e94ef452ebcf2e5faea",
+  "dual.py": "20f3652a458fd9fbdabaf23b612880414c5e869302ddf8feb5e57f99eec14d18",
+  "dual_dataset.py": "6160eeeee3fe8292c340f4df0adf2757871fa827b57fd416486527118e2fa280",
+  "event_dataset.py": "aa0a5c9d7e648b25d3ed8b63b3c157ebeb13df045e1458dae7cc04d12cb0cc78",
+  "events.py": "7b56ff6d8d8657d7e9863eedafc0ec11eb6a038f55d2175b558feec954e98f92",
+  "interferers.py": "eb2d20c999b4a1f744e93f8aec062576e519c8df7be935012e371a671efa0383",
+  "observed_receiver.py": "7dae7440ea07197232649ed0e8ea127974aef3c4d8c1b3a22eeae4fa780ec736",
+  "payload.py": "01e364122bc6742ac3613a1ae2db28aa196ad33f60351d936ba36258d13a19aa",
+  "phase_noise.py": "529493b773f81df9e0e51b020b74a0bd52fdb4d4e5effc2cb741a18165142a96",
+  "plan.py": "470bd9aef9729940d510fc9c883ee9df50bcff6800738bea13902e8f8edd14b2",
+  "polarization.py": "0d8c4c20a5d38b1e02287bbb74e81ad86172437b4d2b3d10beefaeedcf7ca7f7",
+  "protocol.py": "815c8861eaf33f2d78239c0cbb676770f0c40d43b496f48c3f86b4d6f822c16f",
+  "scenario.py": "ac15f57154c9af1c5d0c5cc79420dfff58884ac9def95eef0fbec8e64d2d592d",
+  "sensor.py": "e78151a893e617b7eaa3af8016b4e47ee25a61e15eb30e37093bbf84971c3226",
+  "unknowns.py": "5c5219b52c6133f0168f2eecd47880f71f8f21326cd15a641b99971db19fef23",
+  "waveform.py": "308641f19a573b7ee5897d7cac11d0d87e28e1200e0c53c61ddff09fd9abdf90",
+  "data/dvbs2_twta.json": "0da3a624f9e94058ed100d6c06b62aff08f49f3a5a93df3ddc23f4b3f082c4f1",
+  "data/mux_fir.npz": "58b78bdaf6b749f9f45e8c1f0541674ad0d81f9bd6f17762e667965cd8ba11e8",
+  "data/opendpd_mp.json": "4ff38b21739fa93d4c232603dbf469e439f6dc4c2dd67ff78ceee23fe11c7dce"
+ },
+ "artifacts": {
+  "known_train": {
+   "request": {
+    "kind": "known",
+    "split": "train_nl",
+    "offset": 1680,
+    "n": 320
+   },
+   "n_samples": 1585,
+   "n_groups": 320,
+   "per_family": {
+    "clean": 320,
+    "cw": 320,
+    "overdrive": 320,
+    "swept_cw": 320,
+    "unauthorized": 305
+   },
+   "sha256": {
+    "known_train.npz": "ce60adbc15a02b1ac8094531e28b59cd8611d805cf42cf305a5269cdbb6ecfd4",
+    "known_train.meta.jsonl": "3dd4c5d735eeb14a0875b6620539fd2319f94d65a80e74868c00233a607aede5"
+   }
+  },
+  "known_val": {
+   "request": {
+    "kind": "known",
+    "split": "val_nl",
+    "offset": 220,
+    "n": 80
+   },
+   "n_samples": 397,
+   "n_groups": 80,
+   "per_family": {
+    "clean": 80,
+    "cw": 80,
+    "overdrive": 80,
+    "swept_cw": 80,
+    "unauthorized": 77
+   },
+   "sha256": {
+    "known_val.npz": "bb59eddfe0be465fc56f50a8dcc12646028b7654024e0e41faf4723679eba760",
+    "known_val.meta.jsonl": "4d4bd3b6e4ced341d01b1bf019d3831c6e80e122dca8185b4cf2b2b8a823087a"
+   }
+  },
+  "known_test_id": {
+   "request": {
+    "kind": "known",
+    "split": "test_id_nl",
+    "offset": 140,
+    "n": 120
+   },
+   "n_samples": 594,
+   "n_groups": 120,
+   "per_family": {
+    "clean": 120,
+    "cw": 120,
+    "overdrive": 120,
+    "swept_cw": 120,
+    "unauthorized": 114
+   },
+   "sha256": {
+    "known_test_id.npz": "6dbe2fa115a877d919f753dee21a6bceac05a8c840ad7f0a1510f23b0f27b5b7",
+    "known_test_id.meta.jsonl": "b0a17339daf83baa4d9e90c73afcd4686912fd66509ecbd5b041bd43255fd64d"
+   }
+  },
+  "unknown_test_id": {
+   "request": {
+    "kind": "unknown",
+    "split": "test_id_nl",
+    "first_seed": 960000,
+    "n": 120,
+    "families": [
+     "pulsed",
+     "wideband_noise",
+     "intermittent_bursts"
+    ]
+   },
+   "n_samples": 360,
+   "n_groups": 120,
+   "per_family": {
+    "intermittent_bursts": 120,
+    "pulsed": 120,
+    "wideband_noise": 120
+   },
+   "sha256": {
+    "unknown_test_id.npz": "06e75dc9a55d5599ea71941dfaea5a2f4dc3c43de41c8a0cce2dde60a5c0f7eb",
+    "unknown_test_id.meta.jsonl": "bbc003474abe85bcb7d54a0887a7a2210630cc899cc5dba343f7ae51d5782f6f"
+   }
+  }
+ }
+}

@@ -1,0 +1,541 @@
+{
+ "protocol": "GEO-PUB/2",
+ "config": {
+  "protocol": "GEO-PUB/2",
+  "source_protocol": "A1, frozen 2026-10-09",
+  "unknown_protocol": "U1-dev/1 families with GEO-PUB/1 link overrides",
+  "known": {
+   "train": {
+    "split": "train_nl",
+    "offset": 1680,
+    "n": 320
+   },
+   "val": {
+    "split": "val_nl",
+    "offset": 220,
+    "n": 80
+   },
+   "test_id": {
+    "split": "test_id_nl",
+    "offset": 140,
+    "n": 120
+   }
+  },
+  "unknown": {
+   "test_id": {
+    "first_seed": 960000,
+    "n": 120
+   }
+  },
+  "holdout_label": "swept_cw",
+  "calibration_fraction": 0.5,
+  "split_seed": 0,
+  "target_acceptance": 0.95,
+  "training_seeds": [
+   0,
+   1,
+   2
+  ],
+  "training": {
+   "batch": 16,
+   "width": 8,
+   "time_pool": 4,
+   "lr": 0.001,
+   "weight_decay": 0.0001,
+   "augment": true
+  },
+  "arms": {
+   "A320": {
+    "train_groups": 320,
+    "epochs": 10,
+    "view": "plan_ref"
+   },
+   "L320": {
+    "train_groups": 320,
+    "epochs": 40,
+    "view": "plan_ref"
+   }
+  },
+  "primary_arm": "L320",
+  "scorers": [
+   "msp",
+   "energy",
+   "mahalanobis",
+   "knn",
+   "vim"
+  ],
+  "mahalanobis_regularization": 0.1,
+  "knn_k": 5,
+  "vim_principal_dim": 64,
+  "plan_shift_hz": [
+   -1000000.0,
+   -500000.0,
+   -250000.0,
+   250000.0,
+   500000.0,
+   1000000.0
+  ],
+  "bootstrap": {
+   "n": 2000,
+   "seed": 20261208
+  },
+  "c_over_i_bins_db": [
+   5.0,
+   15.0,
+   25.0,
+   35.0
+  ]
+ },
+ "code": {
+  "revision": "5a7a7e3c37a98afc199764caba84742b83b9f2f0",
+  "src_sha256": {
+   "geoml/__init__.py": "36d9afb2c93bdf7bf87734caae8a96946e6b41aab5000c2402909589e14095a9",
+   "geoml/artifacts.py": "642bc0ec1d0155460be5c609a08e0d2775705ff393e5d1a9064168d011055477",
+   "geoml/b2_a5.py": "64e24110cc7f08b45a5cb86827040b4ffbf46deacaa88596a7259f6852fa555f",
+   "geoml/b2_a5_plan.py": "938622a6f558c2d808e3b16c9163efe33394235d6ffefb20fbe6afbae65f1600",
+   "geoml/b2_a5_replay.py": "5bfbb4d188b17ee88523c985011943f7484feb7736bd1af1303fbf61b9380aeb",
+   "geoml/b2_c2.py": "3168f193192ff8e5fa7d2b908603877f415b4edb35f63dd679bc0d5c1026db06",
+   "geoml/b2_campaign.py": "cdb86fb2b2410cb08e57aff8df242a0438a59fa8c9eee6adb7cc49ce00a1bfc0",
+   "geoml/b2_data.py": "4928c7e4bc2fd47d7c561f8480525e9b8d52352a4bd96eb37e8908e14b91c8e1",
+   "geoml/b2_e9_contract.py": "3b867b50bad55ae08e8521f8fec7f33d888b765431c505d5e6753f7507db0b71",
+   "geoml/b2_edsc.py": "382204e426669201f2c8b97de15d05dbafd3f199aa208193c7475a192c301a01",
+   "geoml/b2_edsc_metrics.py": "11ce46ae2236ae30e64570ca31e0071c73151dabf08c634f470cf8eea0f0c61b",
+   "geoml/b2_execution.py": "f07ed42989334acb4ea35d06af9892ed32e210d5f2f002f158438bf5301e023f",
+   "geoml/b2_experiment.py": "e3e0f97a60521b2137ac0bcf23e01af775756c4913cc7f5d400a1f2145e389a1",
+   "geoml/b2_expert.py": "6a274d808862843cfa32a68e80e264567c3c5f1598599d4d6e978895257e5562",
+   "geoml/b2_loko.py": "c6e65dae7c2719a4d6d1c9f035896778a367fa564f70dc5d7c2575581aef311a",
+   "geoml/b2_loko_matrix.py": "9c23f19d91e54752d112e4de926bf68bcb01a958a8c7dcfa2f6854398989a7d7",
+   "geoml/b2_model.py": "96d444780f547a47042f9bbf8644841ca9250e7f383297e9aa03891c849fe610",
+   "geoml/b2_observed_experiment.py": "c888942fea9c6fd17cbf6e455bfe1b8a4a05503de04006f18afcabbf44a12cb4",
+   "geoml/b2_production_evaluation.py": "18ff6f86ce2c3880dbc418be7ff164a148b051978386792e0a3e6d38215e8af1",
+   "geoml/b2_production_reporting.py": "844631f17a191c08128d94bbc7977696f33d243f69f5ba3ac67017d8d5e830a1",
+   "geoml/b2_production_training.py": "00469021813c28c8af2b2b56de74ed1e166e05a82dfd245d2428e2ff7e696a35",
+   "geoml/b2_stream.py": "b298895f7f42411f2240d65978cd6c48ceb8fac7fc45b882d2afeac783709cc9",
+   "geoml/b2_train.py": "4d6d8798515f0cfa055a25d006d27db37187a8f14617fb9846ba1183dad044d7",
+   "geoml/b2_xgb.py": "59244a39fc1ff30fe1eb5f9e03e35e7c6ec25ad97966369ce062733ff2e0821b",
+   "geoml/b2_xgb_metrics.py": "fe007b24f75b3fbdf1542b002969a09da5662df3f52d6c520a57a0c2a05985bc",
+   "geoml/b2_xgb_model.py": "5ddc01511c93274dd4bb5cb9a0eefb17538b864c334dca0d0cbb812cc3e3ff47",
+   "geoml/calibration.py": "081cf3fdcc5954a422bc40c7017ff95750a88d8cba7c808c3f2fd7fe4b6da1ae",
+   "geoml/cfar.py": "7278de278fd1b29fb04ac5fabaf009a4f4e5ee4e9cb3ebe462dc8e22eb567c8d",
+   "geoml/data.py": "60b9ea1f85ec12769c78b43b8eb46161a096b3d7548826f671f3f966fb9094b4",
+   "geoml/dual_experiment.py": "5e8777aa409afa054f812cc69821f7ecfb4220f0cc9d7be35b47a64f7b10bb9a",
+   "geoml/edsc.py": "6bb8e2a6fba89c0bb85f28e6d4eaa99da97da9d5c82f87b6385589742a542061",
+   "geoml/evaluation.py": "87792c84c85352b366a6dd36c9465400017c9b18a6e30927e0bfd22db4ae2162",
+   "geoml/experiment.py": "5569efff230a955ab6c943c13e62b0b7ecdc67c8150ad9ac50214ff142394f98",
+   "geoml/mahalanobis.py": "0fbbc984e0af6317ce12b100efeeec46f36e0e7ea9f1e8efd5e774b9d2713ac0",
+   "geoml/metrics.py": "0f3f8bc78b2b5a887531b4172c5de48a3f5560619cdde67543ca6d20ebda4426",
+   "geoml/model.py": "0abe5bc4f76e5aa54a5e6080dcd8b05151536f12d058e7cf0b61951848a8d1f9",
+   "geoml/openset.py": "d1cd61b4d2a398ae547718573d3403acc1ed24310b8b6415b7096e8f6e87a4a9",
+   "geoml/openset_metrics.py": "81c1cffcf1f53bb07713eca70ddc4d8358283d142cb8b6a05205133bc4b45e66",
+   "geoml/pipeline.py": "e9c2dfa34d69d029644c09fb69a00427fbbdb9c4b13285f6d1e91faed7945f0c",
+   "geoml/plan_shortcut.py": "9e5d233d1842efd11dbe023870ae34f41080d1482755a50b360625897d1464e6",
+   "geoml/robustness.py": "f694ea899a5cc499228d1bf34a97d18466cd99e86ef27749cf463670b650c248",
+   "geoml/train.py": "c9bdc90077cd6e72acda8b15f54360a719a07d56a95ea279304d0df94cb0e1b6",
+   "geosim/__init__.py": "fed3f675bdd0ce44073fec6a170ec73f752e5225927215dc460de04dab6da007",
+   "geosim/asi.py": "f229e259dfef0ab46f7408c59d2dfa1cb2a5509cd69ff37bf7313e2bc535fb21",
+   "geosim/b2_dataset.py": "2a215a438e04ccd0d53a7ffa9d72fcc8f7700c9862e172f633f6a9de58bdd62c",
+   "geosim/b2_features.py": "5172e59228c1a54aa0aa866c9a5bdfb7e4e558bb54cca750b24e89ee3b98143e",
+   "geosim/b2_k17d.py": "6c2d80e2cf13445ea1cf7826c464e48661baae0248d280d7d8b19d1c6c6248e9",
+   "geosim/b2_matched_dataset.py": "cb175fed5f5fdd7c5a1738f62c3c52e72fd9df3682ea4b1ad1bdbf52d939883f",
+   "geosim/b2_protocol.py": "510f6dcd1e8ce0bda98b23cd8ec19ff7bbcfbdd4e3373bfe82876fc15ae2feb5",
+   "geosim/b2_scenarios.py": "688e5275af0d44527e152d6c520087f5a0f2464f5e1bc382851c916e0dc66012",
+   "geosim/b2_test_dataset.py": "9f6371fa8112cb88c2b7ea9837b5c1b431242929adca1a4229caec0c5948408c",
+   "geosim/cancellation.py": "0e93258e565fde5d568a3a74d2c0e8b694a7c70d993be663aaf02bf0ffe6c3b2",
+   "geosim/cid.py": "1b52f9289b72146af70350846b7147c307b878ff6da75fb2d7f1b5072950f350",
+   "geosim/classes.py": "0c28a077afe3e9da49718aed04588cc519febc19b96e85352007f8b094a36c7b",
+   "geosim/dataset.py": "4f743e89428a76dd79b2234edbac7d2364a71d75fe113e94ef452ebcf2e5faea",
+   "geosim/dual.py": "20f3652a458fd9fbdabaf23b612880414c5e869302ddf8feb5e57f99eec14d18",
+   "geosim/dual_dataset.py": "6160eeeee3fe8292c340f4df0adf2757871fa827b57fd416486527118e2fa280",
+   "geosim/event_dataset.py": "aa0a5c9d7e648b25d3ed8b63b3c157ebeb13df045e1458dae7cc04d12cb0cc78",
+   "geosim/events.py": "7b56ff6d8d8657d7e9863eedafc0ec11eb6a038f55d2175b558feec954e98f92",
+   "geosim/interferers.py": "eb2d20c999b4a1f744e93f8aec062576e519c8df7be935012e371a671efa0383",
+   "geosim/observed_receiver.py": "7dae7440ea07197232649ed0e8ea127974aef3c4d8c1b3a22eeae4fa780ec736",
+   "geosim/payload.py": "01e364122bc6742ac3613a1ae2db28aa196ad33f60351d936ba36258d13a19aa",
+   "geosim/phase_noise.py": "529493b773f81df9e0e51b020b74a0bd52fdb4d4e5effc2cb741a18165142a96",
+   "geosim/plan.py": "470bd9aef9729940d510fc9c883ee9df50bcff6800738bea13902e8f8edd14b2",
+   "geosim/polarization.py": "0d8c4c20a5d38b1e02287bbb74e81ad86172437b4d2b3d10beefaeedcf7ca7f7",
+   "geosim/protocol.py": "815c8861eaf33f2d78239c0cbb676770f0c40d43b496f48c3f86b4d6f822c16f",
+   "geosim/scenario.py": "ac15f57154c9af1c5d0c5cc79420dfff58884ac9def95eef0fbec8e64d2d592d",
+   "geosim/sensor.py": "e78151a893e617b7eaa3af8016b4e47ee25a61e15eb30e37093bbf84971c3226",
+   "geosim/unknowns.py": "5c5219b52c6133f0168f2eecd47880f71f8f21326cd15a641b99971db19fef23",
+   "geosim/waveform.py": "308641f19a573b7ee5897d7cac11d0d87e28e1200e0c53c61ddff09fd9abdf90",
+   "geosim/data/dvbs2_twta.json": "0da3a624f9e94058ed100d6c06b62aff08f49f3a5a93df3ddc23f4b3f082c4f1",
+   "geosim/data/mux_fir.npz": "58b78bdaf6b749f9f45e8c1f0541674ad0d81f9bd6f17762e667965cd8ba11e8",
+   "geosim/data/opendpd_mp.json": "4ff38b21739fa93d4c232603dbf469e439f6dc4c2dd67ff78ceee23fe11c7dce"
+  },
+  "geo_pub_sha256": {
+   "research/geo_pub/__init__.py": "813eedd830a713b8f829a3353f3558326899beeb7470364fc96acae426f9027a",
+   "research/geo_pub/analyze.py": "01a6dbd532146ca315fb4d59595dd9f7ab68683f3c0f8bc794c0986fa2c67e27",
+   "research/geo_pub/analyze2.py": "484ec73881de1c5266017828d8ff4204ccd92fd70a92c1a2100db3a4999e60fa",
+   "research/geo_pub/audit.py": "ed6b0c9aaa06b9ea8dc201be4e739826ce78b420cfb2dc5e7553bb82b67d1740",
+   "research/geo_pub/data.py": "7f8b63cec0a2f38ce77af4c32b30914ea6a8def8165d02a5cce238b1f0b54677",
+   "research/geo_pub/devcheck.py": "eb241cdb0281271f5bc0c81df5da03074f86114b2b58e814754690714c0e42b0",
+   "research/geo_pub/figures.py": "be2aada7a2fbf51cee2ca7cc03b2e5559258a2ee0f4e9b2423cfb6a4c25ffbf5",
+   "research/geo_pub/posthoc.py": "3efbecec9ca9693716531e1a6e084e4e14ad84cf36d2c32b6ded7fb2ba77067d",
+   "research/geo_pub/run.py": "b2f0420d8c8977270a64c173761741861df4adc3cfd346c21a408af010b54e3c",
+   "research/geo_pub/scores.py": "8596c2c273af312edbb695efac6a8e12630bf49f7497c8d010282a1b0901e622",
+   "research/geo_pub/stats.py": "bbaa88011d2d1a00ef79363967233441fdea29c5682779e62a44ee7ec5f860d1",
+   "research/geo_pub/tables.py": "b8f6b46630d8f3fbf63a5490caecfaa6846c3ff384aed0c2c5aea345ffc0882a"
+  },
+  "config_sha256": "4426f5dc74f104c460a82856e79c9b38ddfabce0d0a915fca3c376d5aa011883",
+  "protocol_sha256": "5c9e0dfd8edd45554348c2d804f5592164533d23f3adac74dfbc3634bac26ec7"
+ },
+ "data_manifest_sha256": "b2e89bbc9310f77e2f1b86c7ba0ae1d67ef009335fa78939451d9bdb70058483",
+ "fits": {
+  "A320-s0": {
+   "checkpoint_sha256": "0e2711b398e05950ee3f9963b9e7a236ac0fe776670a46a501e903d372ac4261",
+   "train_outputs_sha256": "3d576b4ca20be73dd0e9b3de4f6799c3a9a77c17eab5111ab83640454792d3ad",
+   "thresholds": {
+    "msp": 0.4919019163222098,
+    "energy": -2.4143616706805746,
+    "mahalanobis": 95.54052237841833,
+    "knn": 0.22518605095729152,
+    "vim": 3.965503049604627
+   },
+   "calibration_acceptance": {
+    "msp": 0.9559748427672956,
+    "energy": 0.9559748427672956,
+    "mahalanobis": 0.9559748427672956,
+    "knn": 0.9559748427672956,
+    "vim": 0.9559748427672956
+   },
+   "partitions": {
+    "train": {
+     "n_samples": 1265,
+     "n_groups": 320,
+     "per_class": [
+      320,
+      320,
+      305,
+      320
+     ]
+    },
+    "selection": {
+     "n_samples": 158,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      38,
+      40
+     ]
+    },
+    "calibration": {
+     "n_samples": 159,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      39,
+      40
+     ]
+    }
+   },
+   "best_epoch": 9,
+   "best_val_macro_f1": 0.7809419496166484,
+   "n_parameters": 78132,
+   "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2
+   }
+  },
+  "A320-s1": {
+   "checkpoint_sha256": "6bd112285bea61b0bc71b916638555a962363f101e39f6e0a4ddc7667132ca6a",
+   "train_outputs_sha256": "06aa53e515f816387dfdb40abb7a9891dcfb0ff2bf6dff8fcd3108ffa6773b0e",
+   "thresholds": {
+    "msp": 0.5014157964851231,
+    "energy": -1.3343173051959631,
+    "mahalanobis": 129.5776669613386,
+    "knn": 0.24424750294553962,
+    "vim": 4.0780951984537595
+   },
+   "calibration_acceptance": {
+    "msp": 0.9559748427672956,
+    "energy": 0.9559748427672956,
+    "mahalanobis": 0.9559748427672956,
+    "knn": 0.9559748427672956,
+    "vim": 0.9559748427672956
+   },
+   "partitions": {
+    "train": {
+     "n_samples": 1265,
+     "n_groups": 320,
+     "per_class": [
+      320,
+      320,
+      305,
+      320
+     ]
+    },
+    "selection": {
+     "n_samples": 158,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      38,
+      40
+     ]
+    },
+    "calibration": {
+     "n_samples": 159,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      39,
+      40
+     ]
+    }
+   },
+   "best_epoch": 5,
+   "best_val_macro_f1": 0.7809419496166484,
+   "n_parameters": 78132,
+   "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2
+   }
+  },
+  "A320-s2": {
+   "checkpoint_sha256": "0d51ab030cc5ed326a6b03ef3ef75376f9f538008260ad8203c585e5e96da391",
+   "train_outputs_sha256": "cb1fdcf6489c260bee9952f3c0aae4f390268aeb337d4728d9347ee0c7656424",
+   "thresholds": {
+    "msp": 0.4968743637299248,
+    "energy": -3.303940009342394,
+    "mahalanobis": 113.85474999060645,
+    "knn": 0.25148333727896044,
+    "vim": 4.82104776364912
+   },
+   "calibration_acceptance": {
+    "msp": 0.9559748427672956,
+    "energy": 0.9559748427672956,
+    "mahalanobis": 0.9559748427672956,
+    "knn": 0.9559748427672956,
+    "vim": 0.9559748427672956
+   },
+   "partitions": {
+    "train": {
+     "n_samples": 1265,
+     "n_groups": 320,
+     "per_class": [
+      320,
+      320,
+      305,
+      320
+     ]
+    },
+    "selection": {
+     "n_samples": 158,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      38,
+      40
+     ]
+    },
+    "calibration": {
+     "n_samples": 159,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      39,
+      40
+     ]
+    }
+   },
+   "best_epoch": 9,
+   "best_val_macro_f1": 0.8288347597103358,
+   "n_parameters": 78132,
+   "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2
+   }
+  },
+  "L320-s0": {
+   "checkpoint_sha256": "dbfe2dbbbe5f0e4cfc77e097c37cd526c604d10347b6e405c6f7998aa1a5806a",
+   "train_outputs_sha256": "934a1c45a70e8cf88a3c2a3c964aae76f20dd439a0c790eb705f4a0308487523",
+   "thresholds": {
+    "msp": 0.38747464916945806,
+    "energy": -2.395524028277354,
+    "mahalanobis": 103.43811588440713,
+    "knn": 0.3100057761456338,
+    "vim": 6.303603426807751
+   },
+   "calibration_acceptance": {
+    "msp": 0.9559748427672956,
+    "energy": 0.9559748427672956,
+    "mahalanobis": 0.9559748427672956,
+    "knn": 0.9559748427672956,
+    "vim": 0.9559748427672956
+   },
+   "partitions": {
+    "train": {
+     "n_samples": 1265,
+     "n_groups": 320,
+     "per_class": [
+      320,
+      320,
+      305,
+      320
+     ]
+    },
+    "selection": {
+     "n_samples": 158,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      38,
+      40
+     ]
+    },
+    "calibration": {
+     "n_samples": 159,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      39,
+      40
+     ]
+    }
+   },
+   "best_epoch": 33,
+   "best_val_macro_f1": 0.8769230769230769,
+   "n_parameters": 78132,
+   "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2
+   }
+  },
+  "L320-s1": {
+   "checkpoint_sha256": "3d634a71bb8ccfb6bcd6b8788fe40324ece5ac94596c9215896714813023e46e",
+   "train_outputs_sha256": "2c980a9fcc6ffc4dd778d59e038cca5a06560311fd2dbe8b60d5723d867cb060",
+   "thresholds": {
+    "msp": 0.41332745357856615,
+    "energy": -1.5959977564516543,
+    "mahalanobis": 97.5187605781847,
+    "knn": 0.2886006450163422,
+    "vim": 8.730195552995735
+   },
+   "calibration_acceptance": {
+    "msp": 0.9559748427672956,
+    "energy": 0.9559748427672956,
+    "mahalanobis": 0.9559748427672956,
+    "knn": 0.9559748427672956,
+    "vim": 0.9559748427672956
+   },
+   "partitions": {
+    "train": {
+     "n_samples": 1265,
+     "n_groups": 320,
+     "per_class": [
+      320,
+      320,
+      305,
+      320
+     ]
+    },
+    "selection": {
+     "n_samples": 158,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      38,
+      40
+     ]
+    },
+    "calibration": {
+     "n_samples": 159,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      39,
+      40
+     ]
+    }
+   },
+   "best_epoch": 34,
+   "best_val_macro_f1": 0.8683344305464121,
+   "n_parameters": 78132,
+   "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2
+   }
+  },
+  "L320-s2": {
+   "checkpoint_sha256": "3609a8199c31bfa17e48f75755cb7f4aad50e13742c95778fae58dbe75f3a0a4",
+   "train_outputs_sha256": "214513e6de03b77ccd5849a4563eea3065448fd5b6d2852a05e11ffef6264333",
+   "thresholds": {
+    "msp": 0.3816904711639445,
+    "energy": -3.456947898499161,
+    "mahalanobis": 83.98715347040479,
+    "knn": 0.29465367195474435,
+    "vim": 7.827297012655153
+   },
+   "calibration_acceptance": {
+    "msp": 0.9559748427672956,
+    "energy": 0.9559748427672956,
+    "mahalanobis": 0.9559748427672956,
+    "knn": 0.9559748427672956,
+    "vim": 0.9559748427672956
+   },
+   "partitions": {
+    "train": {
+     "n_samples": 1265,
+     "n_groups": 320,
+     "per_class": [
+      320,
+      320,
+      305,
+      320
+     ]
+    },
+    "selection": {
+     "n_samples": 158,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      38,
+      40
+     ]
+    },
+    "calibration": {
+     "n_samples": 159,
+     "n_groups": 40,
+     "per_class": [
+      40,
+      40,
+      39,
+      40
+     ]
+    }
+   },
+   "best_epoch": 37,
+   "best_val_macro_f1": 0.8839458413926499,
+   "n_parameters": 78132,
+   "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2
+   }
+  }
+ },
+ "statement": "All weights, scorer statistics and thresholds below were fixed before any test artifact was loaded."
+}
