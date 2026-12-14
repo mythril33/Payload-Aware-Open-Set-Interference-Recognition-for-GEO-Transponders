@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "dashboard/**"
+      - "research/geo_pub_repro/**"
       - "learning/**"
       - "windows/**"
       - "scripts/build_windows_package.py"
@@ -84,7 +85,7 @@ jobs:
 
       - name: Run dashboard tests on real Windows
         run: |
-          python -m pytest -q tests/test_dashboard_commands.py tests/test_dashboard_jobs.py tests/test_dashboard_portable.py tests/test_dashboard_results.py tests/test_dashboard_evidence.py tests/test_dashboard_rf.py tests/test_dashboard_diagnostics.py tests/test_dashboard_app.py tests/test_geo_pilot.py tests/test_wsl_setup.py tests/test_build_windows_package.py tests/test_windows_oneclick_scripts.py tests/test_windows_oneclick_fakewsl.py
+          python -m pytest -q tests/test_dashboard_commands.py tests/test_dashboard_jobs.py tests/test_dashboard_portable.py tests/test_dashboard_results.py tests/test_dashboard_evidence.py tests/test_dashboard_rf.py tests/test_dashboard_diagnostics.py tests/test_dashboard_app.py tests/test_dashboard_geo_pub.py tests/test_geo_pilot.py tests/test_wsl_setup.py tests/test_build_windows_package.py tests/test_windows_oneclick_scripts.py tests/test_windows_oneclick_fakewsl.py
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Smoke-start Track A dashboard on 127.0.0.1:8501
