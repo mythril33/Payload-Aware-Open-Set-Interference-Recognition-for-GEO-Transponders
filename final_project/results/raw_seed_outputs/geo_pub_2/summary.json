@@ -1,0 +1,5676 @@
+{
+ "protocol": "GEO-PUB/2",
+ "known_labels": [
+  "clean",
+  "cw",
+  "unauthorized",
+  "overdrive"
+ ],
+ "conditions": [
+  "test_id"
+ ],
+ "conventions": {
+  "positive": "unknown",
+  "score_direction": "higher is more unknown-like",
+  "rejection": "score > frozen threshold",
+  "intervals": "percentile 95% over scenario-group resamples of the seed-mean, fixed fits/thresholds"
+ },
+ "code_revision": "5a7a7e3c37a98afc199764caba84742b83b9f2f0",
+ "fits": {
+  "A320-s0": {
+   "development": {
+    "partitions": {
+     "train": {
+      "n_samples": 1265,
+      "n_groups": 320,
+      "per_class": [
+       320,
+       320,
+       305,
+       320
+      ]
+     },
+     "selection": {
+      "n_samples": 158,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       38,
+       40
+      ]
+     },
+     "calibration": {
+      "n_samples": 159,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       39,
+       40
+      ]
+     }
+    },
+    "best_epoch": 9,
+    "best_val_macro_f1": 0.7809419496166484,
+    "calibration_acceptance": {
+     "msp": 0.9559748427672956,
+     "energy": 0.9559748427672956,
+     "mahalanobis": 0.9559748427672956,
+     "knn": 0.9559748427672956,
+     "vim": 0.9559748427672956
+    },
+    "n_parameters": 78132
+   },
+   "test_id": {
+    "n_known": 474,
+    "n_unknown": 480,
+    "n_groups": 240,
+    "known_per_class": {
+     "clean": 120,
+     "cw": 120,
+     "unauthorized": 114,
+     "overdrive": 120
+    },
+    "unknown_per_family": {
+     "intermittent_bursts": 120,
+     "pulsed": 120,
+     "swept_cw": 120,
+     "wideband_noise": 120
+    },
+    "accuracy": 0.7890295358649789,
+    "correct": 374,
+    "macro_f1": 0.7914823860952674,
+    "confusion": [
+     [
+      85,
+      35,
+      0,
+      0
+     ],
+     [
+      58,
+      61,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      114,
+      0
+     ],
+     [
+      0,
+      6,
+      0,
+      114
+     ]
+    ],
+    "ece_15_bins": 0.029023667449754167,
+    "recall_per_class": {
+     "clean": 0.7083333333333334,
+     "cw": 0.5083333333333333,
+     "unauthorized": 1.0,
+     "overdrive": 0.95
+    },
+    "unknown_predicted_as": {
+     "intermittent_bursts": {
+      "clean": 65,
+      "cw": 55,
+      "unauthorized": 0,
+      "overdrive": 0
+     },
+     "pulsed": {
+      "clean": 69,
+      "cw": 51,
+      "unauthorized": 0,
+      "overdrive": 0
+     },
+     "swept_cw": {
+      "clean": 61,
+      "cw": 56,
+      "unauthorized": 1,
+      "overdrive": 2
+     },
+     "wideband_noise": {
+      "clean": 47,
+      "cw": 36,
+      "unauthorized": 21,
+      "overdrive": 16
+     }
+    },
+    "scorers": {
+     "msp": {
+      "threshold": 0.4919019163222098,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7289029535864979,
+       "aupr": 0.6593756338568166,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.5295358649789029,
+       "oscr": 0.6371132208157524,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 54,
+       "unknown_rejection": 0.1125
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7336673699015471,
+       "aupr": 0.31351942773548924,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5084388185654009,
+       "oscr": 0.643020393811533,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 10,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7434247538677918,
+       "aupr": 0.32196432937434616,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.47257383966244726,
+       "oscr": 0.6486990154711674,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 12,
+       "unknown_rejection": 0.1
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7572433192686358,
+       "aupr": 0.36242229476717824,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.47468354430379744,
+       "oscr": 0.657049929676512,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 15,
+       "unknown_rejection": 0.125
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6812763713080169,
+       "aupr": 0.3341699312923333,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6814345991561181,
+       "oscr": 0.5996835443037974,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 17,
+       "unknown_rejection": 0.14166666666666666
+      }
+     },
+     "energy": {
+      "threshold": -2.4143616706805746,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7022855133614627,
+       "aupr": 0.655587901245171,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6244725738396625,
+       "oscr": 0.6030766526019691,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 60,
+       "unknown_rejection": 0.125
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7034458509142053,
+       "aupr": 0.2979173831917874,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6033755274261603,
+       "oscr": 0.6069268635724331,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.075
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7036568213783404,
+       "aupr": 0.3035888157478368,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6033755274261603,
+       "oscr": 0.6068565400843882,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.075
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7512130801687764,
+       "aupr": 0.38016002180390734,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5527426160337553,
+       "oscr": 0.6379746835443038,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 20,
+       "unknown_rejection": 0.16666666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6508263009845289,
+       "aupr": 0.35278802066634074,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8122362869198312,
+       "oscr": 0.5605485232067511,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 22,
+       "unknown_rejection": 0.18333333333333332
+      }
+     },
+     "mahalanobis": {
+      "threshold": 95.54052237841833,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.326573488045007,
+       "aupr": 0.39760895107749383,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9746835443037974,
+       "oscr": 0.19992528129395218,
+       "known_accepted": 432,
+       "known_acceptance": 0.9113924050632911,
+       "unknown_rejected": 19,
+       "unknown_rejection": 0.03958333333333333
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.27243319268635724,
+       "aupr": 0.13488525867171375,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9915611814345991,
+       "oscr": 0.15713783403656822,
+       "known_accepted": 432,
+       "known_acceptance": 0.9113924050632911,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2594057665260197,
+       "aupr": 0.13315795914444264,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9936708860759493,
+       "oscr": 0.14889240506329113,
+       "known_accepted": 432,
+       "known_acceptance": 0.9113924050632911,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.3061884669479606,
+       "aupr": 0.14003720611936993,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9620253164556962,
+       "oscr": 0.17943037974683546,
+       "known_accepted": 432,
+       "known_acceptance": 0.9113924050632911,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.4682665260196906,
+       "aupr": 0.22632476026228388,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9388185654008439,
+       "oscr": 0.31424050632911393,
+       "known_accepted": 432,
+       "known_acceptance": 0.9113924050632911,
+       "unknown_rejected": 17,
+       "unknown_rejection": 0.14166666666666666
+      }
+     },
+     "knn": {
+      "threshold": 0.22518605095729152,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.5482463080168777,
+       "aupr": 0.569601268672592,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9683544303797469,
+       "oscr": 0.42510109001406465,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 73,
+       "unknown_rejection": 0.15208333333333332
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.49513009845288325,
+       "aupr": 0.2290765199481038,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9683544303797469,
+       "oscr": 0.3824191279887483,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 16,
+       "unknown_rejection": 0.13333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.4790260196905767,
+       "aupr": 0.20734338803814967,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9746835443037974,
+       "oscr": 0.3697784810126582,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 11,
+       "unknown_rejection": 0.09166666666666666
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5741736990154712,
+       "aupr": 0.2639653190390846,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9641350210970464,
+       "oscr": 0.4452180028129396,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 17,
+       "unknown_rejection": 0.14166666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6446554149085795,
+       "aupr": 0.33960271491962624,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9535864978902954,
+       "oscr": 0.5029887482419128,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 29,
+       "unknown_rejection": 0.24166666666666667
+      }
+     },
+     "vim": {
+      "threshold": 3.965503049604627,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6224463783403656,
+       "aupr": 0.5634961624249994,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.7278481012658228,
+       "oscr": 0.5152162447257383,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 40,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.597415611814346,
+       "aupr": 0.22611336703457513,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.729957805907173,
+       "oscr": 0.4979957805907173,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 6,
+       "unknown_rejection": 0.05
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5957805907172996,
+       "aupr": 0.23860596579227236,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7278481012658228,
+       "oscr": 0.4964310829817159,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 6,
+       "unknown_rejection": 0.05
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6513713080168776,
+       "aupr": 0.2652471331611024,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6877637130801688,
+       "oscr": 0.5361638537271449,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 13,
+       "unknown_rejection": 0.10833333333333334
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6452180028129395,
+       "aupr": 0.2694517245087572,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7320675105485233,
+       "oscr": 0.5302742616033755,
+       "known_accepted": 434,
+       "known_acceptance": 0.9156118143459916,
+       "unknown_rejected": 15,
+       "unknown_rejection": 0.125
+      }
+     }
+    },
+    "auroc_vs_known_class": {
+     "msp": {
+      "clean": 0.45505208333333336,
+      "cw": 0.5583854166666666,
+      "unauthorized": 0.9909356725146199,
+      "overdrive": 0.9243402777777778
+     },
+     "energy": {
+      "clean": 0.5072916666666667,
+      "cw": 0.5358680555555555,
+      "unauthorized": 0.9782894736842105,
+      "overdrive": 0.8014930555555555
+     },
+     "mahalanobis": {
+      "clean": 0.6285416666666667,
+      "cw": 0.5021527777777778,
+      "unauthorized": 0.06016081871345029,
+      "overdrive": 0.10211805555555556
+     },
+     "knn": {
+      "clean": 0.6314409722222222,
+      "cw": 0.49723958333333335,
+      "unauthorized": 0.6124086257309942,
+      "overdrive": 0.45510416666666664
+     },
+     "vim": {
+      "clean": 0.5230555555555556,
+      "cw": 0.4861284722222222,
+      "unauthorized": 0.8940058479532164,
+      "overdrive": 0.6001736111111111
+     }
+    },
+    "auroc_by_c_over_i": {
+     "msp": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6494352281363839,
+       "unknown_rejection": 0.08074534161490683
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7626012088037405,
+       "unknown_rejection": 0.1554054054054054
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.774557702272559,
+       "unknown_rejection": 0.10526315789473684
+      }
+     },
+     "energy": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6834001624865687,
+       "unknown_rejection": 0.17391304347826086
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7171712852092599,
+       "unknown_rejection": 0.13513513513513514
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.707182865743825,
+       "unknown_rejection": 0.07017543859649122
+      }
+     },
+     "mahalanobis": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.4550410147548287,
+       "unknown_rejection": 0.11801242236024845
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.28087581252138216,
+       "unknown_rejection": 0.0
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.24516988674217188,
+       "unknown_rejection": 0.0
+      }
+     },
+     "knn": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6793773095369133,
+       "unknown_rejection": 0.2670807453416149
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.5097930208689703,
+       "unknown_rejection": 0.12837837837837837
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.45806499370789844,
+       "unknown_rejection": 0.06432748538011696
+      }
+     },
+     "vim": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6627486437613019,
+       "unknown_rejection": 0.11801242236024845
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.599997149047782,
+       "unknown_rejection": 0.05405405405405406
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6039307128580946,
+       "unknown_rejection": 0.07602339181286549
+      }
+     }
+    },
+    "any_alarm": {
+     "msp": {
+      "clean_false_alarm": 0.3416666666666667,
+      "n_clean": 120,
+      "intermittent_bursts": 0.49166666666666664,
+      "pulsed": 0.4666666666666667,
+      "swept_cw": 0.5333333333333333,
+      "wideband_noise": 0.65,
+      "pooled_unknown": 0.5354166666666667
+     },
+     "energy": {
+      "clean_false_alarm": 0.31666666666666665,
+      "n_clean": 120,
+      "intermittent_bursts": 0.48333333333333334,
+      "pulsed": 0.45,
+      "swept_cw": 0.5,
+      "wideband_noise": 0.6333333333333333,
+      "pooled_unknown": 0.5166666666666667
+     },
+     "mahalanobis": {
+      "clean_false_alarm": 0.2916666666666667,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4583333333333333,
+      "pulsed": 0.425,
+      "swept_cw": 0.49166666666666664,
+      "wideband_noise": 0.6083333333333333,
+      "pooled_unknown": 0.49583333333333335
+     },
+     "knn": {
+      "clean_false_alarm": 0.2916666666666667,
+      "n_clean": 120,
+      "intermittent_bursts": 0.475,
+      "pulsed": 0.45,
+      "swept_cw": 0.49166666666666664,
+      "wideband_noise": 0.6166666666666667,
+      "pooled_unknown": 0.5083333333333333
+     },
+     "vim": {
+      "clean_false_alarm": 0.35833333333333334,
+      "n_clean": 120,
+      "intermittent_bursts": 0.475,
+      "pulsed": 0.45,
+      "swept_cw": 0.5333333333333333,
+      "wideband_noise": 0.6416666666666667,
+      "pooled_unknown": 0.525
+     }
+    },
+    "sensitivity_auroc": {
+     "knn_k1": 0.6016042545710267,
+     "knn_k10": 0.5260636427566807,
+     "knn_k20": 0.5125615330520393,
+     "vim_d32": 0.6016965541490858,
+     "vim_d96": 0.5845903656821378
+    },
+    "plan_shift": {
+     "+0.25MHz": {
+      "accuracy": 0.7447257383966245,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.7282964135021097
+      },
+      "energy": {
+       "known_acceptance": 0.9071729957805907,
+       "auroc": 0.6971694796061885
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.8713080168776371,
+       "auroc": 0.3284018987341772
+      },
+      "knn": {
+       "known_acceptance": 0.7489451476793249,
+       "auroc": 0.6251538326300985
+      },
+      "vim": {
+       "known_acceptance": 0.8544303797468354,
+       "auroc": 0.6096079465541491
+      }
+     },
+     "+0.50MHz": {
+      "accuracy": 0.7067510548523207,
+      "msp": {
+       "known_acceptance": 0.9936708860759493,
+       "auroc": 0.7064697609001407
+      },
+      "energy": {
+       "known_acceptance": 0.8333333333333334,
+       "auroc": 0.6878911744022503
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.6075949367088608,
+       "auroc": 0.4122978199718706
+      },
+      "knn": {
+       "known_acceptance": 0.459915611814346,
+       "auroc": 0.6865022855133615
+      },
+      "vim": {
+       "known_acceptance": 0.4957805907172996,
+       "auroc": 0.5754395218002812
+      }
+     },
+     "+1.00MHz": {
+      "accuracy": 0.44936708860759494,
+      "msp": {
+       "known_acceptance": 0.9831223628691983,
+       "auroc": 0.5571773909985935
+      },
+      "energy": {
+       "known_acceptance": 0.959915611814346,
+       "auroc": 0.5620472925457103
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.08227848101265822,
+       "auroc": 0.43945587201125175
+      },
+      "knn": {
+       "known_acceptance": 0.33544303797468356,
+       "auroc": 0.4934027777777778
+      },
+      "vim": {
+       "known_acceptance": 0.13291139240506328,
+       "auroc": 0.45610935302391
+      }
+     },
+     "-0.25MHz": {
+      "accuracy": 0.7362869198312236,
+      "msp": {
+       "known_acceptance": 0.9746835443037974,
+       "auroc": 0.7120253164556962
+      },
+      "energy": {
+       "known_acceptance": 0.9409282700421941,
+       "auroc": 0.6958772855133615
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.8375527426160337,
+       "auroc": 0.32053445850914203
+      },
+      "knn": {
+       "known_acceptance": 0.7869198312236287,
+       "auroc": 0.6165963431786217
+      },
+      "vim": {
+       "known_acceptance": 0.8312236286919831,
+       "auroc": 0.6247846343178621
+      }
+     },
+     "-0.50MHz": {
+      "accuracy": 0.7046413502109705,
+      "msp": {
+       "known_acceptance": 0.9978902953586498,
+       "auroc": 0.6699147327707454
+      },
+      "energy": {
+       "known_acceptance": 0.9556962025316456,
+       "auroc": 0.6681962025316456
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.4810126582278481,
+       "auroc": 0.4336190225035162
+      },
+      "knn": {
+       "known_acceptance": 0.459915611814346,
+       "auroc": 0.6872406821378341
+      },
+      "vim": {
+       "known_acceptance": 0.35443037974683544,
+       "auroc": 0.5411524261603375
+      }
+     },
+     "-1.00MHz": {
+      "accuracy": 0.5168776371308017,
+      "msp": {
+       "known_acceptance": 0.9746835443037974,
+       "auroc": 0.5907832278481012
+      },
+      "energy": {
+       "known_acceptance": 0.9831223628691983,
+       "auroc": 0.6326476793248945
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.04430379746835443,
+       "auroc": 0.45595991561181437
+      },
+      "knn": {
+       "known_acceptance": 0.27637130801687765,
+       "auroc": 0.5568169831223628
+      },
+      "vim": {
+       "known_acceptance": 0.09071729957805907,
+       "auroc": 0.5105924753867792
+      }
+     }
+    }
+   }
+  },
+  "A320-s1": {
+   "development": {
+    "partitions": {
+     "train": {
+      "n_samples": 1265,
+      "n_groups": 320,
+      "per_class": [
+       320,
+       320,
+       305,
+       320
+      ]
+     },
+     "selection": {
+      "n_samples": 158,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       38,
+       40
+      ]
+     },
+     "calibration": {
+      "n_samples": 159,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       39,
+       40
+      ]
+     }
+    },
+    "best_epoch": 5,
+    "best_val_macro_f1": 0.7809419496166484,
+    "calibration_acceptance": {
+     "msp": 0.9559748427672956,
+     "energy": 0.9559748427672956,
+     "mahalanobis": 0.9559748427672956,
+     "knn": 0.9559748427672956,
+     "vim": 0.9559748427672956
+    },
+    "n_parameters": 78132
+   },
+   "test_id": {
+    "n_known": 474,
+    "n_unknown": 480,
+    "n_groups": 240,
+    "known_per_class": {
+     "clean": 120,
+     "cw": 120,
+     "unauthorized": 114,
+     "overdrive": 120
+    },
+    "unknown_per_family": {
+     "intermittent_bursts": 120,
+     "pulsed": 120,
+     "swept_cw": 120,
+     "wideband_noise": 120
+    },
+    "accuracy": 0.759493670886076,
+    "correct": 360,
+    "macro_f1": 0.7616367772766119,
+    "confusion": [
+     [
+      78,
+      39,
+      0,
+      3
+     ],
+     [
+      54,
+      60,
+      3,
+      3
+     ],
+     [
+      0,
+      5,
+      108,
+      1
+     ],
+     [
+      2,
+      4,
+      0,
+      114
+     ]
+    ],
+    "ece_15_bins": 0.0262436524418012,
+    "recall_per_class": {
+     "clean": 0.65,
+     "cw": 0.5,
+     "unauthorized": 0.9473684210526315,
+     "overdrive": 0.95
+    },
+    "unknown_predicted_as": {
+     "intermittent_bursts": {
+      "clean": 68,
+      "cw": 49,
+      "unauthorized": 0,
+      "overdrive": 3
+     },
+     "pulsed": {
+      "clean": 72,
+      "cw": 45,
+      "unauthorized": 0,
+      "overdrive": 3
+     },
+     "swept_cw": {
+      "clean": 61,
+      "cw": 50,
+      "unauthorized": 1,
+      "overdrive": 8
+     },
+     "wideband_noise": {
+      "clean": 56,
+      "cw": 27,
+      "unauthorized": 9,
+      "overdrive": 28
+     }
+    },
+    "scorers": {
+     "msp": {
+      "threshold": 0.5014157964851231,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7395569620253165,
+       "aupr": 0.6797422381103719,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.540084388185654,
+       "oscr": 0.6256548874824192,
+       "known_accepted": 452,
+       "known_acceptance": 0.9535864978902954,
+       "unknown_rejected": 49,
+       "unknown_rejection": 0.10208333333333333
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7608122362869199,
+       "aupr": 0.34433210610753573,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.44936708860759494,
+       "oscr": 0.6401019690576653,
+       "known_accepted": 452,
+       "known_acceptance": 0.9535864978902954,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7603551336146273,
+       "aupr": 0.35361743360745124,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.47468354430379744,
+       "oscr": 0.6396097046413503,
+       "known_accepted": 452,
+       "known_acceptance": 0.9535864978902954,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7506856540084388,
+       "aupr": 0.37417557641802746,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4957805907172996,
+       "oscr": 0.6339838255977496,
+       "known_accepted": 452,
+       "known_acceptance": 0.9535864978902954,
+       "unknown_rejected": 15,
+       "unknown_rejection": 0.125
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6863748241912799,
+       "aupr": 0.3480400867704604,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6476793248945147,
+       "oscr": 0.5889240506329114,
+       "known_accepted": 452,
+       "known_acceptance": 0.9535864978902954,
+       "unknown_rejected": 21,
+       "unknown_rejection": 0.175
+      }
+     },
+     "energy": {
+      "threshold": -1.3343173051959631,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6567554500703235,
+       "aupr": 0.6140618597625525,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6645569620253164,
+       "oscr": 0.5397679324894515,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 50,
+       "unknown_rejection": 0.10416666666666667
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6090365682137834,
+       "aupr": 0.232422645863425,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6518987341772152,
+       "oscr": 0.5082278481012659,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.612710970464135,
+       "aupr": 0.23504158773478576,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6645569620253164,
+       "oscr": 0.5105133614627285,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6978199718706047,
+       "aupr": 0.33771429294484323,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6582278481012658,
+       "oscr": 0.5674753867791843,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 18,
+       "unknown_rejection": 0.15
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7074542897327707,
+       "aupr": 0.37943298892135074,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.679324894514768,
+       "oscr": 0.5728551336146274,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 22,
+       "unknown_rejection": 0.18333333333333332
+      }
+     },
+     "mahalanobis": {
+      "threshold": 129.5776669613386,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.3198356188466948,
+       "aupr": 0.38491122863965127,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9725738396624473,
+       "oscr": 0.1923215541490858,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.0020833333333333333
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.25031645569620253,
+       "aupr": 0.1312514121887475,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9725738396624473,
+       "oscr": 0.1404535864978903,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.25135372714486637,
+       "aupr": 0.13126366063417488,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9831223628691983,
+       "oscr": 0.14163150492264415,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.32090365682137834,
+       "aupr": 0.14133433633339354,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9767932489451476,
+       "oscr": 0.19040084388185652,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.4567686357243319,
+       "aupr": 0.18057217246844082,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9493670886075949,
+       "oscr": 0.2968002812939522,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      }
+     },
+     "knn": {
+      "threshold": 0.24424750294553962,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.5668644514767932,
+       "aupr": 0.5533423787574063,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9367088607594937,
+       "oscr": 0.4411700070323488,
+       "known_accepted": 436,
+       "known_acceptance": 0.919831223628692,
+       "unknown_rejected": 53,
+       "unknown_rejection": 0.11041666666666666
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5088783403656821,
+       "aupr": 0.20404790822316857,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9050632911392406,
+       "oscr": 0.39790787623066104,
+       "known_accepted": 436,
+       "known_acceptance": 0.919831223628692,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.075
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.50056258790436,
+       "aupr": 0.2031171801065082,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9641350210970464,
+       "oscr": 0.39133263009845287,
+       "known_accepted": 436,
+       "known_acceptance": 0.919831223628692,
+       "unknown_rejected": 7,
+       "unknown_rejection": 0.058333333333333334
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5929149085794655,
+       "aupr": 0.25844454807977035,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9240506329113924,
+       "oscr": 0.46063642756680734,
+       "known_accepted": 436,
+       "known_acceptance": 0.919831223628692,
+       "unknown_rejected": 17,
+       "unknown_rejection": 0.14166666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6651019690576653,
+       "aupr": 0.31154964112742817,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9324894514767933,
+       "oscr": 0.5148030942334739,
+       "known_accepted": 436,
+       "known_acceptance": 0.919831223628692,
+       "unknown_rejected": 20,
+       "unknown_rejection": 0.16666666666666666
+      }
+     },
+     "vim": {
+      "threshold": 4.0780951984537595,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.5643899437412095,
+       "aupr": 0.5372398926432329,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.8080168776371308,
+       "oscr": 0.44622890295358647,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 27,
+       "unknown_rejection": 0.05625
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5045886075949367,
+       "aupr": 0.18856565597645927,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8185654008438819,
+       "oscr": 0.40362165963431784,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5059599156118143,
+       "aupr": 0.1899622913408247,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8164556962025317,
+       "oscr": 0.4048699015471167,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5890822784810127,
+       "aupr": 0.24114002563724116,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7890295358649789,
+       "oscr": 0.4638361462728552,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 10,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6579289732770746,
+       "aupr": 0.3252012801433227,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.79957805907173,
+       "oscr": 0.5125879043600563,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 16,
+       "unknown_rejection": 0.13333333333333333
+      }
+     }
+    },
+    "auroc_vs_known_class": {
+     "msp": {
+      "clean": 0.4680034722222222,
+      "cw": 0.5972743055555556,
+      "unauthorized": 0.9613304093567251,
+      "overdrive": 0.9427083333333334
+     },
+     "energy": {
+      "clean": 0.5573263888888889,
+      "cw": 0.5414583333333334,
+      "unauthorized": 0.911860380116959,
+      "overdrive": 0.6291319444444444
+     },
+     "mahalanobis": {
+      "clean": 0.599375,
+      "cw": 0.4789409722222222,
+      "unauthorized": 0.03700657894736842,
+      "overdrive": 0.14987847222222223
+     },
+     "knn": {
+      "clean": 0.61109375,
+      "cw": 0.4657118055555556,
+      "unauthorized": 0.6521016081871345,
+      "overdrive": 0.5428125
+     },
+     "vim": {
+      "clean": 0.5547569444444445,
+      "cw": 0.5137847222222223,
+      "unauthorized": 0.8474963450292398,
+      "overdrive": 0.3556770833333333
+     }
+    },
+    "auroc_by_c_over_i": {
+     "msp": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6955735513798255,
+       "unknown_rejection": 0.11801242236024845
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7594509066028053,
+       "unknown_rejection": 0.13513513513513514
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.7637500925309053,
+       "unknown_rejection": 0.05847953216374269
+      }
+     },
+     "energy": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.7010247136829415,
+       "unknown_rejection": 0.16770186335403728
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6540939673851066,
+       "unknown_rejection": 0.11486486486486487
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6173785377649468,
+       "unknown_rejection": 0.03508771929824561
+      }
+     },
+     "mahalanobis": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.44533113190240325,
+       "unknown_rejection": 0.006211180124223602
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.28523776941498463,
+       "unknown_rejection": 0.0
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.2316233622029758,
+       "unknown_rejection": 0.0
+      }
+     },
+     "knn": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6904237754540451,
+       "unknown_rejection": 0.2236024844720497
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.5322300148249516,
+       "unknown_rejection": 0.06756756756756757
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.48050682261208577,
+       "unknown_rejection": 0.04093567251461988
+      }
+     },
+     "vim": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6503524910239274,
+       "unknown_rejection": 0.12422360248447205
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.5358222146196829,
+       "unknown_rejection": 0.0472972972972973
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.5081797320304982,
+       "unknown_rejection": 0.0
+      }
+     }
+    },
+    "any_alarm": {
+     "msp": {
+      "clean_false_alarm": 0.4,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4583333333333333,
+      "pulsed": 0.425,
+      "swept_cw": 0.5416666666666666,
+      "wideband_noise": 0.6083333333333333,
+      "pooled_unknown": 0.5083333333333333
+     },
+     "energy": {
+      "clean_false_alarm": 0.38333333333333336,
+      "n_clean": 120,
+      "intermittent_bursts": 0.45,
+      "pulsed": 0.4166666666666667,
+      "swept_cw": 0.5333333333333333,
+      "wideband_noise": 0.5833333333333334,
+      "pooled_unknown": 0.49583333333333335
+     },
+     "mahalanobis": {
+      "clean_false_alarm": 0.35,
+      "n_clean": 120,
+      "intermittent_bursts": 0.43333333333333335,
+      "pulsed": 0.4,
+      "swept_cw": 0.49166666666666664,
+      "wideband_noise": 0.5333333333333333,
+      "pooled_unknown": 0.46458333333333335
+     },
+     "knn": {
+      "clean_false_alarm": 0.35,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4583333333333333,
+      "pulsed": 0.4166666666666667,
+      "swept_cw": 0.5166666666666667,
+      "wideband_noise": 0.5583333333333333,
+      "pooled_unknown": 0.4875
+     },
+     "vim": {
+      "clean_false_alarm": 0.375,
+      "n_clean": 120,
+      "intermittent_bursts": 0.43333333333333335,
+      "pulsed": 0.4,
+      "swept_cw": 0.5083333333333333,
+      "wideband_noise": 0.5416666666666666,
+      "pooled_unknown": 0.4708333333333333
+     }
+    },
+    "sensitivity_auroc": {
+     "knn_k1": 0.6142976441631505,
+     "knn_k10": 0.5446026722925457,
+     "knn_k20": 0.5196290436005626,
+     "vim_d32": 0.5404008438818565,
+     "vim_d96": 0.5399832981715893
+    },
+    "plan_shift": {
+     "+0.25MHz": {
+      "accuracy": 0.7172995780590717,
+      "msp": {
+       "known_acceptance": 0.9641350210970464,
+       "auroc": 0.733082805907173
+      },
+      "energy": {
+       "known_acceptance": 0.919831223628692,
+       "auroc": 0.6810522151898735
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.9156118143459916,
+       "auroc": 0.33755713783403657
+      },
+      "knn": {
+       "known_acceptance": 0.6455696202531646,
+       "auroc": 0.6530986286919831
+      },
+      "vim": {
+       "known_acceptance": 0.8312236286919831,
+       "auroc": 0.5442466596343178
+      }
+     },
+     "+0.50MHz": {
+      "accuracy": 0.6772151898734177,
+      "msp": {
+       "known_acceptance": 0.9789029535864979,
+       "auroc": 0.6538633966244726
+      },
+      "energy": {
+       "known_acceptance": 0.9240506329113924,
+       "auroc": 0.6368934599156119
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.6497890295358649,
+       "auroc": 0.3823004571026723
+      },
+      "knn": {
+       "known_acceptance": 0.350210970464135,
+       "auroc": 0.6710267229254571
+      },
+      "vim": {
+       "known_acceptance": 0.41983122362869196,
+       "auroc": 0.4790084388185654
+      }
+     },
+     "+1.00MHz": {
+      "accuracy": 0.3037974683544304,
+      "msp": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.5435741912798875
+      },
+      "energy": {
+       "known_acceptance": 0.9915611814345991,
+       "auroc": 0.5183060829817159
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.13924050632911392,
+       "auroc": 0.43599244022503514
+      },
+      "knn": {
+       "known_acceptance": 0.41350210970464135,
+       "auroc": 0.5051336146272856
+      },
+      "vim": {
+       "known_acceptance": 0.16877637130801687,
+       "auroc": 0.42845903656821377
+      }
+     },
+     "-0.25MHz": {
+      "accuracy": 0.7172995780590717,
+      "msp": {
+       "known_acceptance": 0.9641350210970464,
+       "auroc": 0.7281909282700422
+      },
+      "energy": {
+       "known_acceptance": 0.9409282700421941,
+       "auroc": 0.6625527426160338
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.9472573839662447,
+       "auroc": 0.3127065752461322
+      },
+      "knn": {
+       "known_acceptance": 0.8459915611814346,
+       "auroc": 0.6412667018284107
+      },
+      "vim": {
+       "known_acceptance": 0.9324894514767933,
+       "auroc": 0.5795226793248945
+      }
+     },
+     "-0.50MHz": {
+      "accuracy": 0.6919831223628692,
+      "msp": {
+       "known_acceptance": 0.9831223628691983,
+       "auroc": 0.6838080168776371
+      },
+      "energy": {
+       "known_acceptance": 0.9345991561181435,
+       "auroc": 0.665225035161744
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.8839662447257384,
+       "auroc": 0.3630098452883263
+      },
+      "knn": {
+       "known_acceptance": 0.4767932489451477,
+       "auroc": 0.692668776371308
+      },
+      "vim": {
+       "known_acceptance": 0.6666666666666666,
+       "auroc": 0.5249340717299578
+      }
+     },
+     "-1.00MHz": {
+      "accuracy": 0.4029535864978903,
+      "msp": {
+       "known_acceptance": 0.9767932489451476,
+       "auroc": 0.5750307665260197
+      },
+      "energy": {
+       "known_acceptance": 0.9578059071729957,
+       "auroc": 0.5186708860759494
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.24472573839662448,
+       "auroc": 0.4408623417721519
+      },
+      "knn": {
+       "known_acceptance": 0.33755274261603374,
+       "auroc": 0.5515295358649789
+      },
+      "vim": {
+       "known_acceptance": 0.15822784810126583,
+       "auroc": 0.426292194092827
+      }
+     }
+    }
+   }
+  },
+  "A320-s2": {
+   "development": {
+    "partitions": {
+     "train": {
+      "n_samples": 1265,
+      "n_groups": 320,
+      "per_class": [
+       320,
+       320,
+       305,
+       320
+      ]
+     },
+     "selection": {
+      "n_samples": 158,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       38,
+       40
+      ]
+     },
+     "calibration": {
+      "n_samples": 159,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       39,
+       40
+      ]
+     }
+    },
+    "best_epoch": 9,
+    "best_val_macro_f1": 0.8288347597103358,
+    "calibration_acceptance": {
+     "msp": 0.9559748427672956,
+     "energy": 0.9559748427672956,
+     "mahalanobis": 0.9559748427672956,
+     "knn": 0.9559748427672956,
+     "vim": 0.9559748427672956
+    },
+    "n_parameters": 78132
+   },
+   "test_id": {
+    "n_known": 474,
+    "n_unknown": 480,
+    "n_groups": 240,
+    "known_per_class": {
+     "clean": 120,
+     "cw": 120,
+     "unauthorized": 114,
+     "overdrive": 120
+    },
+    "unknown_per_family": {
+     "intermittent_bursts": 120,
+     "pulsed": 120,
+     "swept_cw": 120,
+     "wideband_noise": 120
+    },
+    "accuracy": 0.8354430379746836,
+    "correct": 396,
+    "macro_f1": 0.8370985732846851,
+    "confusion": [
+     [
+      101,
+      19,
+      0,
+      0
+     ],
+     [
+      50,
+      70,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      112,
+      1
+     ],
+     [
+      3,
+      4,
+      0,
+      113
+     ]
+    ],
+    "ece_15_bins": 0.03934015073164276,
+    "recall_per_class": {
+     "clean": 0.8416666666666667,
+     "cw": 0.5833333333333334,
+     "unauthorized": 0.9824561403508771,
+     "overdrive": 0.9416666666666667
+    },
+    "unknown_predicted_as": {
+     "intermittent_bursts": {
+      "clean": 77,
+      "cw": 41,
+      "unauthorized": 0,
+      "overdrive": 2
+     },
+     "pulsed": {
+      "clean": 87,
+      "cw": 32,
+      "unauthorized": 0,
+      "overdrive": 1
+     },
+     "swept_cw": {
+      "clean": 67,
+      "cw": 48,
+      "unauthorized": 2,
+      "overdrive": 3
+     },
+     "wideband_noise": {
+      "clean": 66,
+      "cw": 20,
+      "unauthorized": 19,
+      "overdrive": 15
+     }
+    },
+    "scorers": {
+     "msp": {
+      "threshold": 0.4968743637299248,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7407348804500703,
+       "aupr": 0.6607086605867645,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.5232067510548524,
+       "oscr": 0.6792589662447257,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 37,
+       "unknown_rejection": 0.07708333333333334
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7477144866385372,
+       "aupr": 0.34913287214728783,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5632911392405063,
+       "oscr": 0.6823839662447257,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 10,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7430907172995781,
+       "aupr": 0.3303656797002731,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5464135021097046,
+       "oscr": 0.6800984528832631,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7513713080168777,
+       "aupr": 0.32719610520327325,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.43670886075949367,
+       "oscr": 0.6901722925457103,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7207630098452883,
+       "aupr": 0.3252784178796909,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5232067510548524,
+       "oscr": 0.664381153305204,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 11,
+       "unknown_rejection": 0.09166666666666666
+      }
+     },
+     "energy": {
+      "threshold": -3.303940009342394,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7259273909985935,
+       "aupr": 0.6586759752677712,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.540084388185654,
+       "oscr": 0.6540919479606189,
+       "known_accepted": 439,
+       "known_acceptance": 0.9261603375527426,
+       "unknown_rejected": 60,
+       "unknown_rejection": 0.125
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.692457805907173,
+       "aupr": 0.28232079475256977,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5611814345991561,
+       "oscr": 0.6299753867791842,
+       "known_accepted": 439,
+       "known_acceptance": 0.9261603375527426,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.075
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6992440225035161,
+       "aupr": 0.28934299372827726,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5316455696202531,
+       "oscr": 0.6342123769338959,
+       "known_accepted": 439,
+       "known_acceptance": 0.9261603375527426,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.075
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7640998593530239,
+       "aupr": 0.38330164779795795,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4873417721518987,
+       "oscr": 0.6828410689170183,
+       "known_accepted": 439,
+       "known_acceptance": 0.9261603375527426,
+       "unknown_rejected": 19,
+       "unknown_rejection": 0.15833333333333333
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.747907876230661,
+       "aupr": 0.38407306285594855,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.540084388185654,
+       "oscr": 0.6693389592123768,
+       "known_accepted": 439,
+       "known_acceptance": 0.9261603375527426,
+       "unknown_rejected": 23,
+       "unknown_rejection": 0.19166666666666668
+      }
+     },
+     "mahalanobis": {
+      "threshold": 113.85474999060645,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.3059643108298172,
+       "aupr": 0.38274009329702774,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.959915611814346,
+       "oscr": 0.21929500703234878,
+       "known_accepted": 443,
+       "known_acceptance": 0.9345991561181435,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.010416666666666666
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2582630098452883,
+       "aupr": 0.13162894013301626,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9683544303797469,
+       "oscr": 0.17953586497890295,
+       "known_accepted": 443,
+       "known_acceptance": 0.9345991561181435,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.24106891701828412,
+       "aupr": 0.12930062731596373,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.959915611814346,
+       "oscr": 0.16819620253164558,
+       "known_accepted": 443,
+       "known_acceptance": 0.9345991561181435,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2897151898734177,
+       "aupr": 0.13625881100683257,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9725738396624473,
+       "oscr": 0.20337552742616033,
+       "known_accepted": 443,
+       "known_acceptance": 0.9345991561181435,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.43481012658227847,
+       "aupr": 0.17896104847824287,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9514767932489452,
+       "oscr": 0.32607243319268636,
+       "known_accepted": 443,
+       "known_acceptance": 0.9345991561181435,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      }
+     },
+     "knn": {
+      "threshold": 0.25148333727896044,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.656179676511955,
+       "aupr": 0.615323404090547,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.7658227848101266,
+       "oscr": 0.5748285864978903,
+       "known_accepted": 428,
+       "known_acceptance": 0.9029535864978903,
+       "unknown_rejected": 86,
+       "unknown_rejection": 0.17916666666666667
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6277777777777778,
+       "aupr": 0.25610655473503346,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7890295358649789,
+       "oscr": 0.5525316455696203,
+       "known_accepted": 428,
+       "known_acceptance": 0.9029535864978903,
+       "unknown_rejected": 16,
+       "unknown_rejection": 0.13333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6072433192686357,
+       "aupr": 0.24738804899204786,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7658227848101266,
+       "oscr": 0.537851617440225,
+       "known_accepted": 428,
+       "known_acceptance": 0.9029535864978903,
+       "unknown_rejected": 14,
+       "unknown_rejection": 0.11666666666666667
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6870253164556962,
+       "aupr": 0.3275943882029118,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7257383966244726,
+       "oscr": 0.5985232067510549,
+       "known_accepted": 428,
+       "known_acceptance": 0.9029535864978903,
+       "unknown_rejected": 26,
+       "unknown_rejection": 0.21666666666666667
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7026722925457103,
+       "aupr": 0.3538250678294181,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7130801687763713,
+       "oscr": 0.6104078762306611,
+       "known_accepted": 428,
+       "known_acceptance": 0.9029535864978903,
+       "unknown_rejected": 30,
+       "unknown_rejection": 0.25
+      }
+     },
+     "vim": {
+      "threshold": 4.82104776364912,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6606188466947961,
+       "aupr": 0.6215212072634744,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.7215189873417721,
+       "oscr": 0.5714047116736991,
+       "known_accepted": 454,
+       "known_acceptance": 0.9578059071729957,
+       "unknown_rejected": 40,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6258263009845288,
+       "aupr": 0.25272036554267013,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7447257383966245,
+       "oscr": 0.5440576652601969,
+       "known_accepted": 454,
+       "known_acceptance": 0.9578059071729957,
+       "unknown_rejected": 6,
+       "unknown_rejection": 0.05
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6389416315049227,
+       "aupr": 0.26146667065797247,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7278481012658228,
+       "oscr": 0.5540084388185654,
+       "known_accepted": 454,
+       "known_acceptance": 0.9578059071729957,
+       "unknown_rejected": 6,
+       "unknown_rejection": 0.05
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6462201125175808,
+       "aupr": 0.29096963268974535,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7489451476793249,
+       "oscr": 0.560478199718706,
+       "known_accepted": 454,
+       "known_acceptance": 0.9578059071729957,
+       "unknown_rejected": 11,
+       "unknown_rejection": 0.09166666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7314873417721519,
+       "aupr": 0.4036081017156567,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6645569620253164,
+       "oscr": 0.6270745428973278,
+       "known_accepted": 454,
+       "known_acceptance": 0.9578059071729957,
+       "unknown_rejected": 17,
+       "unknown_rejection": 0.14166666666666666
+      }
+     }
+    },
+    "auroc_vs_known_class": {
+     "msp": {
+      "clean": 0.46098958333333334,
+      "cw": 0.6388888888888888,
+      "unauthorized": 0.9751096491228071,
+      "overdrive": 0.8996701388888889
+     },
+     "energy": {
+      "clean": 0.47901041666666666,
+      "cw": 0.6750694444444445,
+      "unauthorized": 0.961312134502924,
+      "overdrive": 0.8000868055555556
+     },
+     "mahalanobis": {
+      "clean": 0.6188715277777778,
+      "cw": 0.37307291666666664,
+      "unauthorized": 0.055043859649122805,
+      "overdrive": 0.16432291666666668
+     },
+     "knn": {
+      "clean": 0.5983506944444444,
+      "cw": 0.4155902777777778,
+      "unauthorized": 0.9050073099415205,
+      "overdrive": 0.7182118055555555
+     },
+     "vim": {
+      "clean": 0.5521006944444444,
+      "cw": 0.6355381944444445,
+      "unauthorized": 0.8702668128654971,
+      "overdrive": 0.5950520833333334
+     }
+    },
+    "auroc_by_c_over_i": {
+     "msp": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6779358964279163,
+       "unknown_rejection": 0.07453416149068323
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7586668947428441,
+       "unknown_rejection": 0.10810810810810811
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.784341303328645,
+       "unknown_rejection": 0.05263157894736842
+      }
+     },
+     "energy": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.7175485494142622,
+       "unknown_rejection": 0.16149068322981366
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7262943323069906,
+       "unknown_rejection": 0.12162162162162163
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.7334986552175093,
+       "unknown_rejection": 0.0935672514619883
+      }
+     },
+     "mahalanobis": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.4629949943653851,
+       "unknown_rejection": 0.031055900621118012
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.26251568023719923,
+       "unknown_rejection": 0.0
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.19572137093789327,
+       "unknown_rejection": 0.0
+      }
+     },
+     "knn": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.7595591896637577,
+       "unknown_rejection": 0.33540372670807456
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6350068422853233,
+       "unknown_rejection": 0.16891891891891891
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.5771707750388629,
+       "unknown_rejection": 0.04093567251461988
+      }
+     },
+     "vim": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6978405010876118,
+       "unknown_rejection": 0.13043478260869565
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6419204014140723,
+       "unknown_rejection": 0.060810810810810814
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6417573469538826,
+       "unknown_rejection": 0.05847953216374269
+      }
+     }
+    },
+    "any_alarm": {
+     "msp": {
+      "clean_false_alarm": 0.19166666666666668,
+      "n_clean": 120,
+      "intermittent_bursts": 0.39166666666666666,
+      "pulsed": 0.3,
+      "swept_cw": 0.45,
+      "wideband_noise": 0.5,
+      "pooled_unknown": 0.41041666666666665
+     },
+     "energy": {
+      "clean_false_alarm": 0.26666666666666666,
+      "n_clean": 120,
+      "intermittent_bursts": 0.39166666666666666,
+      "pulsed": 0.31666666666666665,
+      "swept_cw": 0.475,
+      "wideband_noise": 0.5083333333333333,
+      "pooled_unknown": 0.42291666666666666
+     },
+     "mahalanobis": {
+      "clean_false_alarm": 0.15833333333333333,
+      "n_clean": 120,
+      "intermittent_bursts": 0.35833333333333334,
+      "pulsed": 0.275,
+      "swept_cw": 0.44166666666666665,
+      "wideband_noise": 0.45,
+      "pooled_unknown": 0.38125
+     },
+     "knn": {
+      "clean_false_alarm": 0.15833333333333333,
+      "n_clean": 120,
+      "intermittent_bursts": 0.375,
+      "pulsed": 0.3,
+      "swept_cw": 0.45,
+      "wideband_noise": 0.5166666666666667,
+      "pooled_unknown": 0.41041666666666665
+     },
+     "vim": {
+      "clean_false_alarm": 0.2,
+      "n_clean": 120,
+      "intermittent_bursts": 0.38333333333333336,
+      "pulsed": 0.3,
+      "swept_cw": 0.49166666666666664,
+      "wideband_noise": 0.475,
+      "pooled_unknown": 0.4125
+     }
+    },
+    "sensitivity_auroc": {
+     "knn_k1": 0.6831619198312237,
+     "knn_k10": 0.6347002461322082,
+     "knn_k20": 0.6055072081575246,
+     "vim_d32": 0.5845683895921238,
+     "vim_d96": 0.613440576652602
+    },
+    "plan_shift": {
+     "+0.25MHz": {
+      "accuracy": 0.7194092827004219,
+      "msp": {
+       "known_acceptance": 0.9936708860759493,
+       "auroc": 0.6645305907172996
+      },
+      "energy": {
+       "known_acceptance": 0.9831223628691983,
+       "auroc": 0.6650096694796062
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.8227848101265823,
+       "auroc": 0.35912447257383967
+      },
+      "knn": {
+       "known_acceptance": 0.5232067510548524,
+       "auroc": 0.6876802039381154
+      },
+      "vim": {
+       "known_acceptance": 0.7784810126582279,
+       "auroc": 0.5453542545710267
+      }
+     },
+     "+0.50MHz": {
+      "accuracy": 0.5274261603375527,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.45752900843881855
+      },
+      "energy": {
+       "known_acceptance": 0.9873417721518988,
+       "auroc": 0.5104694092827005
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.2911392405063291,
+       "auroc": 0.3969541139240506
+      },
+      "knn": {
+       "known_acceptance": 0.23628691983122363,
+       "auroc": 0.5022151898734177
+      },
+      "vim": {
+       "known_acceptance": 0.34177215189873417,
+       "auroc": 0.4306082981715893
+      }
+     },
+     "+1.00MHz": {
+      "accuracy": 0.32489451476793246,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.48289381153305205
+      },
+      "energy": {
+       "known_acceptance": 0.9873417721518988,
+       "auroc": 0.5088695499296765
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.07172995780590717,
+       "auroc": 0.4357111462728551
+      },
+      "knn": {
+       "known_acceptance": 0.2510548523206751,
+       "auroc": 0.4752417369901547
+      },
+      "vim": {
+       "known_acceptance": 0.14345991561181434,
+       "auroc": 0.44317862165963434
+      }
+     },
+     "-0.25MHz": {
+      "accuracy": 0.6835443037974683,
+      "msp": {
+       "known_acceptance": 0.9852320675105485,
+       "auroc": 0.5636867088607594
+      },
+      "energy": {
+       "known_acceptance": 0.9831223628691983,
+       "auroc": 0.5976397679324894
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.7763713080168776,
+       "auroc": 0.35772239803094236
+      },
+      "knn": {
+       "known_acceptance": 0.41561181434599154,
+       "auroc": 0.6341024964838256
+      },
+      "vim": {
+       "known_acceptance": 0.630801687763713,
+       "auroc": 0.45749384669479604
+      }
+     },
+     "-0.50MHz": {
+      "accuracy": 0.45358649789029537,
+      "msp": {
+       "known_acceptance": 0.9873417721518988,
+       "auroc": 0.39084476090014064
+      },
+      "energy": {
+       "known_acceptance": 0.989451476793249,
+       "auroc": 0.45188115330520395
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.23417721518987342,
+       "auroc": 0.3881988396624473
+      },
+      "knn": {
+       "known_acceptance": 0.21729957805907174,
+       "auroc": 0.4341332630098453
+      },
+      "vim": {
+       "known_acceptance": 0.229957805907173,
+       "auroc": 0.40908491561181437
+      }
+     },
+     "-1.00MHz": {
+      "accuracy": 0.3080168776371308,
+      "msp": {
+       "known_acceptance": 0.9873417721518988,
+       "auroc": 0.49477848101265826
+      },
+      "energy": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.4778920534458509
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.04219409282700422,
+       "auroc": 0.4619681786216596
+      },
+      "knn": {
+       "known_acceptance": 0.18565400843881857,
+       "auroc": 0.45858386075949364
+      },
+      "vim": {
+       "known_acceptance": 0.10970464135021098,
+       "auroc": 0.43774173699015473
+      }
+     }
+    }
+   }
+  },
+  "L320-s0": {
+   "development": {
+    "partitions": {
+     "train": {
+      "n_samples": 1265,
+      "n_groups": 320,
+      "per_class": [
+       320,
+       320,
+       305,
+       320
+      ]
+     },
+     "selection": {
+      "n_samples": 158,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       38,
+       40
+      ]
+     },
+     "calibration": {
+      "n_samples": 159,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       39,
+       40
+      ]
+     }
+    },
+    "best_epoch": 33,
+    "best_val_macro_f1": 0.8769230769230769,
+    "calibration_acceptance": {
+     "msp": 0.9559748427672956,
+     "energy": 0.9559748427672956,
+     "mahalanobis": 0.9559748427672956,
+     "knn": 0.9559748427672956,
+     "vim": 0.9559748427672956
+    },
+    "n_parameters": 78132
+   },
+   "test_id": {
+    "n_known": 474,
+    "n_unknown": 480,
+    "n_groups": 240,
+    "known_per_class": {
+     "clean": 120,
+     "cw": 120,
+     "unauthorized": 114,
+     "overdrive": 120
+    },
+    "unknown_per_family": {
+     "intermittent_bursts": 120,
+     "pulsed": 120,
+     "swept_cw": 120,
+     "wideband_noise": 120
+    },
+    "accuracy": 0.8924050632911392,
+    "correct": 423,
+    "macro_f1": 0.891331779175776,
+    "confusion": [
+     [
+      115,
+      3,
+      0,
+      2
+     ],
+     [
+      41,
+      77,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      114,
+      0
+     ],
+     [
+      3,
+      0,
+      0,
+      117
+     ]
+    ],
+    "ece_15_bins": 0.030841226130980146,
+    "recall_per_class": {
+     "clean": 0.9583333333333334,
+     "cw": 0.6416666666666667,
+     "unauthorized": 1.0,
+     "overdrive": 0.975
+    },
+    "unknown_predicted_as": {
+     "intermittent_bursts": {
+      "clean": 74,
+      "cw": 45,
+      "unauthorized": 0,
+      "overdrive": 1
+     },
+     "pulsed": {
+      "clean": 80,
+      "cw": 39,
+      "unauthorized": 0,
+      "overdrive": 1
+     },
+     "swept_cw": {
+      "clean": 94,
+      "cw": 20,
+      "unauthorized": 3,
+      "overdrive": 3
+     },
+     "wideband_noise": {
+      "clean": 79,
+      "cw": 7,
+      "unauthorized": 22,
+      "overdrive": 12
+     }
+    },
+    "scorers": {
+     "msp": {
+      "threshold": 0.38747464916945806,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7643372011251758,
+       "aupr": 0.6974017679797772,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.580168776371308,
+       "oscr": 0.7206663150492264,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 56,
+       "unknown_rejection": 0.11666666666666667
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7217299578059072,
+       "aupr": 0.3276549960359358,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7362869198312236,
+       "oscr": 0.683526722925457,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 10,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7302566807313643,
+       "aupr": 0.32778269310289215,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6877637130801688,
+       "oscr": 0.6910689170182842,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 7,
+       "unknown_rejection": 0.058333333333333334
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8118143459915612,
+       "aupr": 0.4311414640594736,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.39451476793248946,
+       "oscr": 0.7609353023909986,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 21,
+       "unknown_rejection": 0.175
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7935478199718706,
+       "aupr": 0.40859731490748347,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4409282700421941,
+       "oscr": 0.7471343178621659,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 18,
+       "unknown_rejection": 0.15
+      }
+     },
+     "energy": {
+      "threshold": -2.395524028277354,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7407524613220816,
+       "aupr": 0.6865481418553021,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6518987341772152,
+       "oscr": 0.6953542545710267,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 62,
+       "unknown_rejection": 0.12916666666666668
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6718530239099859,
+       "aupr": 0.27814682634913757,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7447257383966245,
+       "oscr": 0.6381856540084387,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6955696202531646,
+       "aupr": 0.2989391943076344,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6983122362869199,
+       "oscr": 0.6579289732770746,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.075
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8063115330520394,
+       "aupr": 0.43915624918221746,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4282700421940928,
+       "oscr": 0.7493846694796062,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 19,
+       "unknown_rejection": 0.15833333333333333
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7892756680731364,
+       "aupr": 0.44304352148074916,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4810126582278481,
+       "oscr": 0.7359177215189874,
+       "known_accepted": 449,
+       "known_acceptance": 0.9472573839662447,
+       "unknown_rejected": 26,
+       "unknown_rejection": 0.21666666666666667
+      }
+     },
+     "mahalanobis": {
+      "threshold": 103.43811588440713,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.3108386075949367,
+       "aupr": 0.3922445122860548,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9767932489451476,
+       "oscr": 0.2518547819971871,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 11,
+       "unknown_rejection": 0.022916666666666665
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.29425105485232067,
+       "aupr": 0.1370397380086126,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9767932489451476,
+       "oscr": 0.2360759493670886,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.25748945147679325,
+       "aupr": 0.13238617867017857,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9915611814345991,
+       "oscr": 0.20430731364275667,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2690576652601969,
+       "aupr": 0.13396176654542258,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9789029535864979,
+       "oscr": 0.2138537271448664,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 2,
+       "unknown_rejection": 0.016666666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.422556258790436,
+       "aupr": 0.19329923703888077,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9472573839662447,
+       "oscr": 0.35318213783403657,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      }
+     },
+     "knn": {
+      "threshold": 0.3100057761456338,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7476837201125176,
+       "aupr": 0.7067453288445835,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.5864978902953587,
+       "oscr": 0.6922204641350211,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 63,
+       "unknown_rejection": 0.13125
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7337201125175808,
+       "aupr": 0.36975868451279753,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6772151898734177,
+       "oscr": 0.6802742616033756,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 14,
+       "unknown_rejection": 0.11666666666666667
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6951476793248945,
+       "aupr": 0.3141359384215545,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6919831223628692,
+       "oscr": 0.6478199718706048,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 10,
+       "unknown_rejection": 0.08333333333333333
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7714486638537271,
+       "aupr": 0.43397208291297223,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.580168776371308,
+       "oscr": 0.7120253164556962,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 20,
+       "unknown_rejection": 0.16666666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7904184247538678,
+       "aupr": 0.43816845178082753,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.510548523206751,
+       "oscr": 0.7287623066104079,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 19,
+       "unknown_rejection": 0.15833333333333333
+      }
+     },
+     "vim": {
+      "threshold": 6.303603426807751,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6658227848101266,
+       "aupr": 0.6322377462861883,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.7067510548523207,
+       "oscr": 0.6133658579465541,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 50,
+       "unknown_rejection": 0.10416666666666667
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6038150492264416,
+       "aupr": 0.23957425191010537,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7911392405063291,
+       "oscr": 0.5610407876230661,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 6,
+       "unknown_rejection": 0.05
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6081575246132208,
+       "aupr": 0.2419275741684555,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8122362869198312,
+       "oscr": 0.5644514767932489,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7046940928270042,
+       "aupr": 0.3250000414687434,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.630801687763713,
+       "oscr": 0.6465893108298171,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 12,
+       "unknown_rejection": 0.1
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7466244725738397,
+       "aupr": 0.4489338477281253,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6075949367088608,
+       "oscr": 0.6813818565400844,
+       "known_accepted": 455,
+       "known_acceptance": 0.959915611814346,
+       "unknown_rejected": 27,
+       "unknown_rejection": 0.225
+      }
+     }
+    },
+    "auroc_vs_known_class": {
+     "msp": {
+      "clean": 0.4925347222222222,
+      "cw": 0.7202777777777778,
+      "unauthorized": 0.9675438596491228,
+      "overdrive": 0.8871527777777778
+     },
+     "energy": {
+      "clean": 0.4509722222222222,
+      "cw": 0.7313541666666666,
+      "unauthorized": 0.9622989766081871,
+      "overdrive": 0.8294618055555556
+     },
+     "mahalanobis": {
+      "clean": 0.6509375,
+      "cw": 0.3044618055555556,
+      "unauthorized": 0.0945906432748538,
+      "overdrive": 0.18255208333333334
+     },
+     "knn": {
+      "clean": 0.6379166666666667,
+      "cw": 0.6038541666666667,
+      "unauthorized": 0.9515899122807018,
+      "overdrive": 0.8075694444444445
+     },
+     "vim": {
+      "clean": 0.5274305555555555,
+      "cw": 0.6645486111111111,
+      "unauthorized": 0.8823099415204678,
+      "overdrive": 0.5998263888888888
+     }
+    },
+    "auroc_by_c_over_i": {
+     "msp": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6763503420080195,
+       "unknown_rejection": 0.14906832298136646
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.817111415212681,
+       "unknown_rejection": 0.13513513513513514
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.8015027019024354,
+       "unknown_rejection": 0.07017543859649122
+      }
+     },
+     "energy": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6462117042744451,
+       "unknown_rejection": 0.14285714285714285
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7834131599954385,
+       "unknown_rejection": 0.1554054054054054
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.7928418091642608,
+       "unknown_rejection": 0.0935672514619883
+      }
+     },
+     "mahalanobis": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.523311581099143,
+       "unknown_rejection": 0.06832298136645963
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.23959402440415098,
+       "unknown_rejection": 0.0
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.17245293261282602,
+       "unknown_rejection": 0.0
+      }
+     },
+     "knn": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.799499436538512,
+       "unknown_rejection": 0.22981366459627328
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7466643859048923,
+       "unknown_rejection": 0.12837837837837837
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6997803933180349,
+       "unknown_rejection": 0.04093567251461988
+      }
+     },
+     "vim": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.675826191786566,
+       "unknown_rejection": 0.21739130434782608
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6760605542251111,
+       "unknown_rejection": 0.07432432432432433
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6475436129000419,
+       "unknown_rejection": 0.023391812865497075
+      }
+     }
+    },
+    "any_alarm": {
+     "msp": {
+      "clean_false_alarm": 0.1,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4583333333333333,
+      "pulsed": 0.36666666666666664,
+      "swept_cw": 0.325,
+      "wideband_noise": 0.4166666666666667,
+      "pooled_unknown": 0.39166666666666666
+     },
+     "energy": {
+      "clean_false_alarm": 0.125,
+      "n_clean": 120,
+      "intermittent_bursts": 0.44166666666666665,
+      "pulsed": 0.38333333333333336,
+      "swept_cw": 0.31666666666666665,
+      "wideband_noise": 0.4666666666666667,
+      "pooled_unknown": 0.40208333333333335
+     },
+     "mahalanobis": {
+      "clean_false_alarm": 0.041666666666666664,
+      "n_clean": 120,
+      "intermittent_bursts": 0.38333333333333336,
+      "pulsed": 0.3333333333333333,
+      "swept_cw": 0.21666666666666667,
+      "wideband_noise": 0.3416666666666667,
+      "pooled_unknown": 0.31875
+     },
+     "knn": {
+      "clean_false_alarm": 0.05,
+      "n_clean": 120,
+      "intermittent_bursts": 0.38333333333333336,
+      "pulsed": 0.3416666666666667,
+      "swept_cw": 0.25833333333333336,
+      "wideband_noise": 0.4166666666666667,
+      "pooled_unknown": 0.35
+     },
+     "vim": {
+      "clean_false_alarm": 0.058333333333333334,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4083333333333333,
+      "pulsed": 0.35833333333333334,
+      "swept_cw": 0.25833333333333336,
+      "wideband_noise": 0.38333333333333336,
+      "pooled_unknown": 0.35208333333333336
+     }
+    },
+    "sensitivity_auroc": {
+     "knn_k1": 0.7571158579465541,
+     "knn_k10": 0.7325553797468355,
+     "knn_k20": 0.7016569971870604,
+     "vim_d32": 0.6687368143459915,
+     "vim_d96": 0.6792633614627286
+    },
+    "plan_shift": {
+     "+0.25MHz": {
+      "accuracy": 0.6940928270042194,
+      "msp": {
+       "known_acceptance": 0.9789029535864979,
+       "auroc": 0.6025755977496484
+      },
+      "energy": {
+       "known_acceptance": 0.9767932489451476,
+       "auroc": 0.6412095639943741
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.6518987341772152,
+       "auroc": 0.3570367440225035
+      },
+      "knn": {
+       "known_acceptance": 0.6455696202531646,
+       "auroc": 0.6512526371308017
+      },
+      "vim": {
+       "known_acceptance": 0.40717299578059074,
+       "auroc": 0.5101617440225035
+      }
+     },
+     "+0.50MHz": {
+      "accuracy": 0.41983122362869196,
+      "msp": {
+       "known_acceptance": 0.9620253164556962,
+       "auroc": 0.44281381856540086
+      },
+      "energy": {
+       "known_acceptance": 0.9915611814345991,
+       "auroc": 0.4922556258790436
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.12025316455696203,
+       "auroc": 0.3851793248945148
+      },
+      "knn": {
+       "known_acceptance": 0.45569620253164556,
+       "auroc": 0.4136998945147679
+      },
+      "vim": {
+       "known_acceptance": 0.1350210970464135,
+       "auroc": 0.44314785513361465
+      }
+     },
+     "+1.00MHz": {
+      "accuracy": 0.39029535864978904,
+      "msp": {
+       "known_acceptance": 0.930379746835443,
+       "auroc": 0.5251318565400844
+      },
+      "energy": {
+       "known_acceptance": 0.989451476793249,
+       "auroc": 0.5182401547116737
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.07383966244725738,
+       "auroc": 0.4659458509142053
+      },
+      "knn": {
+       "known_acceptance": 0.2869198312236287,
+       "auroc": 0.4788853727144866
+      },
+      "vim": {
+       "known_acceptance": 0.07172995780590717,
+       "auroc": 0.46411744022503515
+      }
+     },
+     "-0.25MHz": {
+      "accuracy": 0.7130801687763713,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.5518108298171589
+      },
+      "energy": {
+       "known_acceptance": 0.9746835443037974,
+       "auroc": 0.5806522503516175
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.6265822784810127,
+       "auroc": 0.3862341772151899
+      },
+      "knn": {
+       "known_acceptance": 0.7341772151898734,
+       "auroc": 0.5937236286919831
+      },
+      "vim": {
+       "known_acceptance": 0.5485232067510548,
+       "auroc": 0.4843354430379747
+      }
+     },
+     "-0.50MHz": {
+      "accuracy": 0.39451476793248946,
+      "msp": {
+       "known_acceptance": 0.9831223628691983,
+       "auroc": 0.3799182489451477
+      },
+      "energy": {
+       "known_acceptance": 0.9936708860759493,
+       "auroc": 0.40837289029535867
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.12025316455696203,
+       "auroc": 0.42253867791842475
+      },
+      "knn": {
+       "known_acceptance": 0.5654008438818565,
+       "auroc": 0.360948488045007
+      },
+      "vim": {
+       "known_acceptance": 0.1729957805907173,
+       "auroc": 0.4523162798874824
+      }
+     },
+     "-1.00MHz": {
+      "accuracy": 0.3924050632911392,
+      "msp": {
+       "known_acceptance": 0.9240506329113924,
+       "auroc": 0.4796721167369902
+      },
+      "energy": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.4690620604781997
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.02531645569620253,
+       "auroc": 0.46761163853727145
+      },
+      "knn": {
+       "known_acceptance": 0.15611814345991562,
+       "auroc": 0.4708860759493671
+      },
+      "vim": {
+       "known_acceptance": 0.046413502109704644,
+       "auroc": 0.46408667369901546
+      }
+     }
+    }
+   }
+  },
+  "L320-s1": {
+   "development": {
+    "partitions": {
+     "train": {
+      "n_samples": 1265,
+      "n_groups": 320,
+      "per_class": [
+       320,
+       320,
+       305,
+       320
+      ]
+     },
+     "selection": {
+      "n_samples": 158,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       38,
+       40
+      ]
+     },
+     "calibration": {
+      "n_samples": 159,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       39,
+       40
+      ]
+     }
+    },
+    "best_epoch": 34,
+    "best_val_macro_f1": 0.8683344305464121,
+    "calibration_acceptance": {
+     "msp": 0.9559748427672956,
+     "energy": 0.9559748427672956,
+     "mahalanobis": 0.9559748427672956,
+     "knn": 0.9559748427672956,
+     "vim": 0.9559748427672956
+    },
+    "n_parameters": 78132
+   },
+   "test_id": {
+    "n_known": 474,
+    "n_unknown": 480,
+    "n_groups": 240,
+    "known_per_class": {
+     "clean": 120,
+     "cw": 120,
+     "unauthorized": 114,
+     "overdrive": 120
+    },
+    "unknown_per_family": {
+     "intermittent_bursts": 120,
+     "pulsed": 120,
+     "swept_cw": 120,
+     "wideband_noise": 120
+    },
+    "accuracy": 0.8818565400843882,
+    "correct": 418,
+    "macro_f1": 0.8803658868422051,
+    "confusion": [
+     [
+      114,
+      4,
+      0,
+      2
+     ],
+     [
+      45,
+      74,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      112,
+      1
+     ],
+     [
+      2,
+      0,
+      0,
+      118
+     ]
+    ],
+    "ece_15_bins": 0.02981632346734656,
+    "recall_per_class": {
+     "clean": 0.95,
+     "cw": 0.6166666666666667,
+     "unauthorized": 0.9824561403508771,
+     "overdrive": 0.9833333333333333
+    },
+    "unknown_predicted_as": {
+     "intermittent_bursts": {
+      "clean": 71,
+      "cw": 48,
+      "unauthorized": 0,
+      "overdrive": 1
+     },
+     "pulsed": {
+      "clean": 80,
+      "cw": 39,
+      "unauthorized": 0,
+      "overdrive": 1
+     },
+     "swept_cw": {
+      "clean": 96,
+      "cw": 14,
+      "unauthorized": 2,
+      "overdrive": 8
+     },
+     "wideband_noise": {
+      "clean": 78,
+      "cw": 11,
+      "unauthorized": 18,
+      "overdrive": 13
+     }
+    },
+    "scorers": {
+     "msp": {
+      "threshold": 0.41332745357856615,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7715717299578059,
+       "aupr": 0.7139970937714962,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.5232067510548524,
+       "oscr": 0.720112517580872,
+       "known_accepted": 456,
+       "known_acceptance": 0.9620253164556962,
+       "unknown_rejected": 60,
+       "unknown_rejection": 0.125
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7381680731364275,
+       "aupr": 0.3572159396803496,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.630801687763713,
+       "oscr": 0.6917721518987342,
+       "known_accepted": 456,
+       "known_acceptance": 0.9620253164556962,
+       "unknown_rejected": 11,
+       "unknown_rejection": 0.09166666666666666
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7463080168776371,
+       "aupr": 0.36195578835216674,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5843881856540084,
+       "oscr": 0.6999472573839663,
+       "known_accepted": 456,
+       "known_acceptance": 0.9620253164556962,
+       "unknown_rejected": 13,
+       "unknown_rejection": 0.10833333333333334
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8139416315049226,
+       "aupr": 0.4320574790848466,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.39029535864978904,
+       "oscr": 0.754676511954993,
+       "known_accepted": 456,
+       "known_acceptance": 0.9620253164556962,
+       "unknown_rejected": 15,
+       "unknown_rejection": 0.125
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7878691983122363,
+       "aupr": 0.4255918543900261,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4345991561181435,
+       "oscr": 0.7340541490857947,
+       "known_accepted": 456,
+       "known_acceptance": 0.9620253164556962,
+       "unknown_rejected": 21,
+       "unknown_rejection": 0.175
+      }
+     },
+     "energy": {
+      "threshold": -1.5959977564516543,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7397151898734177,
+       "aupr": 0.6919045005378043,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.5928270042194093,
+       "oscr": 0.6813818565400844,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 53,
+       "unknown_rejection": 0.11041666666666666
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6619022503516174,
+       "aupr": 0.2744640611803286,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6814345991561181,
+       "oscr": 0.6186884669479606,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 7,
+       "unknown_rejection": 0.058333333333333334
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6884845288326301,
+       "aupr": 0.2891780232267709,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6350210970464135,
+       "oscr": 0.6406118143459916,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.799648382559775,
+       "aupr": 0.46497968969197234,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4704641350210971,
+       "oscr": 0.7296589310829817,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 20,
+       "unknown_rejection": 0.16666666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8088255977496484,
+       "aupr": 0.46453630097843157,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5063291139240507,
+       "oscr": 0.7365682137834036,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 21,
+       "unknown_rejection": 0.175
+      }
+     },
+     "mahalanobis": {
+      "threshold": 97.5187605781847,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.3154008438818565,
+       "aupr": 0.3860549391369391,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9873417721518988,
+       "oscr": 0.2484353023909986,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.016666666666666666
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2953762306610408,
+       "aupr": 0.13709465717508482,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9873417721518988,
+       "oscr": 0.23046765119549928,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.25872011251758087,
+       "aupr": 0.1316110777118553,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9873417721518988,
+       "oscr": 0.19936708860759494,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 0,
+       "unknown_rejection": 0.0
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2870956399437412,
+       "aupr": 0.1362200706353372,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9683544303797469,
+       "oscr": 0.22148382559774965,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.4204113924050633,
+       "aupr": 0.17780551428588726,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9746835443037974,
+       "oscr": 0.3424226441631505,
+       "known_accepted": 441,
+       "known_acceptance": 0.930379746835443,
+       "unknown_rejected": 7,
+       "unknown_rejection": 0.058333333333333334
+      }
+     },
+     "knn": {
+      "threshold": 0.2886006450163422,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7445411392405064,
+       "aupr": 0.7180335439128648,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6624472573839663,
+       "oscr": 0.6812324191279887,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 111,
+       "unknown_rejection": 0.23125
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.705450070323488,
+       "aupr": 0.3743054952557009,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6940928270042194,
+       "oscr": 0.6476793248945147,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 27,
+       "unknown_rejection": 0.225
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6957630098452883,
+       "aupr": 0.3293499750376274,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6687763713080169,
+       "oscr": 0.6412447257383966,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 14,
+       "unknown_rejection": 0.11666666666666667
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7698312236286919,
+       "aupr": 0.43282878778489653,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6054852320675106,
+       "oscr": 0.7031118143459916,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 35,
+       "unknown_rejection": 0.2916666666666667
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8071202531645569,
+       "aupr": 0.4949122817758669,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6139240506329114,
+       "oscr": 0.7328938115330521,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 35,
+       "unknown_rejection": 0.2916666666666667
+      }
+     },
+     "vim": {
+      "threshold": 8.730195552995735,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6557489451476793,
+       "aupr": 0.6011991057105718,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6518987341772152,
+       "oscr": 0.5934643108298172,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 35,
+       "unknown_rejection": 0.07291666666666667
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5858649789029536,
+       "aupr": 0.2209822267495669,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.740506329113924,
+       "oscr": 0.5365330520393811,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 3,
+       "unknown_rejection": 0.025
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5971694796061885,
+       "aupr": 0.22224280194368917,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.679324894514768,
+       "oscr": 0.5458157524613221,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.679817158931083,
+       "aupr": 0.2954326702438892,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6329113924050633,
+       "oscr": 0.6130450070323488,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7601441631504923,
+       "aupr": 0.4060299360843527,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5970464135021097,
+       "oscr": 0.6784634317862166,
+       "known_accepted": 450,
+       "known_acceptance": 0.9493670886075949,
+       "unknown_rejected": 23,
+       "unknown_rejection": 0.19166666666666668
+      }
+     }
+    },
+    "auroc_vs_known_class": {
+     "msp": {
+      "clean": 0.49190972222222223,
+      "cw": 0.7084722222222222,
+      "unauthorized": 0.9770650584795322,
+      "overdrive": 0.9191145833333333
+     },
+     "energy": {
+      "clean": 0.5240104166666667,
+      "cw": 0.7328819444444444,
+      "unauthorized": 0.9613486842105263,
+      "overdrive": 0.7517013888888889
+     },
+     "mahalanobis": {
+      "clean": 0.6587847222222222,
+      "cw": 0.3348263888888889,
+      "unauthorized": 0.06451023391812866,
+      "overdrive": 0.1909375
+     },
+     "knn": {
+      "clean": 0.6640972222222222,
+      "cw": 0.6139236111111112,
+      "unauthorized": 0.879203216374269,
+      "overdrive": 0.8276736111111112
+     },
+     "vim": {
+      "clean": 0.5664756944444445,
+      "cw": 0.6730555555555555,
+      "unauthorized": 0.8941154970760234,
+      "overdrive": 0.5012673611111111
+     }
+    },
+    "auroc_by_c_over_i": {
+     "msp": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6909872369421076,
+       "unknown_rejection": 0.12422360248447205
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.8181092484889954,
+       "unknown_rejection": 0.17567567567567569
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.807165593308165,
+       "unknown_rejection": 0.08187134502923976
+      }
+     },
+     "energy": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6960321828235972,
+       "unknown_rejection": 0.15527950310559005
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.77304994868286,
+       "unknown_rejection": 0.12837837837837837
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.7519924988279418,
+       "unknown_rejection": 0.05263157894736842
+      }
+     },
+     "mahalanobis": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.5056739261472338,
+       "unknown_rejection": 0.049689440993788817
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.24952959288402327,
+       "unknown_rejection": 0.0
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.1932662175833395,
+       "unknown_rejection": 0.0
+      }
+     },
+     "knn": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.8322195141127448,
+       "unknown_rejection": 0.453416149068323
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7358877865206979,
+       "unknown_rejection": 0.1891891891891892
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6694796061884669,
+       "unknown_rejection": 0.05847953216374269
+      }
+     },
+     "vim": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6973032471106219,
+       "unknown_rejection": 0.16149068322981366
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6612070931691185,
+       "unknown_rejection": 0.05405405405405406
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6119007081698621,
+       "unknown_rejection": 0.005847953216374269
+      }
+     }
+    },
+    "any_alarm": {
+     "msp": {
+      "clean_false_alarm": 0.08333333333333333,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4583333333333333,
+      "pulsed": 0.39166666666666666,
+      "swept_cw": 0.3,
+      "wideband_noise": 0.475,
+      "pooled_unknown": 0.40625
+     },
+     "energy": {
+      "clean_false_alarm": 0.10833333333333334,
+      "n_clean": 120,
+      "intermittent_bursts": 0.44166666666666665,
+      "pulsed": 0.35833333333333334,
+      "swept_cw": 0.3,
+      "wideband_noise": 0.4583333333333333,
+      "pooled_unknown": 0.38958333333333334
+     },
+     "mahalanobis": {
+      "clean_false_alarm": 0.05,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4083333333333333,
+      "pulsed": 0.3333333333333333,
+      "swept_cw": 0.2,
+      "wideband_noise": 0.35,
+      "pooled_unknown": 0.3229166666666667
+     },
+     "knn": {
+      "clean_false_alarm": 0.05,
+      "n_clean": 120,
+      "intermittent_bursts": 0.425,
+      "pulsed": 0.3416666666666667,
+      "swept_cw": 0.31666666666666665,
+      "wideband_noise": 0.44166666666666665,
+      "pooled_unknown": 0.38125
+     },
+     "vim": {
+      "clean_false_alarm": 0.08333333333333333,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4166666666666667,
+      "pulsed": 0.3333333333333333,
+      "swept_cw": 0.25,
+      "wideband_noise": 0.375,
+      "pooled_unknown": 0.34375
+     }
+    },
+    "sensitivity_auroc": {
+     "knn_k1": 0.7564345991561181,
+     "knn_k10": 0.7219760900140647,
+     "knn_k20": 0.6850123066104079,
+     "vim_d32": 0.6617659985935302,
+     "vim_d96": 0.623518811533052
+    },
+    "plan_shift": {
+     "+0.25MHz": {
+      "accuracy": 0.7067510548523207,
+      "msp": {
+       "known_acceptance": 0.9683544303797469,
+       "auroc": 0.6310170534458509
+      },
+      "energy": {
+       "known_acceptance": 0.9662447257383966,
+       "auroc": 0.5855177566807314
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.7447257383966245,
+       "auroc": 0.3258263009845288
+      },
+      "knn": {
+       "known_acceptance": 0.5991561181434599,
+       "auroc": 0.6137965893108298
+      },
+      "vim": {
+       "known_acceptance": 0.7447257383966245,
+       "auroc": 0.4909634317862166
+      }
+     },
+     "+0.50MHz": {
+      "accuracy": 0.41350210970464135,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.412829641350211
+      },
+      "energy": {
+       "known_acceptance": 0.9915611814345991,
+       "auroc": 0.4233957454289733
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.12236286919831224,
+       "auroc": 0.397204641350211
+      },
+      "knn": {
+       "known_acceptance": 0.41561181434599154,
+       "auroc": 0.34008878340365684
+      },
+      "vim": {
+       "known_acceptance": 0.19831223628691982,
+       "auroc": 0.4377021800281294
+      }
+     },
+     "+1.00MHz": {
+      "accuracy": 0.31856540084388185,
+      "msp": {
+       "known_acceptance": 0.9620253164556962,
+       "auroc": 0.4925061533052039
+      },
+      "energy": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.45707630098452884
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.02531645569620253,
+       "auroc": 0.45276459212376935
+      },
+      "knn": {
+       "known_acceptance": 0.17721518987341772,
+       "auroc": 0.45855309423347396
+      },
+      "vim": {
+       "known_acceptance": 0.08860759493670886,
+       "auroc": 0.46558544303797467
+      }
+     },
+     "-0.25MHz": {
+      "accuracy": 0.7341772151898734,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.6620824542897328
+      },
+      "energy": {
+       "known_acceptance": 0.959915611814346,
+       "auroc": 0.6342475386779184
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.8270042194092827,
+       "auroc": 0.3503779887482419
+      },
+      "knn": {
+       "known_acceptance": 0.5611814345991561,
+       "auroc": 0.6582586146272855
+      },
+      "vim": {
+       "known_acceptance": 0.7573839662447257,
+       "auroc": 0.5614319620253164
+      }
+     },
+     "-0.50MHz": {
+      "accuracy": 0.43037974683544306,
+      "msp": {
+       "known_acceptance": 0.9810126582278481,
+       "auroc": 0.428524964838256
+      },
+      "energy": {
+       "known_acceptance": 0.9936708860759493,
+       "auroc": 0.43405414908579465
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.16033755274261605,
+       "auroc": 0.37325070323488047
+      },
+      "knn": {
+       "known_acceptance": 0.37130801687763715,
+       "auroc": 0.3443653305203938
+      },
+      "vim": {
+       "known_acceptance": 0.19198312236286919,
+       "auroc": 0.4512482419127989
+      }
+     },
+     "-1.00MHz": {
+      "accuracy": 0.3059071729957806,
+      "msp": {
+       "known_acceptance": 0.9578059071729957,
+       "auroc": 0.5157216947960619
+      },
+      "energy": {
+       "known_acceptance": 0.9978902953586498,
+       "auroc": 0.4585486990154712
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.0379746835443038,
+       "auroc": 0.46869286216596345
+      },
+      "knn": {
+       "known_acceptance": 0.11814345991561181,
+       "auroc": 0.4636559423347398
+      },
+      "vim": {
+       "known_acceptance": 0.08649789029535865,
+       "auroc": 0.4657920182841069
+      }
+     }
+    }
+   }
+  },
+  "L320-s2": {
+   "development": {
+    "partitions": {
+     "train": {
+      "n_samples": 1265,
+      "n_groups": 320,
+      "per_class": [
+       320,
+       320,
+       305,
+       320
+      ]
+     },
+     "selection": {
+      "n_samples": 158,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       38,
+       40
+      ]
+     },
+     "calibration": {
+      "n_samples": 159,
+      "n_groups": 40,
+      "per_class": [
+       40,
+       40,
+       39,
+       40
+      ]
+     }
+    },
+    "best_epoch": 37,
+    "best_val_macro_f1": 0.8839458413926499,
+    "calibration_acceptance": {
+     "msp": 0.9559748427672956,
+     "energy": 0.9559748427672956,
+     "mahalanobis": 0.9559748427672956,
+     "knn": 0.9559748427672956,
+     "vim": 0.9559748427672956
+    },
+    "n_parameters": 78132
+   },
+   "test_id": {
+    "n_known": 474,
+    "n_unknown": 480,
+    "n_groups": 240,
+    "known_per_class": {
+     "clean": 120,
+     "cw": 120,
+     "unauthorized": 114,
+     "overdrive": 120
+    },
+    "unknown_per_family": {
+     "intermittent_bursts": 120,
+     "pulsed": 120,
+     "swept_cw": 120,
+     "wideband_noise": 120
+    },
+    "accuracy": 0.8945147679324894,
+    "correct": 424,
+    "macro_f1": 0.8953003896152958,
+    "confusion": [
+     [
+      118,
+      2,
+      0,
+      0
+     ],
+     [
+      41,
+      79,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      114,
+      0
+     ],
+     [
+      7,
+      0,
+      0,
+      113
+     ]
+    ],
+    "ece_15_bins": 0.016965152124938293,
+    "recall_per_class": {
+     "clean": 0.9833333333333333,
+     "cw": 0.6583333333333333,
+     "unauthorized": 1.0,
+     "overdrive": 0.9416666666666667
+    },
+    "unknown_predicted_as": {
+     "intermittent_bursts": {
+      "clean": 73,
+      "cw": 47,
+      "unauthorized": 0,
+      "overdrive": 0
+     },
+     "pulsed": {
+      "clean": 85,
+      "cw": 35,
+      "unauthorized": 0,
+      "overdrive": 0
+     },
+     "swept_cw": {
+      "clean": 92,
+      "cw": 23,
+      "unauthorized": 4,
+      "overdrive": 1
+     },
+     "wideband_noise": {
+      "clean": 80,
+      "cw": 10,
+      "unauthorized": 21,
+      "overdrive": 9
+     }
+    },
+    "scorers": {
+     "msp": {
+      "threshold": 0.3816904711639445,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7661084739803095,
+       "aupr": 0.7125659868427203,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6075949367088608,
+       "oscr": 0.7221958509142054,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 71,
+       "unknown_rejection": 0.14791666666666667
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.705309423347398,
+       "aupr": 0.3180908648313115,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7911392405063291,
+       "oscr": 0.6698488045007032,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 8,
+       "unknown_rejection": 0.06666666666666667
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7599331926863573,
+       "aupr": 0.391690102283463,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6814345991561181,
+       "oscr": 0.7153832630098453,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 18,
+       "unknown_rejection": 0.15
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8052918424753868,
+       "aupr": 0.43457091988420565,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.4050632911392405,
+       "oscr": 0.7559423347398031,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 24,
+       "unknown_rejection": 0.2
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7938994374120957,
+       "aupr": 0.42453477820160285,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.45358649789029537,
+       "oscr": 0.7476090014064697,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 21,
+       "unknown_rejection": 0.175
+      }
+     },
+     "energy": {
+      "threshold": -3.456947898499161,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.7417150140646976,
+       "aupr": 0.6889777526018924,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.6244725738396625,
+       "oscr": 0.697885900140647,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 53,
+       "unknown_rejection": 0.11041666666666666
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6685654008438818,
+       "aupr": 0.27564965762195176,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7974683544303798,
+       "oscr": 0.6365857946554149,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 7,
+       "unknown_rejection": 0.058333333333333334
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7131680731364276,
+       "aupr": 0.31201667394044863,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7468354430379747,
+       "oscr": 0.6744725738396624,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 6,
+       "unknown_rejection": 0.05
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.8094936708860759,
+       "aupr": 0.46495132093443065,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.43248945147679324,
+       "oscr": 0.7536919831223629,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 20,
+       "unknown_rejection": 0.16666666666666666
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7756329113924051,
+       "aupr": 0.41947237462694353,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.5253164556962026,
+       "oscr": 0.7267932489451477,
+       "known_accepted": 453,
+       "known_acceptance": 0.9556962025316456,
+       "unknown_rejected": 20,
+       "unknown_rejection": 0.16666666666666666
+      }
+     },
+     "mahalanobis": {
+      "threshold": 83.98715347040479,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.32124648382559773,
+       "aupr": 0.3918191121574346,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.9767932489451476,
+       "oscr": 0.2558236638537271,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 9,
+       "unknown_rejection": 0.01875
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.3089310829817159,
+       "aupr": 0.14134910054735836,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9662447257383966,
+       "oscr": 0.24469057665260197,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 2,
+       "unknown_rejection": 0.016666666666666666
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.274789029535865,
+       "aupr": 0.1350531471875249,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9831223628691983,
+       "oscr": 0.21441631504922645,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.2811181434599156,
+       "aupr": 0.13579089582773096,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9620253164556962,
+       "oscr": 0.21782700421940931,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 1,
+       "unknown_rejection": 0.008333333333333333
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.4201476793248945,
+       "aupr": 0.17746858825691814,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.9810126582278481,
+       "oscr": 0.34636075949367084,
+       "known_accepted": 445,
+       "known_acceptance": 0.9388185654008439,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      }
+     },
+     "knn": {
+      "threshold": 0.29465367195474435,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6821290436005626,
+       "aupr": 0.6806111416149028,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.8312236286919831,
+       "oscr": 0.6218925808720113,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 70,
+       "unknown_rejection": 0.14583333333333334
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6363045007032349,
+       "aupr": 0.3091479177206361,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8523206751054853,
+       "oscr": 0.5817158931082982,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 12,
+       "unknown_rejection": 0.1
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6286392405063291,
+       "aupr": 0.2868712013124475,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8459915611814346,
+       "oscr": 0.5747187060478199,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 11,
+       "unknown_rejection": 0.09166666666666666
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7038677918424754,
+       "aupr": 0.40614334968615134,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7932489451476793,
+       "oscr": 0.6412623066104078,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 22,
+       "unknown_rejection": 0.18333333333333332
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.759704641350211,
+       "aupr": 0.4746969176055458,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7890295358649789,
+       "oscr": 0.689873417721519,
+       "known_accepted": 451,
+       "known_acceptance": 0.9514767932489452,
+       "unknown_rejected": 25,
+       "unknown_rejection": 0.20833333333333334
+      }
+     },
+     "vim": {
+      "threshold": 7.827297012655153,
+      "pooled": {
+       "n_known": 474,
+       "n_unknown": 480,
+       "auroc": 0.6573268284106891,
+       "aupr": 0.6072061143908427,
+       "aupr_chance": 0.5031446540880503,
+       "fpr_at_95_tpr": 0.7025316455696202,
+       "oscr": 0.6028261251758087,
+       "known_accepted": 446,
+       "known_acceptance": 0.9409282700421941,
+       "unknown_rejected": 37,
+       "unknown_rejection": 0.07708333333333334
+      },
+      "intermittent_bursts": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.5954817158931083,
+       "aupr": 0.22891539565206925,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.8016877637130801,
+       "oscr": 0.5492791842475386,
+       "known_accepted": 446,
+       "known_acceptance": 0.9409282700421941,
+       "unknown_rejected": 4,
+       "unknown_rejection": 0.03333333333333333
+      },
+      "pulsed": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.614732770745429,
+       "aupr": 0.23812183630153752,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.7088607594936709,
+       "oscr": 0.5662798874824191,
+       "known_accepted": 446,
+       "known_acceptance": 0.9409282700421941,
+       "unknown_rejected": 5,
+       "unknown_rejection": 0.041666666666666664
+      },
+      "swept_cw": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.6878164556962025,
+       "aupr": 0.3183981239771978,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6624472573839663,
+       "oscr": 0.6293600562587905,
+       "known_accepted": 446,
+       "known_acceptance": 0.9409282700421941,
+       "unknown_rejected": 12,
+       "unknown_rejection": 0.1
+      },
+      "wideband_noise": {
+       "n_known": 474,
+       "n_unknown": 120,
+       "auroc": 0.7312763713080169,
+       "aupr": 0.37244651740535883,
+       "aupr_chance": 0.20202020202020202,
+       "fpr_at_95_tpr": 0.6244725738396625,
+       "oscr": 0.6663853727144867,
+       "known_accepted": 446,
+       "known_acceptance": 0.9409282700421941,
+       "unknown_rejected": 16,
+       "unknown_rejection": 0.13333333333333333
+      }
+     }
+    },
+    "auroc_vs_known_class": {
+     "msp": {
+      "clean": 0.48493055555555553,
+      "cw": 0.7290277777777778,
+      "unauthorized": 0.9751279239766082,
+      "overdrive": 0.8857986111111111
+     },
+     "energy": {
+      "clean": 0.4552083333333333,
+      "cw": 0.7301388888888889,
+      "unauthorized": 0.9597404970760234,
+      "overdrive": 0.8326736111111112
+     },
+     "mahalanobis": {
+      "clean": 0.6751388888888888,
+      "cw": 0.3419965277777778,
+      "unauthorized": 0.08373538011695907,
+      "overdrive": 0.17223958333333333
+     },
+     "knn": {
+      "clean": 0.6608333333333334,
+      "cw": 0.6228298611111112,
+      "unauthorized": 0.8497989766081872,
+      "overdrive": 0.6034375
+     },
+     "vim": {
+      "clean": 0.5460243055555556,
+      "cw": 0.6853645833333334,
+      "unauthorized": 0.8887426900584795,
+      "overdrive": 0.5207465277777777
+     }
+    },
+    "auroc_by_c_over_i": {
+     "msp": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6765075870744556,
+       "unknown_rejection": 0.18633540372670807
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.8076747633709659,
+       "unknown_rejection": 0.16216216216216217
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.8144940410096972,
+       "unknown_rejection": 0.09941520467836257
+      }
+     },
+     "energy": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.678001415205598,
+       "unknown_rejection": 0.12422360248447205
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.7706979131029764,
+       "unknown_rejection": 0.13513513513513514
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.7766180570977373,
+       "unknown_rejection": 0.07602339181286549
+      }
+     },
+     "mahalanobis": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.5008910553764709,
+       "unknown_rejection": 0.055900621118012424
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.26093340175618657,
+       "unknown_rejection": 0.0
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.2043082389518099,
+       "unknown_rejection": 0.0
+      }
+     },
+     "knn": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.7744319521974998,
+       "unknown_rejection": 0.2981366459627329
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6471233892119969,
+       "unknown_rejection": 0.0945945945945946
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6255212574333161,
+       "unknown_rejection": 0.04678362573099415
+      }
+     },
+     "vim": {
+      "5-15": {
+       "n_unknown": 161,
+       "auroc": 0.6963859842230783,
+       "unknown_rejection": 0.16770186335403728
+      },
+      "15-25": {
+       "n_unknown": 148,
+       "auroc": 0.6382141635306192,
+       "unknown_rejection": 0.04054054054054054
+      },
+      "25-35": {
+       "n_unknown": 171,
+       "auroc": 0.6370937893256348,
+       "unknown_rejection": 0.023391812865497075
+      }
+     }
+    },
+    "any_alarm": {
+     "msp": {
+      "clean_false_alarm": 0.1,
+      "n_clean": 120,
+      "intermittent_bursts": 0.45,
+      "pulsed": 0.4083333333333333,
+      "swept_cw": 0.36666666666666664,
+      "wideband_noise": 0.45,
+      "pooled_unknown": 0.41875
+     },
+     "energy": {
+      "clean_false_alarm": 0.08333333333333333,
+      "n_clean": 120,
+      "intermittent_bursts": 0.45,
+      "pulsed": 0.3333333333333333,
+      "swept_cw": 0.3416666666666667,
+      "wideband_noise": 0.45,
+      "pooled_unknown": 0.39375
+     },
+     "mahalanobis": {
+      "clean_false_alarm": 0.016666666666666666,
+      "n_clean": 120,
+      "intermittent_bursts": 0.39166666666666666,
+      "pulsed": 0.2916666666666667,
+      "swept_cw": 0.23333333333333334,
+      "wideband_noise": 0.3333333333333333,
+      "pooled_unknown": 0.3125
+     },
+     "knn": {
+      "clean_false_alarm": 0.03333333333333333,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4,
+      "pulsed": 0.3,
+      "swept_cw": 0.3,
+      "wideband_noise": 0.39166666666666666,
+      "pooled_unknown": 0.34791666666666665
+     },
+     "vim": {
+      "clean_false_alarm": 0.06666666666666667,
+      "n_clean": 120,
+      "intermittent_bursts": 0.4083333333333333,
+      "pulsed": 0.3,
+      "swept_cw": 0.2833333333333333,
+      "wideband_noise": 0.35833333333333334,
+      "pooled_unknown": 0.3375
+     }
+    },
+    "sensitivity_auroc": {
+     "knn_k1": 0.7145261954992967,
+     "knn_k10": 0.6573751758087201,
+     "knn_k20": 0.6238660337552743,
+     "vim_d32": 0.6451872362869199,
+     "vim_d96": 0.6323575949367088
+    },
+    "plan_shift": {
+     "+0.25MHz": {
+      "accuracy": 0.70042194092827,
+      "msp": {
+       "known_acceptance": 0.9704641350210971,
+       "auroc": 0.6000791139240507
+      },
+      "energy": {
+       "known_acceptance": 0.9915611814345991,
+       "auroc": 0.6265910689170183
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.7658227848101266,
+       "auroc": 0.3446554149085795
+      },
+      "knn": {
+       "known_acceptance": 0.6856540084388185,
+       "auroc": 0.5411568213783403
+      },
+      "vim": {
+       "known_acceptance": 0.6075949367088608,
+       "auroc": 0.5190005274261603
+      }
+     },
+     "+0.50MHz": {
+      "accuracy": 0.3818565400843882,
+      "msp": {
+       "known_acceptance": 0.9873417721518988,
+       "auroc": 0.3968574191279888
+      },
+      "energy": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.43700773558368494
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.15822784810126583,
+       "auroc": 0.4126362517580872
+      },
+      "knn": {
+       "known_acceptance": 0.5864978902953587,
+       "auroc": 0.3442246835443038
+      },
+      "vim": {
+       "known_acceptance": 0.17932489451476794,
+       "auroc": 0.4448663853727145
+      }
+     },
+     "+1.00MHz": {
+      "accuracy": 0.3459915611814346,
+      "msp": {
+       "known_acceptance": 0.9472573839662447,
+       "auroc": 0.5283535513361463
+      },
+      "energy": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.5007911392405063
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.07383966244725738,
+       "auroc": 0.44923523206751054
+      },
+      "knn": {
+       "known_acceptance": 0.1540084388185654,
+       "auroc": 0.4764636075949367
+      },
+      "vim": {
+       "known_acceptance": 0.06751054852320675,
+       "auroc": 0.47332542194092825
+      }
+     },
+     "-0.25MHz": {
+      "accuracy": 0.6371308016877637,
+      "msp": {
+       "known_acceptance": 0.959915611814346,
+       "auroc": 0.488321905766526
+      },
+      "energy": {
+       "known_acceptance": 0.9852320675105485,
+       "auroc": 0.5187895569620253
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.6603375527426161,
+       "auroc": 0.34993407172995783
+      },
+      "knn": {
+       "known_acceptance": 0.6729957805907173,
+       "auroc": 0.415295358649789
+      },
+      "vim": {
+       "known_acceptance": 0.43670886075949367,
+       "auroc": 0.4498461673699016
+      }
+     },
+     "-0.50MHz": {
+      "accuracy": 0.339662447257384,
+      "msp": {
+       "known_acceptance": 0.9767932489451476,
+       "auroc": 0.38047204641350213
+      },
+      "energy": {
+       "known_acceptance": 0.9957805907172996,
+       "auroc": 0.40873769338959215
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.12869198312236288,
+       "auroc": 0.42815576652601967
+      },
+      "knn": {
+       "known_acceptance": 0.5654008438818565,
+       "auroc": 0.3447960618846695
+      },
+      "vim": {
+       "known_acceptance": 0.13924050632911392,
+       "auroc": 0.45431610407876233
+      }
+     },
+     "-1.00MHz": {
+      "accuracy": 0.34177215189873417,
+      "msp": {
+       "known_acceptance": 0.9430379746835443,
+       "auroc": 0.4385680379746835
+      },
+      "energy": {
+       "known_acceptance": 0.9978902953586498,
+       "auroc": 0.4510240857946554
+      },
+      "mahalanobis": {
+       "known_acceptance": 0.06118143459915612,
+       "auroc": 0.4786392405063291
+      },
+      "knn": {
+       "known_acceptance": 0.14767932489451477,
+       "auroc": 0.4640603023909986
+      },
+      "vim": {
+       "known_acceptance": 0.04852320675105485,
+       "auroc": 0.47684599156118146
+      }
+     }
+    }
+   }
+  }
+ },
+ "seed_mean": {
+  "A320": {
+   "test_id": {
+    "accuracy": {
+     "mean": 0.7946554149085794,
+     "ci95": [
+      0.7763212307329953,
+      0.8136885480182926
+     ]
+    },
+    "energy|intermittent_bursts|auroc": {
+     "mean": 0.6683134083450539,
+     "ci95": [
+      0.6317345284155289,
+      0.7045459393163761
+     ]
+    },
+    "energy|intermittent_bursts|unknown_rejection": {
+     "mean": 0.06388888888888888,
+     "ci95": [
+      0.035807940613631115,
+      0.09523809523809523
+     ]
+    },
+    "energy|pooled|auroc": {
+     "mean": 0.6949894514767933,
+     "ci95": [
+      0.667114468578028,
+      0.7225669095294149
+     ]
+    },
+    "energy|pooled|known_acceptance": {
+     "mean": 0.9416315049226442,
+     "ci95": [
+      0.9242745243542969,
+      0.9573507434643356
+     ]
+    },
+    "energy|pooled|unknown_rejection": {
+     "mean": 0.11805555555555555,
+     "ci95": [
+      0.09352938149634661,
+      0.14583333333333334
+     ]
+    },
+    "energy|pulsed|auroc": {
+     "mean": 0.6718706047819971,
+     "ci95": [
+      0.6358513804377733,
+      0.7066949179004376
+     ]
+    },
+    "energy|pulsed|unknown_rejection": {
+     "mean": 0.06388888888888888,
+     "ci95": [
+      0.0370297462817148,
+      0.09415377513567066
+     ]
+    },
+    "energy|swept_cw|auroc": {
+     "mean": 0.737710970464135,
+     "ci95": [
+      0.7153291383400971,
+      0.7609769213087637
+     ]
+    },
+    "energy|swept_cw|unknown_rejection": {
+     "mean": 0.15833333333333333,
+     "ci95": [
+      0.10903277018931223,
+      0.20800094562647756
+     ]
+    },
+    "energy|wideband_noise|auroc": {
+     "mean": 0.7020628223159868,
+     "ci95": [
+      0.6637786697918862,
+      0.7397088237413154
+     ]
+    },
+    "energy|wideband_noise|unknown_rejection": {
+     "mean": 0.18611111111111112,
+     "ci95": [
+      0.13866153846153847,
+      0.24060498468393202
+     ]
+    },
+    "knn|intermittent_bursts|auroc": {
+     "mean": 0.5439287388654477,
+     "ci95": [
+      0.492289206111357,
+      0.5951031357848787
+     ]
+    },
+    "knn|intermittent_bursts|unknown_rejection": {
+     "mean": 0.1138888888888889,
+     "ci95": [
+      0.07030907346491229,
+      0.16393862967633457
+     ]
+    },
+    "knn|pooled|auroc": {
+     "mean": 0.5904301453352085,
+     "ci95": [
+      0.5553812089974982,
+      0.6254232670722664
+     ]
+    },
+    "knn|pooled|known_acceptance": {
+     "mean": 0.9127988748241913,
+     "ci95": [
+      0.8938046913167969,
+      0.93124223298082
+     ]
+    },
+    "knn|pooled|unknown_rejection": {
+     "mean": 0.14722222222222223,
+     "ci95": [
+      0.11943112548319952,
+      0.17797155619861282
+     ]
+    },
+    "knn|pulsed|auroc": {
+     "mean": 0.5289439756211908,
+     "ci95": [
+      0.4783636315462033,
+      0.5799671665438539
+     ]
+    },
+    "knn|pulsed|unknown_rejection": {
+     "mean": 0.08888888888888889,
+     "ci95": [
+      0.053432569974554714,
+      0.12778273809523805
+     ]
+    },
+    "knn|swept_cw|auroc": {
+     "mean": 0.6180379746835443,
+     "ci95": [
+      0.5811993186687181,
+      0.6570567919266073
+     ]
+    },
+    "knn|swept_cw|unknown_rejection": {
+     "mean": 0.16666666666666669,
+     "ci95": [
+      0.11484593837535015,
+      0.2222222222222222
+     ]
+    },
+    "knn|wideband_noise|auroc": {
+     "mean": 0.6708098921706517,
+     "ci95": [
+      0.6207722838102142,
+      0.7216560398153598
+     ]
+    },
+    "knn|wideband_noise|unknown_rejection": {
+     "mean": 0.21944444444444444,
+     "ci95": [
+      0.1600939588433799,
+      0.28947727926373307
+     ]
+    },
+    "mahalanobis|intermittent_bursts|auroc": {
+     "mean": 0.26033755274261605,
+     "ci95": [
+      0.22690411237508507,
+      0.2945978820047163
+     ]
+    },
+    "mahalanobis|intermittent_bursts|unknown_rejection": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "mahalanobis|pooled|auroc": {
+     "mean": 0.317457805907173,
+     "ci95": [
+      0.2918690952025456,
+      0.3434457339311732
+     ]
+    },
+    "mahalanobis|pooled|known_acceptance": {
+     "mean": 0.9317862165963431,
+     "ci95": [
+      0.9146531755662685,
+      0.9484626425163742
+     ]
+    },
+    "mahalanobis|pooled|unknown_rejection": {
+     "mean": 0.017361111111111112,
+     "ci95": [
+      0.0102880658436214,
+      0.025143678160919537
+     ]
+    },
+    "mahalanobis|pulsed|auroc": {
+     "mean": 0.2506094702297234,
+     "ci95": [
+      0.2170655108316495,
+      0.2837991781310049
+     ]
+    },
+    "mahalanobis|pulsed|unknown_rejection": {
+     "mean": 0.002777777777777778,
+     "ci95": [
+      0.0,
+      0.008771929824561403
+     ]
+    },
+    "mahalanobis|swept_cw|auroc": {
+     "mean": 0.30560243788091884,
+     "ci95": [
+      0.27883278165169084,
+      0.3341912918660287
+     ]
+    },
+    "mahalanobis|swept_cw|unknown_rejection": {
+     "mean": 0.002777777777777778,
+     "ci95": [
+      0.0,
+      0.009009009009009009
+     ]
+    },
+    "mahalanobis|wideband_noise|auroc": {
+     "mean": 0.45328176277543364,
+     "ci95": [
+      0.4023439276452154,
+      0.5067115880791132
+     ]
+    },
+    "mahalanobis|wideband_noise|unknown_rejection": {
+     "mean": 0.06388888888888888,
+     "ci95": [
+      0.037037037037037035,
+      0.0940937529736416
+     ]
+    },
+    "msp|intermittent_bursts|auroc": {
+     "mean": 0.7473980309423348,
+     "ci95": [
+      0.7194606809326886,
+      0.774015001557204
+     ]
+    },
+    "msp|intermittent_bursts|unknown_rejection": {
+     "mean": 0.06944444444444445,
+     "ci95": [
+      0.045871559633027525,
+      0.09524732373569578
+     ]
+    },
+    "msp|pooled|auroc": {
+     "mean": 0.7363982653539616,
+     "ci95": [
+      0.7159807743344959,
+      0.7577516111942374
+     ]
+    },
+    "msp|pooled|known_acceptance": {
+     "mean": 0.9451476793248945,
+     "ci95": [
+      0.9274746439719542,
+      0.9597672920552387
+     ]
+    },
+    "msp|pooled|unknown_rejection": {
+     "mean": 0.09722222222222222,
+     "ci95": [
+      0.07810210440831171,
+      0.1186689608636977
+     ]
+    },
+    "msp|pulsed|auroc": {
+     "mean": 0.7489568682606658,
+     "ci95": [
+      0.7208826985031964,
+      0.7746904698648029
+     ]
+    },
+    "msp|pulsed|unknown_rejection": {
+     "mean": 0.07777777777777778,
+     "ci95": [
+      0.05149001673840268,
+      0.10724883321051339
+     ]
+    },
+    "msp|swept_cw|auroc": {
+     "mean": 0.7531000937646508,
+     "ci95": [
+      0.7312548036381573,
+      0.7758798372506073
+     ]
+    },
+    "msp|swept_cw|unknown_rejection": {
+     "mean": 0.10555555555555556,
+     "ci95": [
+      0.06770735432330828,
+      0.14714714714714716
+     ]
+    },
+    "msp|wideband_noise|auroc": {
+     "mean": 0.696138068448195,
+     "ci95": [
+      0.6632399114813594,
+      0.7290153571434411
+     ]
+    },
+    "msp|wideband_noise|unknown_rejection": {
+     "mean": 0.1361111111111111,
+     "ci95": [
+      0.09734513274336284,
+      0.17816596087920947
+     ]
+    },
+    "vim|intermittent_bursts|auroc": {
+     "mean": 0.5759435067979373,
+     "ci95": [
+      0.533195730396983,
+      0.617057528742871
+     ]
+    },
+    "vim|intermittent_bursts|unknown_rejection": {
+     "mean": 0.03611111111111111,
+     "ci95": [
+      0.017673444976076563,
+      0.05769927536231881
+     ]
+    },
+    "vim|pooled|auroc": {
+     "mean": 0.6158183895921238,
+     "ci95": [
+      0.5829758336797766,
+      0.6460608963782614
+     ]
+    },
+    "vim|pooled|known_acceptance": {
+     "mean": 0.9345991561181435,
+     "ci95": [
+      0.9102220487466389,
+      0.9554535262358952
+     ]
+    },
+    "vim|pooled|unknown_rejection": {
+     "mean": 0.07430555555555556,
+     "ci95": [
+      0.05647904831558777,
+      0.09202951609969073
+     ]
+    },
+    "vim|pulsed|auroc": {
+     "mean": 0.5802273792780122,
+     "ci95": [
+      0.5372471722045904,
+      0.6213338213781114
+     ]
+    },
+    "vim|pulsed|unknown_rejection": {
+     "mean": 0.03333333333333333,
+     "ci95": [
+      0.016390110622417707,
+      0.050848535817483935
+     ]
+    },
+    "vim|swept_cw|auroc": {
+     "mean": 0.628891233005157,
+     "ci95": [
+      0.6039929268628682,
+      0.6546637376549763
+     ]
+    },
+    "vim|swept_cw|unknown_rejection": {
+     "mean": 0.09444444444444444,
+     "ci95": [
+      0.05931747767450338,
+      0.13451500652457582
+     ]
+    },
+    "vim|wideband_noise|auroc": {
+     "mean": 0.6782114392873887,
+     "ci95": [
+      0.6349219200375582,
+      0.7203560070422536
+     ]
+    },
+    "vim|wideband_noise|unknown_rejection": {
+     "mean": 0.13333333333333333,
+     "ci95": [
+      0.09288858530661812,
+      0.17742376167812443
+     ]
+    }
+   }
+  },
+  "L320": {
+   "test_id": {
+    "accuracy": {
+     "mean": 0.8895921237693389,
+     "ci95": [
+      0.8669754438724198,
+      0.9108533251733987
+     ]
+    },
+    "energy|intermittent_bursts|auroc": {
+     "mean": 0.6674402250351618,
+     "ci95": [
+      0.6257988300601003,
+      0.7092544216758159
+     ]
+    },
+    "energy|intermittent_bursts|unknown_rejection": {
+     "mean": 0.061111111111111116,
+     "ci95": [
+      0.028982023411371245,
+      0.09968913917512048
+     ]
+    },
+    "energy|pooled|auroc": {
+     "mean": 0.7407275550867323,
+     "ci95": [
+      0.7151062370339755,
+      0.766039323944622
+     ]
+    },
+    "energy|pooled|known_acceptance": {
+     "mean": 0.9528832630098453,
+     "ci95": [
+      0.9338667868815508,
+      0.9699889269313334
+     ]
+    },
+    "energy|pooled|unknown_rejection": {
+     "mean": 0.11666666666666667,
+     "ci95": [
+      0.08952743098294356,
+      0.1454937487030504
+     ]
+    },
+    "energy|pulsed|auroc": {
+     "mean": 0.6990740740740741,
+     "ci95": [
+      0.6576379070618412,
+      0.7376805201674125
+     ]
+    },
+    "energy|pulsed|unknown_rejection": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.02603717672413794,
+      0.09333644859813083
+     ]
+    },
+    "energy|swept_cw|auroc": {
+     "mean": 0.8051511954992967,
+     "ci95": [
+      0.7775539857009249,
+      0.8298921008205428
+     ]
+    },
+    "energy|swept_cw|unknown_rejection": {
+     "mean": 0.1638888888888889,
+     "ci95": [
+      0.11014428053830226,
+      0.22581605222734247
+     ]
+    },
+    "energy|wideband_noise|auroc": {
+     "mean": 0.7912447257383965,
+     "ci95": [
+      0.7584158482984937,
+      0.8226085863459582
+     ]
+    },
+    "energy|wideband_noise|unknown_rejection": {
+     "mean": 0.18611111111111112,
+     "ci95": [
+      0.1339556909212283,
+      0.2421657986111111
+     ]
+    },
+    "knn|intermittent_bursts|auroc": {
+     "mean": 0.6918248945147679,
+     "ci95": [
+      0.6491477755235895,
+      0.7331410942387347
+     ]
+    },
+    "knn|intermittent_bursts|unknown_rejection": {
+     "mean": 0.14722222222222223,
+     "ci95": [
+      0.09973697198106647,
+      0.1979979429706341
+     ]
+    },
+    "knn|pooled|auroc": {
+     "mean": 0.7247846343178622,
+     "ci95": [
+      0.697589968573447,
+      0.7517564910718599
+     ]
+    },
+    "knn|pooled|known_acceptance": {
+     "mean": 0.950070323488045,
+     "ci95": [
+      0.9325651098501382,
+      0.9661851036507062
+     ]
+    },
+    "knn|pooled|unknown_rejection": {
+     "mean": 0.16944444444444445,
+     "ci95": [
+      0.14345948329528949,
+      0.19886337328370698
+     ]
+    },
+    "knn|pulsed|auroc": {
+     "mean": 0.6731833098921707,
+     "ci95": [
+      0.631970007037131,
+      0.7130957653575547
+     ]
+    },
+    "knn|pulsed|unknown_rejection": {
+     "mean": 0.09722222222222222,
+     "ci95": [
+      0.057466774425287366,
+      0.14173970101563388
+     ]
+    },
+    "knn|swept_cw|auroc": {
+     "mean": 0.7483825597749648,
+     "ci95": [
+      0.7144234147742755,
+      0.7829785816216607
+     ]
+    },
+    "knn|swept_cw|unknown_rejection": {
+     "mean": 0.2138888888888889,
+     "ci95": [
+      0.15858446519524622,
+      0.2724643432252128
+     ]
+    },
+    "knn|wideband_noise|auroc": {
+     "mean": 0.7857477730895452,
+     "ci95": [
+      0.7502835173884258,
+      0.8218441694176043
+     ]
+    },
+    "knn|wideband_noise|unknown_rejection": {
+     "mean": 0.21944444444444444,
+     "ci95": [
+      0.16510903426791276,
+      0.28226375979588114
+     ]
+    },
+    "mahalanobis|intermittent_bursts|auroc": {
+     "mean": 0.2995194561650258,
+     "ci95": [
+      0.2590199693155548,
+      0.34186760420892104
+     ]
+    },
+    "mahalanobis|intermittent_bursts|unknown_rejection": {
+     "mean": 0.005555555555555556,
+     "ci95": [
+      0.0,
+      0.014245014245014245
+     ]
+    },
+    "mahalanobis|pooled|auroc": {
+     "mean": 0.315828645100797,
+     "ci95": [
+      0.28860029795942654,
+      0.34368634175887
+     ]
+    },
+    "mahalanobis|pooled|known_acceptance": {
+     "mean": 0.9360056258790436,
+     "ci95": [
+      0.9168471743505346,
+      0.9535967893154722
+     ]
+    },
+    "mahalanobis|pooled|unknown_rejection": {
+     "mean": 0.019444444444444445,
+     "ci95": [
+      0.010416666666666666,
+      0.030556972789115643
+     ]
+    },
+    "mahalanobis|pulsed|auroc": {
+     "mean": 0.263666197843413,
+     "ci95": [
+      0.22559911710662697,
+      0.3035984317942764
+     ]
+    },
+    "mahalanobis|pulsed|unknown_rejection": {
+     "mean": 0.005555555555555556,
+     "ci95": [
+      0.0,
+      0.014367816091954023
+     ]
+    },
+    "mahalanobis|swept_cw|auroc": {
+     "mean": 0.27909048288795124,
+     "ci95": [
+      0.2486276785403601,
+      0.311270735448647
+     ]
+    },
+    "mahalanobis|swept_cw|unknown_rejection": {
+     "mean": 0.011111111111111112,
+     "ci95": [
+      0.0,
+      0.033340336134453745
+     ]
+    },
+    "mahalanobis|wideband_noise|auroc": {
+     "mean": 0.421038443506798,
+     "ci95": [
+      0.3700747813770221,
+      0.47975358881544194
+     ]
+    },
+    "mahalanobis|wideband_noise|unknown_rejection": {
+     "mean": 0.05555555555555556,
+     "ci95": [
+      0.024023423423423423,
+      0.09273725178330439
+     ]
+    },
+    "msp|intermittent_bursts|auroc": {
+     "mean": 0.7217358180965776,
+     "ci95": [
+      0.6834952589857194,
+      0.7594836603585263
+     ]
+    },
+    "msp|intermittent_bursts|unknown_rejection": {
+     "mean": 0.08055555555555556,
+     "ci95": [
+      0.052492830757266455,
+      0.11299557848194547
+     ]
+    },
+    "msp|pooled|auroc": {
+     "mean": 0.7673391350210972,
+     "ci95": [
+      0.7448037363678046,
+      0.7885294693732194
+     ]
+    },
+    "msp|pooled|known_acceptance": {
+     "mean": 0.9535864978902953,
+     "ci95": [
+      0.9384689233498368,
+      0.9679251754724452
+     ]
+    },
+    "msp|pooled|unknown_rejection": {
+     "mean": 0.1298611111111111,
+     "ci95": [
+      0.10763779008438819,
+      0.1557377049180328
+     ]
+    },
+    "msp|pulsed|auroc": {
+     "mean": 0.7454992967651195,
+     "ci95": [
+      0.7094792775299144,
+      0.7805786194755624
+     ]
+    },
+    "msp|pulsed|unknown_rejection": {
+     "mean": 0.10555555555555556,
+     "ci95": [
+      0.07257168458781364,
+      0.1424254643206256
+     ]
+    },
+    "msp|swept_cw|auroc": {
+     "mean": 0.8103492733239568,
+     "ci95": [
+      0.785753024821241,
+      0.8319488237999247
+     ]
+    },
+    "msp|swept_cw|unknown_rejection": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.12146250642013355,
+      0.21568627450980393
+     ]
+    },
+    "msp|wideband_noise|auroc": {
+     "mean": 0.7917721518987342,
+     "ci95": [
+      0.7634367705692597,
+      0.8187981825701797
+     ]
+    },
+    "msp|wideband_noise|unknown_rejection": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.12011711711711713,
+      0.217856120257695
+     ]
+    },
+    "vim|intermittent_bursts|auroc": {
+     "mean": 0.5950539146741678,
+     "ci95": [
+      0.5515063607434738,
+      0.6368318766426037
+     ]
+    },
+    "vim|intermittent_bursts|unknown_rejection": {
+     "mean": 0.036111111111111115,
+     "ci95": [
+      0.014245014245014245,
+      0.06336416109143381
+     ]
+    },
+    "vim|pooled|auroc": {
+     "mean": 0.6596328527894983,
+     "ci95": [
+      0.6287304858313031,
+      0.6897848394622687
+     ]
+    },
+    "vim|pooled|known_acceptance": {
+     "mean": 0.950070323488045,
+     "ci95": [
+      0.9324008500829156,
+      0.9649152177318294
+     ]
+    },
+    "vim|pooled|unknown_rejection": {
+     "mean": 0.08472222222222223,
+     "ci95": [
+      0.06474137931034483,
+      0.10772552326587097
+     ]
+    },
+    "vim|pulsed|auroc": {
+     "mean": 0.6066865916549461,
+     "ci95": [
+      0.5637872770944119,
+      0.6482855172143005
+     ]
+    },
+    "vim|pulsed|unknown_rejection": {
+     "mean": 0.030555555555555555,
+     "ci95": [
+      0.011299435028248588,
+      0.05684912081678956
+     ]
+    },
+    "vim|swept_cw|auroc": {
+     "mean": 0.6907759024847633,
+     "ci95": [
+      0.6644691797004881,
+      0.716011971839197
+     ]
+    },
+    "vim|swept_cw|unknown_rejection": {
+     "mean": 0.08888888888888888,
+     "ci95": [
+      0.05555555555555555,
+      0.12643678160919541
+     ]
+    },
+    "vim|wideband_noise|auroc": {
+     "mean": 0.7460150023441163,
+     "ci95": [
+      0.7058317653001414,
+      0.7832421007719763
+     ]
+    },
+    "vim|wideband_noise|unknown_rejection": {
+     "mean": 0.18333333333333335,
+     "ci95": [
+      0.1311398804963996,
+      0.2384937765306856
+     ]
+    }
+   }
+  }
+ },
+ "contrasts": {
+  "scorer_minus_msp_pooled_auroc": {
+   "A320": {
+    "energy": {
+     "mean": -0.04140881387716833,
+     "ci95": [
+      -0.06637987696305256,
+      -0.016005524824463255
+     ]
+    },
+    "mahalanobis": {
+     "mean": -0.4189404594467886,
+     "ci95": [
+      -0.45585534143592826,
+      -0.38150741408768984
+     ]
+    },
+    "knn": {
+     "mean": -0.14596812001875303,
+     "ci95": [
+      -0.18549646534285608,
+      -0.10807618705150947
+     ]
+    },
+    "vim": {
+     "mean": -0.12057987576183782,
+     "ci95": [
+      -0.15489158649858023,
+      -0.08611194999801819
+     ]
+    }
+   },
+   "L320": {
+    "energy": {
+     "mean": -0.026611579934364915,
+     "ci95": [
+      -0.0449290688572446,
+      -0.009229593589800028
+     ]
+    },
+    "mahalanobis": {
+     "mean": -0.4515104899203002,
+     "ci95": [
+      -0.4917740984300538,
+      -0.4080386004367353
+     ]
+    },
+    "knn": {
+     "mean": -0.042554500703234965,
+     "ci95": [
+      -0.06931906149437086,
+      -0.01716242590915043
+     ]
+    },
+    "vim": {
+     "mean": -0.10770628223159884,
+     "ci95": [
+      -0.13714586442805957,
+      -0.07966624117586829
+     ]
+    }
+   }
+  },
+  "arm_differences": {
+   "L320-A320": {
+    "accuracy": {
+     "mean": 0.09493670886075956,
+     "ci95": [
+      0.07575680742516436,
+      0.11387487364495097
+     ]
+    },
+    "msp|pooled|auroc": {
+     "mean": 0.030940869667135606,
+     "ci95": [
+      0.010743776861925609,
+      0.05035883259530582
+     ]
+    },
+    "msp|pooled|unknown_rejection": {
+     "mean": 0.03263888888888887,
+     "ci95": [
+      0.00738347001043508,
+      0.05991810396454667
+     ]
+    },
+    "msp|pooled|known_acceptance": {
+     "mean": 0.00843881856540074,
+     "ci95": [
+      -0.008630619924737602,
+      0.025793751818446335
+     ]
+    },
+    "energy|pooled|auroc": {
+     "mean": 0.04573810360993902,
+     "ci95": [
+      0.02507716598270748,
+      0.06563362361181065
+     ]
+    },
+    "energy|pooled|unknown_rejection": {
+     "mean": -0.001388888888888884,
+     "ci95": [
+      -0.0246698347107438,
+      0.020493692593884404
+     ]
+    },
+    "energy|pooled|known_acceptance": {
+     "mean": 0.011251758087201025,
+     "ci95": [
+      -0.005329016693472324,
+      0.026988105735778853
+     ]
+    },
+    "mahalanobis|pooled|auroc": {
+     "mean": -0.0016291608063759844,
+     "ci95": [
+      -0.018997663135615434,
+      0.015241189510005734
+     ]
+    },
+    "mahalanobis|pooled|unknown_rejection": {
+     "mean": 0.002083333333333333,
+     "ci95": [
+      -0.007396275830788966,
+      0.012244897959183675
+     ]
+    },
+    "mahalanobis|pooled|known_acceptance": {
+     "mean": 0.0042194092827004814,
+     "ci95": [
+      -0.011517651758591051,
+      0.019649600711983406
+     ]
+    },
+    "knn|pooled|auroc": {
+     "mean": 0.13435448898265367,
+     "ci95": [
+      0.10215224776006504,
+      0.16796821846506355
+     ]
+    },
+    "knn|pooled|unknown_rejection": {
+     "mean": 0.022222222222222227,
+     "ci95": [
+      -0.011019283746556474,
+      0.054350017531556785
+     ]
+    },
+    "knn|pooled|known_acceptance": {
+     "mean": 0.03727144866385368,
+     "ci95": [
+      0.013772877207916569,
+      0.060430083647938344
+     ]
+    },
+    "vim|pooled|auroc": {
+     "mean": 0.04381446319737459,
+     "ci95": [
+      0.014066947031330495,
+      0.07394218297731917
+     ]
+    },
+    "vim|pooled|unknown_rejection": {
+     "mean": 0.010416666666666671,
+     "ci95": [
+      -0.009230190099755311,
+      0.031091015466015424
+     ]
+    },
+    "vim|pooled|known_acceptance": {
+     "mean": 0.015471167369901506,
+     "ci95": [
+      -0.0019937774674497837,
+      0.032954193391455874
+     ]
+    }
+   }
+  },
+  "primary_arm": "L320"
+ }
+}

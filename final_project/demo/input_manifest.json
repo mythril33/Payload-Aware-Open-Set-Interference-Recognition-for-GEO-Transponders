@@ -1,0 +1,6612 @@
+{
+  "format": "final_project-demo-input-manifest/1",
+  "root": "final_project",
+  "description": "sha256 and size of every file read by demo/run_demo.py; array names, shapes and dtypes of the per-fit score tables (numpy.load, allow_pickle=False)",
+  "action": [
+    "python",
+    "-m",
+    "research.geo_pub.audit",
+    "--results",
+    "results/raw_seed_outputs/geo_pub_1",
+    "--paper",
+    "paper/source/geo_cnn_paper.md"
+  ],
+  "recorded_with": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "counts": {
+    "entries": 125,
+    "score_tables": 24,
+    "arrays": 948,
+    "bytes": 18042005
+  },
+  "entries": [
+    {
+      "path": "configs/geo_pub.json",
+      "sha256": "87756c6b53278617e31d49be9e65ab1d67d1d001255023e5f0870812d5528d17",
+      "size": 1926
+    },
+    {
+      "path": "configs/geo_pub2.json",
+      "sha256": "4426f5dc74f104c460a82856e79c9b38ddfabce0d0a915fca3c376d5aa011883",
+      "size": 1432
+    },
+    {
+      "path": "paper/source/geo_cnn_paper.md",
+      "sha256": "7901aa2b4f00ea07bd236b22ed28ee069c1bb165d11a82acf7de2c32b12430ec",
+      "size": 94856
+    },
+    {
+      "path": "research/__init__.py",
+      "sha256": "5b66302624081dc8c89371dede03598a19f719aeb27381b15670707ad5c9bf71",
+      "size": 74
+    },
+    {
+      "path": "research/geo_pub/PROTOCOL.md",
+      "sha256": "5c9e0dfd8edd45554348c2d804f5592164533d23f3adac74dfbc3634bac26ec7",
+      "size": 8898
+    },
+    {
+      "path": "research/geo_pub/__init__.py",
+      "sha256": "813eedd830a713b8f829a3353f3558326899beeb7470364fc96acae426f9027a",
+      "size": 79
+    },
+    {
+      "path": "research/geo_pub/analyze.py",
+      "sha256": "01a6dbd532146ca315fb4d59595dd9f7ab68683f3c0f8bc794c0986fa2c67e27",
+      "size": 11387
+    },
+    {
+      "path": "research/geo_pub/analyze2.py",
+      "sha256": "484ec73881de1c5266017828d8ff4204ccd92fd70a92c1a2100db3a4999e60fa",
+      "size": 485
+    },
+    {
+      "path": "research/geo_pub/audit.py",
+      "sha256": "ed6b0c9aaa06b9ea8dc201be4e739826ce78b420cfb2dc5e7553bb82b67d1740",
+      "size": 13287
+    },
+    {
+      "path": "research/geo_pub/data.py",
+      "sha256": "7f8b63cec0a2f38ce77af4c32b30914ea6a8def8165d02a5cce238b1f0b54677",
+      "size": 5732
+    },
+    {
+      "path": "research/geo_pub/devcheck.py",
+      "sha256": "eb241cdb0281271f5bc0c81df5da03074f86114b2b58e814754690714c0e42b0",
+      "size": 6922
+    },
+    {
+      "path": "research/geo_pub/figures.py",
+      "sha256": "6828cce2cafce7da2f2083b4dfb1ee0e80eda08707aeb7b2d46f0a761a6398b2",
+      "size": 12551
+    },
+    {
+      "path": "research/geo_pub/posthoc.py",
+      "sha256": "3efbecec9ca9693716531e1a6e084e4e14ad84cf36d2c32b6ded7fb2ba77067d",
+      "size": 3645
+    },
+    {
+      "path": "research/geo_pub/run.py",
+      "sha256": "b2f0420d8c8977270a64c173761741861df4adc3cfd346c21a408af010b54e3c",
+      "size": 13654
+    },
+    {
+      "path": "research/geo_pub/scores.py",
+      "sha256": "8596c2c273af312edbb695efac6a8e12630bf49f7497c8d010282a1b0901e622",
+      "size": 4040
+    },
+    {
+      "path": "research/geo_pub/stats.py",
+      "sha256": "bbaa88011d2d1a00ef79363967233441fdea29c5682779e62a44ee7ec5f860d1",
+      "size": 4750
+    },
+    {
+      "path": "research/geo_pub/tables.py",
+      "sha256": "605b62c820d5ca5580ac6c96bf6e49cb2e434cdf21d9033e711cb0385e791c45",
+      "size": 29179
+    },
+    {
+      "path": "results/raw_seed_outputs/fiot_cnn2_2026-12-08.json",
+      "sha256": "3051218c283f6a3269e9de7f03b5e3ba03d8b5c865be9ab7c50fa0fbc07041ae",
+      "size": 165865
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/FREEZE.json",
+      "sha256": "e392ec527364c906762e897b3659fccb6e8cb84354a85a7b613d24fc0b3fe92b",
+      "size": 33050
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/data_manifest.json",
+      "sha256": "d25f62ebf99714b161220c737f03b20e4f313761f3401c3681aab87f16ab57eb",
+      "size": 9268
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/posthoc.json",
+      "sha256": "11a9732e36ec0e73623834c035065c7049b9d575abe2323ebfae03f467dbb985",
+      "size": 12329
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A160-s0.npz",
+      "sha256": "1ef54581d2d6b3945daaab73930601fc289f4064d34e6e5b3a3eb478befcc4a6",
+      "size": 703548,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A160-s1.npz",
+      "sha256": "7850d7eda97b31a0fd335888adcb261293d9a8d93344560bd9a87f448f53c03e",
+      "size": 703622,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A160-s2.npz",
+      "sha256": "67a6cea03f35e8baf43941b6fc707b28817f61311f2826baf158936996364d02",
+      "size": 703194,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A320-s0.npz",
+      "sha256": "0a2c17d56a80c5521a95b1313048ce2ea3f88e745ad586927070245683684d53",
+      "size": 703398,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A320-s1.npz",
+      "sha256": "2b74c8dd56278012d91ba0315ac7397a647ca5063c48a5dd8c2b622769652e6e",
+      "size": 703610,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A320-s2.npz",
+      "sha256": "f8c330be2799aa46ba3ba0f416af6c67679928238b5658b047ee35d6ce11bc85",
+      "size": 702949,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A40-s0.npz",
+      "sha256": "0e54cc131580833193ddd1771898e32dbd162263a6cfa3041564aa5e36f21dde",
+      "size": 704469,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A40-s1.npz",
+      "sha256": "898bc5596c90e32f8c7db3c9a3ad8905b70fb5eb1804a75f30eae6e9b8505572",
+      "size": 703511,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A40-s2.npz",
+      "sha256": "21f7f49ef6202480aa4ecb9a75f5755876f747219d8777f327b9745be5ab7cce",
+      "size": 703192,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A40x80-s0.npz",
+      "sha256": "6fc5420eec31e7268fa2b87e24a02ee320cec05d825357751aba37cbb13790b0",
+      "size": 703786,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A40x80-s1.npz",
+      "sha256": "6fda07adfcdcc142d95e22e5e2c757b03b757a8ce1ebf16ca951e77510173fdb",
+      "size": 703684,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/A40x80-s2.npz",
+      "sha256": "972590c8e641ff63537ffcd75f9aa59bd1a81151c508bdcb384102fe5d3d53c6",
+      "size": 703137,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/M320-s0.npz",
+      "sha256": "676a4d2e678115ae90dcd9d5b8b6223d760fdd2d50e542167bb4ac1a8eb9b8a2",
+      "size": 702867,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/M320-s1.npz",
+      "sha256": "a5513671596e8bf5da1ded0a190005a70f31f3018cf4b9816a1a955d7f148e72",
+      "size": 702566,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/M320-s2.npz",
+      "sha256": "add46ed03bde654b19a564d63f4c7ea999932fabe624af01c0784c3f2316742f",
+      "size": 702913,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/N320-s0.npz",
+      "sha256": "9f96f892f9a88113984333046de1a3694dd21d0242b84129de4ffa9e4d4c4504",
+      "size": 258601,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/N320-s1.npz",
+      "sha256": "1ec4b4a6577a90a99e42ebb8e7dbce02fc8d09c80805d720c3701e6c723322a6",
+      "size": 259036,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/scores/N320-s2.npz",
+      "sha256": "466ace30bfae2e94ac0528f8846e537a68627b875836c2ecd5e5228124694743",
+      "size": 259038,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_amp_lin__c_over_i_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__family": {
+          "shape": [
+            479
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_lin__group": {
+          "shape": [
+            479
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_lin__inr_db": {
+          "shape": [
+            479
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__pred": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_lin__scores": {
+          "shape": [
+            479,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_lin__y": {
+          "shape": [
+            479
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_amp_saleh__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_amp_saleh__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_amp_saleh__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_amp_saleh__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__c_over_i_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__family": {
+          "shape": [
+            480
+          ],
+          "dtype": "<U19"
+        },
+        "test_bw72__group": {
+          "shape": [
+            480
+          ],
+          "dtype": "<i8"
+        },
+        "test_bw72__inr_db": {
+          "shape": [
+            480
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__pred": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_bw72__scores": {
+          "shape": [
+            480,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_bw72__y": {
+          "shape": [
+            480
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__c_over_i_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__family": {
+          "shape": [
+            478
+          ],
+          "dtype": "<U19"
+        },
+        "test_ibo__group": {
+          "shape": [
+            478
+          ],
+          "dtype": "<i8"
+        },
+        "test_ibo__inr_db": {
+          "shape": [
+            478
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__pred": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_ibo__scores": {
+          "shape": [
+            478,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_ibo__y": {
+          "shape": [
+            478
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/summary.json",
+      "sha256": "bdfb5e443779ff4efa333eb2ab94b2886efefae98214b69031da682b2c0db4de",
+      "size": 1693436
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_1/tables.md",
+      "sha256": "eb75b29dc5e9db7f1b54dfa676fbc2a6f6c5976e2584184a233803ce6d43a569",
+      "size": 26529
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/FREEZE.json",
+      "sha256": "4cddeec56214f2da6d085a0718afd9c4ff5873c08029f167e3070a7604df5cfa",
+      "size": 17521
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/data_manifest.json",
+      "sha256": "b2e89bbc9310f77e2f1b86c7ba0ae1d67ef009335fa78939451d9bdb70058483",
+      "size": 4844
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/posthoc.json",
+      "sha256": "22e6bad1f3bf5fcd3df7078c27542956d9dc2b241eb5d9c7276b4249603fe45c",
+      "size": 4670
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/scores/A320-s0.npz",
+      "sha256": "e846051a846d3f8e6c186970fbc589d5bd3d646cc3db69b7f816859ee675559c",
+      "size": 529309,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/scores/A320-s1.npz",
+      "sha256": "6d3eada6fd01e783d08464cff1f1aab30e2c40898bbe2b1a7e25fb9cda16a3f3",
+      "size": 529559,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/scores/A320-s2.npz",
+      "sha256": "e4f647079821e35e22b12c42381c2177aedc76046814841d014f21f13e5fe912",
+      "size": 528872,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/scores/L320-s0.npz",
+      "sha256": "ba929a5b947252c5778e3a0bc3e1e9628f6189b45c7d05c5fe4d3715c1b5ebdb",
+      "size": 528167,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/scores/L320-s1.npz",
+      "sha256": "61e43f921fcaf302d66f4e4ea2406e4198abbb01dee640b461590dfc7d75ed64",
+      "size": 528472,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/scores/L320-s2.npz",
+      "sha256": "e188ccfc33d1a6b9960436953f803f24e390203c3b6fb12ed00ad3f4ccc3fadc",
+      "size": 527589,
+      "arrays": {
+        "scorers": {
+          "shape": [
+            10
+          ],
+          "dtype": "<U11"
+        },
+        "test_id@plan+0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan+1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan+1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.25MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.25MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-0.50MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-0.50MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id@plan-1.00MHz__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id@plan-1.00MHz__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__c_over_i_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__family": {
+          "shape": [
+            954
+          ],
+          "dtype": "<U19"
+        },
+        "test_id__group": {
+          "shape": [
+            954
+          ],
+          "dtype": "<i8"
+        },
+        "test_id__inr_db": {
+          "shape": [
+            954
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__pred": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        },
+        "test_id__scores": {
+          "shape": [
+            954,
+            10
+          ],
+          "dtype": "<f8"
+        },
+        "test_id__y": {
+          "shape": [
+            954
+          ],
+          "dtype": "|i1"
+        }
+      }
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/summary.json",
+      "sha256": "3bddb4f4211b07724c4e35fdda2f58d9f24636a6fc89b661a1099b97c9a948eb",
+      "size": 149520
+    },
+    {
+      "path": "results/raw_seed_outputs/geo_pub_2/tables.md",
+      "sha256": "230a2115e52e2811e151579fe23157cde60f571ebe25eb6e7c4edd53d547a33a",
+      "size": 9181
+    },
+    {
+      "path": "src/geoml/__init__.py",
+      "sha256": "36d9afb2c93bdf7bf87734caae8a96946e6b41aab5000c2402909589e14095a9",
+      "size": 105
+    },
+    {
+      "path": "src/geoml/artifacts.py",
+      "sha256": "642bc0ec1d0155460be5c609a08e0d2775705ff393e5d1a9064168d011055477",
+      "size": 586
+    },
+    {
+      "path": "src/geoml/b2_a5.py",
+      "sha256": "64e24110cc7f08b45a5cb86827040b4ffbf46deacaa88596a7259f6852fa555f",
+      "size": 58858
+    },
+    {
+      "path": "src/geoml/b2_a5_plan.py",
+      "sha256": "938622a6f558c2d808e3b16c9163efe33394235d6ffefb20fbe6afbae65f1600",
+      "size": 11335
+    },
+    {
+      "path": "src/geoml/b2_a5_replay.py",
+      "sha256": "5bfbb4d188b17ee88523c985011943f7484feb7736bd1af1303fbf61b9380aeb",
+      "size": 19800
+    },
+    {
+      "path": "src/geoml/b2_c2.py",
+      "sha256": "3168f193192ff8e5fa7d2b908603877f415b4edb35f63dd679bc0d5c1026db06",
+      "size": 34896
+    },
+    {
+      "path": "src/geoml/b2_campaign.py",
+      "sha256": "cdb86fb2b2410cb08e57aff8df242a0438a59fa8c9eee6adb7cc49ce00a1bfc0",
+      "size": 10667
+    },
+    {
+      "path": "src/geoml/b2_data.py",
+      "sha256": "4928c7e4bc2fd47d7c561f8480525e9b8d52352a4bd96eb37e8908e14b91c8e1",
+      "size": 10117
+    },
+    {
+      "path": "src/geoml/b2_e9_contract.py",
+      "sha256": "3b867b50bad55ae08e8521f8fec7f33d888b765431c505d5e6753f7507db0b71",
+      "size": 63250
+    },
+    {
+      "path": "src/geoml/b2_edsc.py",
+      "sha256": "382204e426669201f2c8b97de15d05dbafd3f199aa208193c7475a192c301a01",
+      "size": 15983
+    },
+    {
+      "path": "src/geoml/b2_edsc_metrics.py",
+      "sha256": "11ce46ae2236ae30e64570ca31e0071c73151dabf08c634f470cf8eea0f0c61b",
+      "size": 22981
+    },
+    {
+      "path": "src/geoml/b2_execution.py",
+      "sha256": "f07ed42989334acb4ea35d06af9892ed32e210d5f2f002f158438bf5301e023f",
+      "size": 37608
+    },
+    {
+      "path": "src/geoml/b2_experiment.py",
+      "sha256": "e3e0f97a60521b2137ac0bcf23e01af775756c4913cc7f5d400a1f2145e389a1",
+      "size": 63717
+    },
+    {
+      "path": "src/geoml/b2_expert.py",
+      "sha256": "6a274d808862843cfa32a68e80e264567c3c5f1598599d4d6e978895257e5562",
+      "size": 9951
+    },
+    {
+      "path": "src/geoml/b2_loko.py",
+      "sha256": "c6e65dae7c2719a4d6d1c9f035896778a367fa564f70dc5d7c2575581aef311a",
+      "size": 24621
+    },
+    {
+      "path": "src/geoml/b2_loko_matrix.py",
+      "sha256": "9c23f19d91e54752d112e4de926bf68bcb01a958a8c7dcfa2f6854398989a7d7",
+      "size": 26971
+    },
+    {
+      "path": "src/geoml/b2_model.py",
+      "sha256": "96d444780f547a47042f9bbf8644841ca9250e7f383297e9aa03891c849fe610",
+      "size": 4240
+    },
+    {
+      "path": "src/geoml/b2_observed_experiment.py",
+      "sha256": "c888942fea9c6fd17cbf6e455bfe1b8a4a05503de04006f18afcabbf44a12cb4",
+      "size": 14620
+    },
+    {
+      "path": "src/geoml/b2_production_evaluation.py",
+      "sha256": "18ff6f86ce2c3880dbc418be7ff164a148b051978386792e0a3e6d38215e8af1",
+      "size": 18990
+    },
+    {
+      "path": "src/geoml/b2_production_reporting.py",
+      "sha256": "844631f17a191c08128d94bbc7977696f33d243f69f5ba3ac67017d8d5e830a1",
+      "size": 15144
+    },
+    {
+      "path": "src/geoml/b2_production_training.py",
+      "sha256": "00469021813c28c8af2b2b56de74ed1e166e05a82dfd245d2428e2ff7e696a35",
+      "size": 30461
+    },
+    {
+      "path": "src/geoml/b2_stream.py",
+      "sha256": "b298895f7f42411f2240d65978cd6c48ceb8fac7fc45b882d2afeac783709cc9",
+      "size": 34333
+    },
+    {
+      "path": "src/geoml/b2_train.py",
+      "sha256": "4d6d8798515f0cfa055a25d006d27db37187a8f14617fb9846ba1183dad044d7",
+      "size": 11853
+    },
+    {
+      "path": "src/geoml/b2_xgb.py",
+      "sha256": "59244a39fc1ff30fe1eb5f9e03e35e7c6ec25ad97966369ce062733ff2e0821b",
+      "size": 14245
+    },
+    {
+      "path": "src/geoml/b2_xgb_metrics.py",
+      "sha256": "fe007b24f75b3fbdf1542b002969a09da5662df3f52d6c520a57a0c2a05985bc",
+      "size": 11119
+    },
+    {
+      "path": "src/geoml/b2_xgb_model.py",
+      "sha256": "5ddc01511c93274dd4bb5cb9a0eefb17538b864c334dca0d0cbb812cc3e3ff47",
+      "size": 18222
+    },
+    {
+      "path": "src/geoml/calibration.py",
+      "sha256": "081cf3fdcc5954a422bc40c7017ff95750a88d8cba7c808c3f2fd7fe4b6da1ae",
+      "size": 6272
+    },
+    {
+      "path": "src/geoml/cfar.py",
+      "sha256": "7278de278fd1b29fb04ac5fabaf009a4f4e5ee4e9cb3ebe462dc8e22eb567c8d",
+      "size": 2629
+    },
+    {
+      "path": "src/geoml/data.py",
+      "sha256": "60b9ea1f85ec12769c78b43b8eb46161a096b3d7548826f671f3f966fb9094b4",
+      "size": 12991
+    },
+    {
+      "path": "src/geoml/dual_experiment.py",
+      "sha256": "5e8777aa409afa054f812cc69821f7ecfb4220f0cc9d7be35b47a64f7b10bb9a",
+      "size": 17484
+    },
+    {
+      "path": "src/geoml/edsc.py",
+      "sha256": "6bb8e2a6fba89c0bb85f28e6d4eaa99da97da9d5c82f87b6385589742a542061",
+      "size": 6834
+    },
+    {
+      "path": "src/geoml/evaluation.py",
+      "sha256": "87792c84c85352b366a6dd36c9465400017c9b18a6e30927e0bfd22db4ae2162",
+      "size": 6751
+    },
+    {
+      "path": "src/geoml/experiment.py",
+      "sha256": "5569efff230a955ab6c943c13e62b0b7ecdc67c8150ad9ac50214ff142394f98",
+      "size": 17074
+    },
+    {
+      "path": "src/geoml/mahalanobis.py",
+      "sha256": "0fbbc984e0af6317ce12b100efeeec46f36e0e7ea9f1e8efd5e774b9d2713ac0",
+      "size": 9582
+    },
+    {
+      "path": "src/geoml/metrics.py",
+      "sha256": "0f3f8bc78b2b5a887531b4172c5de48a3f5560619cdde67543ca6d20ebda4426",
+      "size": 4446
+    },
+    {
+      "path": "src/geoml/model.py",
+      "sha256": "0abe5bc4f76e5aa54a5e6080dcd8b05151536f12d058e7cf0b61951848a8d1f9",
+      "size": 3325
+    },
+    {
+      "path": "src/geoml/openset.py",
+      "sha256": "d1cd61b4d2a398ae547718573d3403acc1ed24310b8b6415b7096e8f6e87a4a9",
+      "size": 2756
+    },
+    {
+      "path": "src/geoml/openset_metrics.py",
+      "sha256": "81c1cffcf1f53bb07713eca70ddc4d8358283d142cb8b6a05205133bc4b45e66",
+      "size": 6488
+    },
+    {
+      "path": "src/geoml/pipeline.py",
+      "sha256": "e9c2dfa34d69d029644c09fb69a00427fbbdb9c4b13285f6d1e91faed7945f0c",
+      "size": 12892
+    },
+    {
+      "path": "src/geoml/plan_shortcut.py",
+      "sha256": "9e5d233d1842efd11dbe023870ae34f41080d1482755a50b360625897d1464e6",
+      "size": 8914
+    },
+    {
+      "path": "src/geoml/robustness.py",
+      "sha256": "f694ea899a5cc499228d1bf34a97d18466cd99e86ef27749cf463670b650c248",
+      "size": 16824
+    },
+    {
+      "path": "src/geoml/train.py",
+      "sha256": "c9bdc90077cd6e72acda8b15f54360a719a07d56a95ea279304d0df94cb0e1b6",
+      "size": 29817
+    },
+    {
+      "path": "src/geosim/__init__.py",
+      "sha256": "fed3f675bdd0ce44073fec6a170ec73f752e5225927215dc460de04dab6da007",
+      "size": 214
+    },
+    {
+      "path": "src/geosim/asi.py",
+      "sha256": "f229e259dfef0ab46f7408c59d2dfa1cb2a5509cd69ff37bf7313e2bc535fb21",
+      "size": 16409
+    },
+    {
+      "path": "src/geosim/b2_dataset.py",
+      "sha256": "2a215a438e04ccd0d53a7ffa9d72fcc8f7700c9862e172f633f6a9de58bdd62c",
+      "size": 38927
+    },
+    {
+      "path": "src/geosim/b2_features.py",
+      "sha256": "5172e59228c1a54aa0aa866c9a5bdfb7e4e558bb54cca750b24e89ee3b98143e",
+      "size": 24668
+    },
+    {
+      "path": "src/geosim/b2_k17d.py",
+      "sha256": "6c2d80e2cf13445ea1cf7826c464e48661baae0248d280d7d8b19d1c6c6248e9",
+      "size": 10475
+    },
+    {
+      "path": "src/geosim/b2_matched_dataset.py",
+      "sha256": "cb175fed5f5fdd7c5a1738f62c3c52e72fd9df3682ea4b1ad1bdbf52d939883f",
+      "size": 32063
+    },
+    {
+      "path": "src/geosim/b2_protocol.py",
+      "sha256": "510f6dcd1e8ce0bda98b23cd8ec19ff7bbcfbdd4e3373bfe82876fc15ae2feb5",
+      "size": 6285
+    },
+    {
+      "path": "src/geosim/b2_scenarios.py",
+      "sha256": "688e5275af0d44527e152d6c520087f5a0f2464f5e1bc382851c916e0dc66012",
+      "size": 24480
+    },
+    {
+      "path": "src/geosim/b2_test_dataset.py",
+      "sha256": "9f6371fa8112cb88c2b7ea9837b5c1b431242929adca1a4229caec0c5948408c",
+      "size": 28190
+    },
+    {
+      "path": "src/geosim/cancellation.py",
+      "sha256": "0e93258e565fde5d568a3a74d2c0e8b694a7c70d993be663aaf02bf0ffe6c3b2",
+      "size": 12570
+    },
+    {
+      "path": "src/geosim/cid.py",
+      "sha256": "1b52f9289b72146af70350846b7147c307b878ff6da75fb2d7f1b5072950f350",
+      "size": 12057
+    },
+    {
+      "path": "src/geosim/classes.py",
+      "sha256": "0c28a077afe3e9da49718aed04588cc519febc19b96e85352007f8b094a36c7b",
+      "size": 3613
+    },
+    {
+      "path": "src/geosim/data/dvbs2_twta.json",
+      "sha256": "0da3a624f9e94058ed100d6c06b62aff08f49f3a5a93df3ddc23f4b3f082c4f1",
+      "size": 3360
+    },
+    {
+      "path": "src/geosim/data/mux_fir.npz",
+      "sha256": "58b78bdaf6b749f9f45e8c1f0541674ad0d81f9bd6f17762e667965cd8ba11e8",
+      "size": 32121
+    },
+    {
+      "path": "src/geosim/data/opendpd_mp.json",
+      "sha256": "4ff38b21739fa93d4c232603dbf469e439f6dc4c2dd67ff78ceee23fe11c7dce",
+      "size": 17383
+    },
+    {
+      "path": "src/geosim/dataset.py",
+      "sha256": "4f743e89428a76dd79b2234edbac7d2364a71d75fe113e94ef452ebcf2e5faea",
+      "size": 20359
+    },
+    {
+      "path": "src/geosim/dual.py",
+      "sha256": "20f3652a458fd9fbdabaf23b612880414c5e869302ddf8feb5e57f99eec14d18",
+      "size": 19844
+    },
+    {
+      "path": "src/geosim/dual_dataset.py",
+      "sha256": "6160eeeee3fe8292c340f4df0adf2757871fa827b57fd416486527118e2fa280",
+      "size": 22398
+    },
+    {
+      "path": "src/geosim/event_dataset.py",
+      "sha256": "aa0a5c9d7e648b25d3ed8b63b3c157ebeb13df045e1458dae7cc04d12cb0cc78",
+      "size": 30208
+    },
+    {
+      "path": "src/geosim/events.py",
+      "sha256": "7b56ff6d8d8657d7e9863eedafc0ec11eb6a038f55d2175b558feec954e98f92",
+      "size": 7791
+    },
+    {
+      "path": "src/geosim/interferers.py",
+      "sha256": "eb2d20c999b4a1f744e93f8aec062576e519c8df7be935012e371a671efa0383",
+      "size": 4434
+    },
+    {
+      "path": "src/geosim/observed_receiver.py",
+      "sha256": "7dae7440ea07197232649ed0e8ea127974aef3c4d8c1b3a22eeae4fa780ec736",
+      "size": 18422
+    },
+    {
+      "path": "src/geosim/payload.py",
+      "sha256": "01e364122bc6742ac3613a1ae2db28aa196ad33f60351d936ba36258d13a19aa",
+      "size": 10762
+    },
+    {
+      "path": "src/geosim/phase_noise.py",
+      "sha256": "529493b773f81df9e0e51b020b74a0bd52fdb4d4e5effc2cb741a18165142a96",
+      "size": 6127
+    },
+    {
+      "path": "src/geosim/plan.py",
+      "sha256": "470bd9aef9729940d510fc9c883ee9df50bcff6800738bea13902e8f8edd14b2",
+      "size": 3548
+    },
+    {
+      "path": "src/geosim/polarization.py",
+      "sha256": "0d8c4c20a5d38b1e02287bbb74e81ad86172437b4d2b3d10beefaeedcf7ca7f7",
+      "size": 11115
+    },
+    {
+      "path": "src/geosim/protocol.py",
+      "sha256": "815c8861eaf33f2d78239c0cbb676770f0c40d43b496f48c3f86b4d6f822c16f",
+      "size": 4696
+    },
+    {
+      "path": "src/geosim/scenario.py",
+      "sha256": "ac15f57154c9af1c5d0c5cc79420dfff58884ac9def95eef0fbec8e64d2d592d",
+      "size": 3890
+    },
+    {
+      "path": "src/geosim/sensor.py",
+      "sha256": "e78151a893e617b7eaa3af8016b4e47ee25a61e15eb30e37093bbf84971c3226",
+      "size": 1479
+    },
+    {
+      "path": "src/geosim/unknowns.py",
+      "sha256": "5c5219b52c6133f0168f2eecd47880f71f8f21326cd15a641b99971db19fef23",
+      "size": 21635
+    },
+    {
+      "path": "src/geosim/waveform.py",
+      "sha256": "308641f19a573b7ee5897d7cac11d0d87e28e1200e0c53c61ddff09fd9abdf90",
+      "size": 4531
+    }
+  ]
+}

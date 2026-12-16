@@ -1,0 +1,15 @@
+{
+  "schema": "final-project-seeds/1",
+  "training_seeds": [0, 1, 2],
+  "split_seed": 0,
+  "bootstrap": {"n": 2000, "seed": 20261208},
+  "torch_threads": 2,
+  "source": "configs/geo_pub.json and configs/geo_pub2.json (training_seeds, split_seed, bootstrap) + results/raw_seed_outputs/geo_pub_1/FREEZE.json and geo_pub_2/FREEZE.json fits[*].runtime (torch_threads)",
+  "notes": [
+    "split_seed seeds numpy.random.default_rng(split_seed).permutation over the sorted validation groups (research/geo_pub/run.py development_parts); see splits/README.md.",
+    "training_seeds are the per-fit torch/numpy seeds of every arm (fit names <arm>-s<seed>).",
+    "bootstrap n and seed are the grouped-bootstrap (scenario-group resampling) settings read by research/geo_pub/analyze.py bootstrap() and research/geo_pub/audit.py (cfg['bootstrap']['n'], cfg['bootstrap']['seed']).",
+    "torch_threads 2 matches OMP_NUM_THREADS=2 used for every recorded run and for the package scripts.",
+    "The same values are repeated as a comment block in environment.yml because a 'seeds' key is not valid conda YAML."
+  ]
+}
