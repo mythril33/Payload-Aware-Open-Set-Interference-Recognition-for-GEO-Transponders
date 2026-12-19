@@ -24,6 +24,14 @@ glob roots resolved through ``git ls-files`` so untracked files (for example
 ``__pycache__``) are never copied.  Paper figures are the PNGs linked from the
 two paper sources.  ``paper/paper.pdf`` comes from an external build output
 that is not stored in the repository; its expected sha256 is recorded here.
+The same external-copy mechanism (absolute source path + pinned sha256) covers
+the records-only training run directories under ``demo/pano_runs/`` (sources:
+the original paper run directories ``/opt/runs/geo-pub`` and ``/opt/runs/geo-pub2``
+on the machine that produced the paper) and the concept simulator
+``demo/simulator/geo_openset_simulator.html``.  The five ``dashboard/`` files
+and the two ``docs/results/geo_pub_<n>/FREEZE.json`` files are ordinary
+repository byte copies; the latter exist only because the copied comparison
+code resolves the committed record at that repository-relative path.
 
 Standard library only.  No torch, no numpy.
 """
@@ -75,6 +83,15 @@ EXPLICIT_COPIES: dict[str, str] = {
     "results/raw_seed_outputs/fiot_cnn2_2026-12-08.freeze.json": "docs/results/fiot_cnn2_2026-12-08.freeze.json",
     "results/raw_seed_outputs/fiot_cnn_2026-11-24.json": "docs/results/fiot_cnn_2026-11-24.json",
     "results/raw_seed_outputs/reproduction_2026-12-08.json": "docs/results/reproduction_2026-12-08.json",
+    # "GEO-PUB training" dashboard page (demo/pano_app.py): exactly these five files, nothing else from dashboard/.
+    "dashboard/geodash/__init__.py": "dashboard/geodash/__init__.py",
+    "dashboard/geodash/paths.py": "dashboard/geodash/paths.py",
+    "dashboard/geodash/geo_pub_runs.py": "dashboard/geodash/geo_pub_runs.py",
+    "dashboard/ui/__init__.py": "dashboard/ui/__init__.py",
+    "dashboard/ui/geo_pub.py": "dashboard/ui/geo_pub.py",
+    # research/geo_pub_repro/compare.py resolves the committed record at <root>/docs/results/geo_pub_<n>/FREEZE.json.
+    "docs/results/geo_pub_1/FREEZE.json": "docs/results/geo_pub_1/FREEZE.json",
+    "docs/results/geo_pub_2/FREEZE.json": "docs/results/geo_pub_2/FREEZE.json",
 }
 
 # Glob roots: (package destination prefix, repository source prefix); every
@@ -97,19 +114,142 @@ FIGURE_LINK_SOURCES = ("paper/geo_cnn_paper.src.md", "paper/geo_cnn_ieee.src.md"
 FIGURE_DEST_DIR = "paper/source/figures"
 IMAGE_LINK = re.compile(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
-# External copies: package path -> (absolute source path, expected sha256).
-# The IEEE two-column PDF is a build output of paper/build_geo_cnn_ieee.sh and
-# is not stored in the repository, so its hash is pinned here for --check.
-# The source path is relative to the repository root: rebuild it with
-#   KEEP_PDF_DIR=dist sh paper/build_geo_cnn_ieee.sh
-# (pandoc + LibreOffice).  When the source file is absent, --refresh keeps the
-# package copy as long as it still has the pinned sha256.
+# External copies: package path -> (source path, expected sha256).  A relative
+# source path is resolved against the repository root, an absolute one is used
+# as is.  When the source file is absent, --refresh keeps the package copy as
+# long as it still has the pinned sha256; --check only needs the pinned sha256.
+#  * paper/paper.pdf: the IEEE two-column PDF, a build output of
+#    paper/build_geo_cnn_ieee.sh that is not stored in the repository; rebuild
+#    with  KEEP_PDF_DIR=dist sh paper/build_geo_cnn_ieee.sh  (pandoc + LibreOffice).
+#  * demo/pano_runs/**: training RECORDS ONLY (FREEZE.json, fits/*/freeze.json)
+#    of the original paper runs /opt/runs/geo-pub (GEO-PUB/1, 18 fits) and
+#    /opt/runs/geo-pub2 (GEO-PUB/2, 6 fits) on the machine that produced the
+#    paper; model.pt, train_outputs.npz, scores/ and data/ are not copied.
+#  * demo/simulator/geo_openset_simulator.html: single-file concept simulator
+#    (teaching aid) built in the project's scratch space; not evidence.  Its
+#    recorded source path is an ephemeral session scratch directory of the build
+#    machine and will not exist elsewhere; the pinned sha256 is the authoritative
+#    provenance (--refresh keeps the package copy while the hash matches).
 EXTERNAL_COPIES: dict[str, tuple[str, str]] = {
     "paper/paper.pdf": (
         "dist/geo_cnn_ieee.pdf",
         "58043a6acbe709f311c46029b0e6c42da9d8db37855b54b8e2eb768986ccc9b8",
     ),
+    "demo/pano_runs/geo-pub-1/FREEZE.json": (
+        "/opt/runs/geo-pub/FREEZE.json",
+        "e392ec527364c906762e897b3659fccb6e8cb84354a85a7b613d24fc0b3fe92b",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A160-s0/freeze.json": (
+        "/opt/runs/geo-pub/fits/A160-s0/freeze.json",
+        "0a55e288e0f06698aba32fa6d66bb81131296f9129c92e6f32eebbb390009fea",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A160-s1/freeze.json": (
+        "/opt/runs/geo-pub/fits/A160-s1/freeze.json",
+        "630941755911fab544bd06f0ca8bb8159f565fcc09b8f0ec59020a642b49dd93",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A160-s2/freeze.json": (
+        "/opt/runs/geo-pub/fits/A160-s2/freeze.json",
+        "65d6772375fae67572d2fc7b6af873ed92bdf59582d09a5a869cfcdbb756dcdf",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A320-s0/freeze.json": (
+        "/opt/runs/geo-pub/fits/A320-s0/freeze.json",
+        "497f2426f6ece29bc7d82ff650a483c33754defa11b5dc0ccf0c22a0cca7f8e4",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A320-s1/freeze.json": (
+        "/opt/runs/geo-pub/fits/A320-s1/freeze.json",
+        "111042075da0850e1e5b5a4f3d6185514e363b1667f6439eeab8211ae6623fe5",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A320-s2/freeze.json": (
+        "/opt/runs/geo-pub/fits/A320-s2/freeze.json",
+        "223b6d38e6acece4d7dfbf4a30c8b78a5474a1696da005e6966147951a94b77c",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A40-s0/freeze.json": (
+        "/opt/runs/geo-pub/fits/A40-s0/freeze.json",
+        "932daa9bde9aedd09890c21716caaad499a46ee9d63dfdc9dc51a65b95edfb75",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A40-s1/freeze.json": (
+        "/opt/runs/geo-pub/fits/A40-s1/freeze.json",
+        "9a90189d113dec3c7b7b2e60633eee6933a684cc4b6ba0184b132817ca4c86fb",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A40-s2/freeze.json": (
+        "/opt/runs/geo-pub/fits/A40-s2/freeze.json",
+        "94cbcb32ed67abf83712f7a5a6b1476f277dd99447aea66ca7092767a4abe571",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A40x80-s0/freeze.json": (
+        "/opt/runs/geo-pub/fits/A40x80-s0/freeze.json",
+        "f5945dbc5cc5b07ea723202d3dc77ebce0fcdfb28a5c8811b789eeb2cb8edc54",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A40x80-s1/freeze.json": (
+        "/opt/runs/geo-pub/fits/A40x80-s1/freeze.json",
+        "f79b3209c1bd115ea75e59e9b6800f9de65a58d794b6c759180644bc828162f8",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/A40x80-s2/freeze.json": (
+        "/opt/runs/geo-pub/fits/A40x80-s2/freeze.json",
+        "d0bf425f223310e1bfea4b99319b0e3fbd69f6ec345ee808ec29c50375218d0c",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/M320-s0/freeze.json": (
+        "/opt/runs/geo-pub/fits/M320-s0/freeze.json",
+        "2ea6c07a5a0383e666bb2bcec7999bfe8c6fc18af230ffadee5ae56b608655ec",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/M320-s1/freeze.json": (
+        "/opt/runs/geo-pub/fits/M320-s1/freeze.json",
+        "c2cf240245ec3c270fe52aa22deb91da828859206b5d0154384b83310cfeab44",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/M320-s2/freeze.json": (
+        "/opt/runs/geo-pub/fits/M320-s2/freeze.json",
+        "acbd6ccbe7ecc21cfb40740285e5f60d057572a4a283de34dffe3ef6445e060c",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/N320-s0/freeze.json": (
+        "/opt/runs/geo-pub/fits/N320-s0/freeze.json",
+        "7ee8d54d388bd31cec9ed9296c43cda8e79e7dd412745b2689803ee1860321c8",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/N320-s1/freeze.json": (
+        "/opt/runs/geo-pub/fits/N320-s1/freeze.json",
+        "2662b69b6e17b3bfa7d4e543e2f5ed307aee250edf238890d32073a1235facd1",
+    ),
+    "demo/pano_runs/geo-pub-1/fits/N320-s2/freeze.json": (
+        "/opt/runs/geo-pub/fits/N320-s2/freeze.json",
+        "fe2db45082391b5b4a9b4b2655b713f072e88576a7c7e7336ec51b3647f01da5",
+    ),
+    "demo/pano_runs/geo-pub-2/FREEZE.json": (
+        "/opt/runs/geo-pub2/FREEZE.json",
+        "4cddeec56214f2da6d085a0718afd9c4ff5873c08029f167e3070a7604df5cfa",
+    ),
+    "demo/pano_runs/geo-pub-2/fits/A320-s0/freeze.json": (
+        "/opt/runs/geo-pub2/fits/A320-s0/freeze.json",
+        "497f2426f6ece29bc7d82ff650a483c33754defa11b5dc0ccf0c22a0cca7f8e4",
+    ),
+    "demo/pano_runs/geo-pub-2/fits/A320-s1/freeze.json": (
+        "/opt/runs/geo-pub2/fits/A320-s1/freeze.json",
+        "111042075da0850e1e5b5a4f3d6185514e363b1667f6439eeab8211ae6623fe5",
+    ),
+    "demo/pano_runs/geo-pub-2/fits/A320-s2/freeze.json": (
+        "/opt/runs/geo-pub2/fits/A320-s2/freeze.json",
+        "223b6d38e6acece4d7dfbf4a30c8b78a5474a1696da005e6966147951a94b77c",
+    ),
+    "demo/pano_runs/geo-pub-2/fits/L320-s0/freeze.json": (
+        "/opt/runs/geo-pub2/fits/L320-s0/freeze.json",
+        "cf4998aa12a816c281cefc033cc9f1c40498baebc920aaea65191d6d4a25e3aa",
+    ),
+    "demo/pano_runs/geo-pub-2/fits/L320-s1/freeze.json": (
+        "/opt/runs/geo-pub2/fits/L320-s1/freeze.json",
+        "423e7a5d149414996980ab830938adff3c3268acaf50dd7d62bf4edbdf495886",
+    ),
+    "demo/pano_runs/geo-pub-2/fits/L320-s2/freeze.json": (
+        "/opt/runs/geo-pub2/fits/L320-s2/freeze.json",
+        "078371fde5a876075c940d5aa2965cf19491aa5be742cbe5aebe922f0d52450b",
+    ),
+    "demo/simulator/geo_openset_simulator.html": (
+        "/tmp/claude-0/s/702258604727/scratchpad/teslim_anlatim/geo_openset_simulator.html",
+        "38bfa509653d4cc8eb2c58980cefcee5ff08cec7103135194d002e11eae41bac",
+    ),
 }
+
+# Implicit-code file names (package/import hooks) may appear only inside the
+# byte-copied source trees; the copied dashboard modules need their __init__.py.
+FORBIDDEN_NAMES = {"__init__.py", "conftest.py", "setup.py", "pytest.ini", "tox.ini", "setup.cfg",
+                   "pyproject.toml", "sitecustomize.py", "usercustomize.py"}
+IMPLICIT_CODE_ALLOWED_PREFIXES = ("src/", "research/", "dashboard/")
 
 # Generators run by --refresh (cwd = package). Skipped with a note when absent.
 GENERATORS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -254,7 +394,7 @@ def classify(rel: str, copies: dict[str, str]) -> str:
         return copies[rel]
     if rel in EXTERNAL_COPIES:
         source, digest = EXTERNAL_COPIES[rel]
-        return f"external build output {source} (sha256 {digest}; not stored in the repository)"
+        return f"external copy of {source} (sha256 {digest}; not stored in the repository)"
     for kind, pattern, rule in GENERATED_RULES:
         if (kind == "exact" and rel == pattern) or (kind in ("dir", "prefix") and rel.startswith(pattern)):
             return rule
@@ -332,15 +472,15 @@ def refresh_copies(copies: dict[str, str], log=print) -> int:
         shutil.copyfile(REPO / src, target)
         count += 1
     for dest, (source, expected) in EXTERNAL_COPIES.items():
-        source_path = REPO / source
+        source_path = REPO / source                 # absolute sources stay absolute
         target = PACKAGE / dest
         if not source_path.is_file():
             if target.is_file() and sha256_of(target) == expected:
                 log(f"note: external source {source} absent; kept the existing {dest} (sha256 matches)")
                 count += 1
                 continue
-            raise SystemExit(f"error: external source for {dest} not found: {source} "
-                             f"(build it with: KEEP_PDF_DIR=dist sh paper/build_geo_cnn_ieee.sh)")
+            raise SystemExit(f"error: external source for {dest} not found: {source} and no package copy "
+                             f"with the pinned sha256 exists (see the EXTERNAL_COPIES comment)")
         actual = sha256_of(source_path)
         if actual != expected:
             raise SystemExit(f"error: external source {source} has sha256 {actual}, expected {expected}")
@@ -404,7 +544,11 @@ def check(copies: dict[str, str], log=print) -> int:
             rel = path.relative_to(PACKAGE).as_posix()
             if rel not in expected_in_roots:
                 problems.append(f"unexpected file below copied tree: {rel}")
-    # 3. MANIFEST.sha256 versus the tree
+    # 3. implicit-code file names only inside the byte-copied source trees
+    for rel in package_files():
+        if Path(rel).name in FORBIDDEN_NAMES and not rel.startswith(IMPLICIT_CODE_ALLOWED_PREFIXES):
+            problems.append(f"implicit-code file name outside {'/'.join(IMPLICIT_CODE_ALLOWED_PREFIXES)}: {rel}")
+    # 4. MANIFEST.sha256 versus the tree
     manifest_path = PACKAGE / MANIFEST_NAME
     if not manifest_path.is_file():
         problems.append(f"{MANIFEST_NAME} missing")

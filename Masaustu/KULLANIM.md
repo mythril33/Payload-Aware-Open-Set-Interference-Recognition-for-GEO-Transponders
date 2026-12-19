@@ -7,7 +7,8 @@ Linux ve macOS için farklar en sonda verilmiştir. İngilizce teknik açıklama
 
 Not: Klasör ve dosya adlarında Türkçe karakter yoktur, çünkü depo yalnızca ASCII
 yollara izin verir. `Masaustu` = Masaüstü, `KUR` = kur, `DEMO_CALISTIR` = demoyu
-çalıştır, `SEKILLER` = şekiller, `BASLA` = başla.
+çalıştır, `SEKILLER` = şekiller, `PANO` = pano (eğitim panosu), `SIMULATOR` = simülatör,
+`BASLA` = başla.
 
 ## Başlamadan önce
 
@@ -43,15 +44,25 @@ uygun değilse söyler.
 2. Pencerede sırayla şu satırlar görünür: `final_project: "..."` (paketin bulunduğu
    yer), `python: ...` (bulunan Python), `creating "...\.venv_demo" ...`,
    `installing: numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2`, ardından pip'in
-   indirme satırları (internet hızına göre 1-5 dakika).
-3. Başarılı bitişte `versions in .venv_demo:` altında sürümler ve
-   `INSTALL DONE. Next: double-click DEMO_CALISTIR.bat (demo) or SEKILLER.bat (figures).`
+   indirme satırları (internet hızına göre 1-5 dakika), sonra ikinci bir kurulum:
+   `installing: streamlit==1.65.0   (dashboard, PANO.bat; numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2 restated so pip keeps them)`
+   ve yine pip satırları (demo paketlerinin sürümleri aynı komutta yinelenir; bu adım onları değiştiremez)
+   (streamlit'in bağımlılıkları pandas, pyarrow, altair, protobuf vb. ile birlikte gelir).
+3. Başarılı bitişte `versions in .venv_demo:` altında sürümler (python, numpy, scipy,
+   matplotlib, streamlit) ve
+   `INSTALL DONE. Next: double-click DEMO_CALISTIR.bat (demo), SEKILLER.bat (figures) or PANO.bat (dashboard).`
    satırı görünür; en altta `(exit code 0) Press any key to close this window.`
    yazar. Bir tuşa basıp pencereyi kapatın.
 
+Yalnızca ikinci kurulum (streamlit) başarısız olursa pencere
+`WARNING: pip install of streamlit==1.65.0 failed. The dashboard launcher PANO.bat will NOT work.`
+uyarısıyla ve `(exit code 6)` ile biter. Bu durumda demo ve şekiller (`DEMO_CALISTIR.bat`,
+`SEKILLER.bat`) çalışır, yalnızca pano (`PANO.bat`) çalışmaz; interneti denetleyip
+`KUR.bat` dosyasını yeniden çalıştırın.
+
 `KUR.bat` yalnızca `.bat` dosyalarının yanına `.venv_demo` adlı bir klasör oluşturur ve
-içine üç paketi PyPI'dan indirir. Başka hiçbir şey indirmez ve değiştirmez; torch
-kurmaz. Yeniden çalıştırmak zararsızdır (var olan ortamı kullanır).
+içine önce üç demo paketini, sonra streamlit'i PyPI'dan indirir. Başka hiçbir şey indirmez
+ve değiştirmez; torch kurmaz. Yeniden çalıştırmak zararsızdır (var olan ortamı kullanır).
 
 ## Adım 3: DEMO_CALISTIR.bat
 
@@ -87,7 +98,93 @@ RESULT: demo passed (exit code 0).
    Demo eğitim yapmaz, veri üretmez, internete bağlanmaz; yöntemin iyi çalıştığını da
    kanıtlamaz, yalnızca kayıtların birbiriyle tutarlı olduğunu gösterir.
 
-## Adım 4 (isteğe bağlı): SEKILLER.bat
+## Adım 4: Pano (PANO.bat)
+
+`PANO.bat`, `final_project\demo\pano_app.py` dosyasındaki **eğitim panosunu** (salt okunur
+bir Streamlit sayfası) `.venv_demo` ile başlatır ve varsayılan tarayıcıda
+http://127.0.0.1:8501 adresinde açar. Hiçbir şey eğitmez, başka bir süreç başlatmaz, dosya
+yazmaz, internete bağlanmaz (sunucu yalnızca 127.0.0.1'i dinler, kullanım istatistiği
+kapalıdır). `KUR.bat` dosyasının `(exit code 0)` ile bitmiş olması gerekir (streamlit kurulu).
+
+1. `PANO.bat` dosyasına **çift tıklayın**. Komut penceresi `final_project: "..."`,
+   `python: "..."`, `command: python -m streamlit run demo\pano_app.py ...` satırlarını ve
+   `The dashboard opens in the browser at http://127.0.0.1:8501` satırını yazar; ardından
+   streamlit'in kendi `You can now view your Streamlit app in your browser.` ve
+   `URL: http://127.0.0.1:8501` satırları gelir ve tarayıcı sekmesi açılır.
+   Windows Güvenlik Duvarı bir izin penceresi açarsa yalnızca yerel/özel ağlar için izin
+   vermek yeterlidir (sunucu zaten yalnızca bu bilgisayardan erişilebilir).
+2. Sayfanın başlığı **GEO-PUB training**'dir; altında
+   `Reads saved records only. Nothing is trained, started or changed from this page. Simulated data.`
+   yazar. Üstte üç kutu vardır: **Protocol** (`GEO-PUB/1 (18 fits)` veya `GEO-PUB/2 (6 fits)`),
+   **Run directory** (paketle gelen kayıt klasörü `final_project\demo\pano_runs\geo-pub-1`
+   ya da `geo-pub-2` önceden yazılıdır) ve **Arm** (GEO-PUB/1 için A40, A160, A320, A40x80,
+   M320, N320; GEO-PUB/2 için A320, L320).
+3. Seçili kol için iki grafik çizilir: **Training loss per epoch** (eğitim kaybı, epoch başına)
+   ve **Validation-select macro-F1 per epoch** (doğrulama-seçim macro-F1'i); her tohum (seed)
+   ayrı renkte bir çizgidir, içi dolu nokta seçilen epoch'tur. Altında **All fits** tablosu
+   (fit başına epoch sayısı, seçilen epoch, val macro-F1, son eğitim kaybı, kayıtlı checkpoint özeti, karar);
+   mavi `environment:` rozeti kayıtlı çalışma ortamını (python, numpy, torch sürümü, iş parçacığı sayısı) verir. Sayfada ayrıca
+   `Data, configuration, code and score-table hashes (...)` başlıklı katlanır bölüm vardır.
+   Bir tablo satırına tıklamak o kolu seçer.
+4. Rozetleri ve uyarıyı böyle okuyun. Pakette **yalnızca eğitim kayıtları** vardır
+   (`FREEZE.json` ve her fit için `freeze.json`); `model.pt` (ağırlıklar), `train_outputs.npz`
+   ve skor tabloları bilerek paketlenmemiştir (ağırlıklar dağıtılmaz; skor tabloları
+   `final_project\results\raw_seed_outputs\` içindedir). Bu yüzden sayfa:
+   * turuncu rozette `0/18 checkpoints match the committed FREEZE.json` (GEO-PUB/2'de `0/6`),
+   * gri rozette `18 fits: model.pt or train_outputs.npz absent, not hashed (recorded hash only)`,
+   * sarı uyarı kutusunda `RESULT: 0/18 fits reproduced bit for bit; 0 DIFFERENT, 18 MISSING. The
+     run does not reproduce the committed record bit for bit.`,
+   * tabloda her fit için `missing (model.pt and train_outputs.npz absent; checkpoint hash equal)`
+
+   gösterir. Anlamı: **hiçbir dosya yeniden özetlenmedi** (dosyalar yok), kayıtlı özetler ise
+   depodaki `FREEZE.json` ile eşittir (`checkpoint hash equal`). Bu bir hata ya da fark değildir;
+   sayfa yalnızca elinde olmayan dosyaları doğrulayamadığını dürüstçe yazar. `DIFFERENT` sayısı
+   0'dır. Katlanır bölümün ikinci tablosu (`This checkout compared with the committed code identity`)
+   ise paketteki `research\geo_pub` kopyasını dondurulmuş kod kimliğiyle karşılaştırır ve
+   `research/geo_pub package` satırında `DIFFERENT` yazar (`analysis only; edited after the freeze:
+   audit.py, figures.py, tables.py; added later: analyze2.py, devcheck.py, posthoc.py`; GEO-PUB/2'de
+   `analysis only; edited after the freeze: figures.py, tables.py`): yalnızca çözümleme dosyaları
+   dondurmadan sonra düzenlenmiştir, eğitimle ilgili dosyaların (`run.py`, `data.py`, `scores.py`,
+   `__init__.py`) hiçbiri farklı değildir. Bu satır çalışma klasörünün değil, paketteki kod
+   kopyasının özelliğidir. Katlanır bölümde skor tablosu satırı yoktur: paketteki
+   `docs\results\geo_pub_<n>\` kopyasında `scores\` klasörü bulunmaz. Tam bir çalışma klasörüyle
+   ve bütün fitler `same` iken sayfa yeşil `18/18 checkpoints match the committed FREEZE.json`
+   rozetini (GEO-PUB/2'de `6/6`) gösterir ve hiçbir `RESULT:` satırı yazmaz (bu satır yalnızca
+   en az bir fit `same` değilken görünür); katlanır bölümde ise `score tables without a committed
+   counterpart: ...` notu listelenir, çünkü çalışmanın skor tablolarının paket içinde
+   karşılaştırılacağı bir eş yoktur (`final_project\README.md`, Bölüm 12). GEO-PUB/2 seçiliyken ek olarak `A320 refits: not comparable (3/3 checkpoints absent on
+   at least one side)` rozeti görünür; nedeni aynıdır. Tam bir çalışma klasörü (ağırlıklarıyla)
+   elinizde varsa yolunu **Run directory** kutusuna yazın ya da `PANO.bat` dosyasını
+   başlatmadan önce `GEO_PUB_RUN_DIR` / `GEO_PUB2_RUN_DIR` ortam değişkenlerini ayarlayın;
+   o zaman dosyalar gerçekten özetlenir ve `same` / `DIFFERENT` kararları çıkar.
+5. **Durdurmak için** komut penceresinde `Ctrl+C` tuşlarına basın (`Terminate batch job (Y/N)?`
+   sorusuna `Y` yazın) ya da pencereyi kapatın. Tarayıcı sekmesini kapatmak sunucuyu
+   durdurmaz. Pencere açık kaldıkça sayfa http://127.0.0.1:8501 adresinde çalışır.
+
+Sayfa paper'daki hiçbir sayıyı üretmez; eğitim sırasında kaydedilmiş kayıp/F1 eğrilerini,
+seçilen epoch'u, kayıtlı özetleri ve kayıtlı çalışma ortamını (python/numpy/torch sürümü, iş
+parçacığı sayısı) gösterir. Test gözlemleri, skor değerleri ve
+eşikler hiçbir zaman gösterilmez.
+
+## Adım 5: Simülatör (SIMULATOR.bat)
+
+`SIMULATOR.bat`, `final_project\demo\simulator\geo_openset_simulator.html` dosyasını
+varsayılan tarayıcıda açar. Tek bir HTML dosyasıdır; Python, `.venv_demo` ve internet
+gerektirmez (dosya diskten açılır, başka hiçbir şey yüklemez). Altı sekmeli bir **kavram
+simülatörüdür**: oyuncak veri ve sadeleştirilmiş fizik kullanır (64 MHz örnekleme hızı,
+IMUX/OMUX yok, basitleştirilmiş taşıyıcı yerleşimi). Makaledeki hiçbir sayıyı üretmez ve
+kanıt değildir; yöntemi anlatmak için bir öğretim aracıdır. Dosya teslim edilmeden önce
+JavaScript işlevleri bu projenin Python işlevleriyle (geosim/geoml) bir öz-test
+karşılaştırmasından geçirilmiştir; bu karşılaştırmanın kaydı (test sayısı, betik, günlük) bu
+pakette BELİRTİLMEMİŞTİR ve paket onu yinelemez. Ayrıntı: `final_project\demo\simulator\README.md` (İngilizce).
+
+1. `SIMULATOR.bat` dosyasına **çift tıklayın**; pencere `opening: "..."` satırını yazar ve
+   tarayıcı sekmesi açılır. Pencereyi bir tuşa basarak kapatabilirsiniz; simülatör tarayıcıda
+   çalışmaya devam eder.
+2. Tarayıcı açılmazsa dosyayı Gezgin'de bulup çift tıklayın ya da tarayıcı penceresine
+   sürükleyin. Herhangi bir güncel tarayıcı (Edge, Chrome, Firefox) yeterlidir.
+
+## Adım 6 (isteğe bağlı): SEKILLER.bat
 
 `SEKILLER.bat` aynı demoyu `--figures` seçeneğiyle çalıştırır: 12 PNG şekli
 `final_project\demo\out_figures\` klasörüne yeniden üretir ve kayıtlı özetlerle
@@ -109,8 +206,14 @@ Pencerenin sonundaki `(exit code N)` satırına bakın:
 | `ERROR: no Python 3.12 or newer was found` (KUR, exit code 3) | Python kurulu değil, PATH'e eklenmemiş veya 3.11 ya da daha eski. | Adım 1'i yineleyin; kurulumda "Add python.exe to PATH" işaretli olsun. Gerekirse bilgisayarı yeniden başlatın. |
 | `ERROR: could not create the virtual environment` (KUR, exit code 4) | Python kurulumu eksik. | Python'u python.org kurucusuyla yeniden kurun. |
 | `ERROR: pip install failed` (KUR, exit code 5) | İnternet yok veya PyPI erişimi engelli. | Bağlantıyı denetleyip `KUR.bat` dosyasını yeniden çalıştırın. |
+| `WARNING: pip install of streamlit==1.65.0 failed` (KUR, exit code 6) | Demo paketleri kuruldu, streamlit kurulamadı. Demo ve şekiller çalışır, pano çalışmaz. | Bağlantıyı denetleyip `KUR.bat` dosyasını yeniden çalıştırın (var olan ortamı kullanır, yalnızca eksik olanı kurar). |
+| `ERROR: streamlit is not installed` (PANO, exit code 4) | `.venv_demo` var ama streamlit yok (`KUR.bat` 6 ile bitmiş ya da eski bir kurulum). | `KUR.bat` dosyasını yeniden çalıştırın; `(exit code 0)` ile bitmeli. |
+| `Port 8501 is not available` (PANO) | Başka bir pano penceresi zaten çalışıyor ya da başka bir program 8501'i kullanıyor. | Önceki pano penceresini kapatın; ya da `PANO.bat` içinde `8501` geçen iki yeri (`--server.port` ve `URL`) başka bir sayıyla (örn. 8502) değiştirin. |
+| Pano penceresi açık ama tarayıcı açılmadı | Varsayılan tarayıcı başlatılamadı. | Tarayıcıya elle http://127.0.0.1:8501 yazın. |
+| Windows Güvenlik Duvarı izin penceresi (PANO) | Python yerel bir port açıyor. | Yalnızca özel/yerel ağlar için "İzin ver"; sunucu zaten yalnızca 127.0.0.1'i dinler. İptal ederseniz de yerel erişim genellikle çalışır. |
+| `ERROR: the simulator file was not found` (SIMULATOR, exit code 2) | `final_project\demo\simulator\geo_openset_simulator.html` yerinde değil. | Zip'i yeniden açın; dosyaları taşımayın. |
 | `ERROR: the demo environment ... does not exist` (exit code 3) | `KUR.bat` henüz çalıştırılmamış. | Önce `KUR.bat`, sonra `DEMO_CALISTIR.bat`. |
-| `missing dependency: ...` (exit code 4) | `.venv_demo` içinde paketler eksik. | `KUR.bat` dosyasını yeniden çalıştırın. |
+| `missing dependency: ...` (DEMO_CALISTIR/SEKILLER, exit code 4) | `.venv_demo` içinde paketler eksik. | `KUR.bat` dosyasını yeniden çalıştırın. |
 | `INPUT MISMATCH` ve dosya yolları (exit code 2) | Paketteki bir dosya kayıtlı özetle uyuşmuyor (örneğin bir düzenleyiciyle yeniden kaydedilmiş, satır sonları değişmiş). | Zip'i temiz bir klasöre yeniden açın. Dosyaları düzenlemeyin. |
 | `OUTPUT MISMATCH: line N` veya `DEMO FAIL: action exited N` (exit code 3) | Denetim çalıştı ama çıktısı kayıtlı çıktıdan farklı. | Pencerede yazılan farkı (`---`/`+++` ile başlayan satırlar) ve `final_project\demo\last_run_stdout.txt`, `last_run_stderr.txt` dosyalarını saklayın; yedek anlatım `final_project\demo\fallback\README.md` dosyasındadır. 19 Aralık 2026'dan önce indirilen zip'te bu hata Windows'ta her zaman çıkıyordu (yol ayırıcı `\` farkı); güncel zip'i kullanın. |
 
@@ -130,6 +233,8 @@ değişmediğini kanıtlamak için vardır. Canlı demo çalışmazsa gösterile
 | Tohum bazlı sonuçlar, skor tabloları, dondurma kayıtları | `final_project\results\raw_seed_outputs\geo_pub_1\`, `geo_pub_2\`, `cpu_delivery_2026-11-04\` |
 | Makaledeki tablolar | `final_project\results\raw_seed_outputs\geo_pub_1\tables.md`, `geo_pub_2\tables.md` |
 | Şekiller | `final_project\figures\` |
+| Pano uygulaması ve paketle gelen eğitim kayıtları | `final_project\demo\pano_app.py`, `final_project\demo\pano_runs\` (açıklama: `pano_runs\README.md`) |
+| Kavram simülatörü | `final_project\demo\simulator\geo_openset_simulator.html` (açıklama: `simulator\README.md`) |
 | Paket açıklaması, ortam, sınırlar | `final_project\README.md`, `environment.yml`, `FAILURES_AND_LIMITATIONS.md` (İngilizce) |
 
 Pakette model ağırlıkları, FIOT verisi ve benzetim verisi yoktur; nedenleri
@@ -140,10 +245,15 @@ Pakette model ağırlıkları, FIOT verisi ve benzetim verisi yoktur; nedenleri
 Aynı adımlar, `.sh` dosyalarıyla. Bir terminal açın, bu klasöre gelin ve:
 
 ```bash
-bash kur.sh             # bir kez; Python 3.12+ ister (python3), .venv_demo oluşturur, üç paketi kurar
+bash kur.sh             # bir kez; Python 3.12+ ister (python3), .venv_demo oluşturur, üç paketi ve streamlit'i kurar
 bash demo_calistir.sh   # demo; sonda "DEMO PASS sha256=..." ve "RESULT: demo passed (exit code 0)."
+bash pano.sh            # pano; tarayıcıda http://127.0.0.1:8501 (xdg-open / open); durdurmak için Ctrl+C
+bash simulator.sh       # simülatör; HTML dosyasını xdg-open (Linux) / open (macOS) ile açar, yoksa yolunu yazar
 bash sekiller.sh        # şekiller
 ```
+
+`pano.sh` için de çıkış kodları aynıdır (2 final_project yok, 3 `.venv_demo` yok, 4 streamlit
+yok; `kur.sh` 6 ile bittiyse yeniden çalıştırın). Tarayıcı açılmazsa adresi elle yazın.
 
 Debian/Ubuntu'da `kur.sh` sanal ortam oluşturamazsa `sudo apt install python3-venv`
 gerekir. macOS'ta python.org kurucusu veya Homebrew'daki `python@3.12` ve üstü uygundur.

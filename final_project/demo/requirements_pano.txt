@@ -1,0 +1,7 @@
+# Dashboard page (demo/pano_app.py) on top of the demo environment.
+# numpy/scipy/matplotlib pins come from the demo environment
+# (numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2, see final_project/README.md Section 3);
+# pandas and pyarrow arrive as streamlit dependencies. Versions observed on 2026-12-19 in the
+# environment used for the smoke test (not pins): pandas 3.1.2, pyarrow 25.0.1, altair 6.4.0,
+# protobuf 7.37.1.
+streamlit==1.65.0

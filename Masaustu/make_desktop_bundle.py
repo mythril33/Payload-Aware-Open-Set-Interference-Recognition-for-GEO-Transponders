@@ -11,8 +11,9 @@ Bundle layout (one top folder, so the launchers find ``./final_project`` next to
         final_project/**        every file of <repo>/final_project as it is on disk, except
                                 __pycache__/, .venv_demo/ and demo/out_figures/
         KUR.bat kur.sh          DEMO_CALISTIR.bat demo_calistir.sh      SEKILLER.bat sekiller.sh
+        PANO.bat pano.sh        SIMULATOR.bat simulator.sh
         README.md KULLANIM.md   (copies of the files in Masaustu/)
-        BASLA.txt               Turkish five-line quick start (generated here)
+        BASLA.txt               Turkish seven-line quick start (generated here)
 
 Determinism: members are sorted by archive name; every ZipInfo carries the fixed timestamp
 2026-12-16 00:00:00, ZIP_DEFLATED at a fixed compression level and a Unix external_attr of
@@ -36,18 +37,21 @@ DEFAULT_OUT = REPO / "dist" / f"{TOP}.zip"
 FIXED_TIME = (2026, 12, 16, 0, 0, 0)
 COMPRESSLEVEL = 9
 
-LAUNCHERS = ("KUR.bat", "kur.sh", "DEMO_CALISTIR.bat", "demo_calistir.sh", "SEKILLER.bat", "sekiller.sh")
+LAUNCHERS = ("KUR.bat", "kur.sh", "DEMO_CALISTIR.bat", "demo_calistir.sh", "SEKILLER.bat", "sekiller.sh",
+             "PANO.bat", "pano.sh", "SIMULATOR.bat", "simulator.sh")
 DOCS = ("README.md", "KULLANIM.md")
 SKIP_DIR_NAMES = {"__pycache__", ".venv_demo"}
 SKIP_RELATIVE_DIRS = {("demo", "out_figures")}
 
-# Turkish quick start; UTF-8 with BOM so Windows Notepad shows the diacritics; CRLF for Notepad.
+# Turkish quick start (seven lines); UTF-8 with BOM so Windows Notepad shows the diacritics; CRLF for Notepad.
 BASLA_TXT = "\ufeff" + "\r\n".join((
     "1. Python 3.12 veya daha yenisini python.org'dan kurun; kurulumda 'Add python.exe to PATH' kutusunu i\u015faretleyin.",
-    "2. KUR.bat dosyas\u0131na bir kez \u00e7ift t\u0131klay\u0131n (internet gerekir; numpy, scipy, matplotlib kurulur).",
+    "2. KUR.bat dosyas\u0131na bir kez \u00e7ift t\u0131klay\u0131n (internet gerekir; numpy, scipy, matplotlib ve streamlit kurulur).",
     "3. DEMO_CALISTIR.bat dosyas\u0131na \u00e7ift t\u0131klay\u0131n; pencerenin sonunda 'DEMO PASS sha256=' sat\u0131r\u0131 g\u00f6r\u00fcnmelidir.",
-    "4. SEKILLER.bat \u015fekilleri final_project\\demo\\out_figures klas\u00f6r\u00fcne yeniden \u00fcretir.",
-    "5. Makale: final_project\\paper\\paper.pdf; sonu\u00e7lar: final_project\\results; ayr\u0131nt\u0131l\u0131 anlat\u0131m: KULLANIM.md.",
+    "4. PANO.bat e\u011fitim panosunu taray\u0131c\u0131da a\u00e7ar (http://127.0.0.1:8501); kapatmak i\u00e7in pencerede Ctrl+C.",
+    "5. SIMULATOR.bat kavram sim\u00fclat\u00f6r\u00fcn\u00fc taray\u0131c\u0131da a\u00e7ar (\u00e7evrimd\u0131\u015f\u0131 HTML; oyuncak veri, makale say\u0131s\u0131 \u00fcretmez).",
+    "6. SEKILLER.bat \u015fekilleri final_project\\demo\\out_figures klas\u00f6r\u00fcne yeniden \u00fcretir.",
+    "7. Makale: final_project\\paper\\paper.pdf; sonu\u00e7lar: final_project\\results; ayr\u0131nt\u0131l\u0131 anlat\u0131m: KULLANIM.md.",
 )) + "\r\n"
 
 

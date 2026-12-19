@@ -12,18 +12,28 @@ repository path guard allows only `[A-Za-z0-9._@+=,-]` and `/`.
 
 | Launcher (Windows / Linux-macOS) | Does | Network |
 |---|---|---|
-| `KUR.bat` / `kur.sh` | create the virtual environment `.venv_demo` next to the launcher and `pip install numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2` (no torch) | PyPI only (the only network access of this folder) |
+| `KUR.bat` / `kur.sh` | create the virtual environment `.venv_demo` next to the launcher, `pip install numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2` (no torch), then a second `pip install streamlit==1.65.0 numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2` for the dashboard (the demo pins are restated so this step cannot move them; the streamlit pin equals `final_project/demo/requirements_pano.txt`) | PyPI only (the only network access of this folder) |
 | `DEMO_CALISTIR.bat` / `demo_calistir.sh` | run `python final_project/demo/run_demo.py` with `.venv_demo`, `OMP_NUM_THREADS=2`, `PYTHONHASHSEED=0` | none |
 | `SEKILLER.bat` / `sekiller.sh` | run `python final_project/demo/run_demo.py --figures` (regenerates the GEO-PUB figures into `final_project/demo/out_figures/` and compares their hashes) | none |
+| `PANO.bat` / `pano.sh` | run `python -m streamlit run final_project/demo/pano_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless false --server.showEmailPrompt false --browser.gatherUsageStats false` with `.venv_demo` (`MPLBACKEND=Agg`); prints http://127.0.0.1:8501 first, the browser opens it; Ctrl+C or closing the window stops the server | none (listens on 127.0.0.1 only; usage statistics off) |
+| `SIMULATOR.bat` / `simulator.sh` | open `final_project/demo/simulator/geo_openset_simulator.html` with `start "" "<path>"` (Windows), `xdg-open` (Linux) or `open` (macOS); if neither exists on Linux/macOS the `file://` path is printed; no Python needed | none (single offline HTML file) |
 | `make_desktop_bundle.py` | build the deterministic zip `dist/GEO_Final_Project_Masaustu.zip` (see below); stdlib only | none |
 
 Every launcher locates `final_project` in both layouts, relative to its own
 directory: `./final_project` (extracted bundle) first, then `../final_project`
 (repository checkout). It exits non-zero with a plain message if neither exists
-(exit 2), if no suitable Python is found (`KUR`, exit 3), if `.venv_demo` is missing
-(`DEMO_CALISTIR`/`SEKILLER`, exit 3), or if the venv or pip step fails (`KUR`, exit 4/5).
-Otherwise the run launchers exit with the demo's own code: 0 pass, 2 input mismatch,
-3 output or figure mismatch, 4 missing dependency (`final_project/demo/run_demo.py`).
+(exit 2; `SIMULATOR` also exit 2 when the HTML file itself is missing), if no suitable
+Python is found (`KUR`, exit 3), if `.venv_demo` is missing (`DEMO_CALISTIR`/`SEKILLER`/
+`PANO`, exit 3), if the venv or the demo pip step fails (`KUR`, exit 4/5), if the demo
+packages installed but the second pip step (streamlit) failed (`KUR`, exit 6, with a
+WARNING that `PANO` will not work while the demo and the figures do), or if streamlit is
+not importable from `.venv_demo` (`PANO`, exit 4, pointing to `KUR`). Otherwise the run
+launchers exit with the demo's own code: 0 pass, 2 input mismatch, 3 output or figure
+mismatch, 4 missing dependency (`final_project/demo/run_demo.py`); `PANO` exits with
+streamlit's own code after the server stopped; `SIMULATOR.bat` is written to exit 1 when
+`start` reports an error (not verified on Windows, see below; for a file type without an
+associated program Windows shows its "How do you want to open this file?" dialog and `start`
+returns 0), `simulator.sh` with the opener's code.
 
 The launchers write nothing outside `.venv_demo` (created next to the launcher and
 git-ignored by `Masaustu/.gitignore`) and `final_project/demo/out_figures/`
@@ -43,11 +53,46 @@ may additionally need `python3-venv`.
 
 ### Windows batch files
 
-`KUR.bat`, `DEMO_CALISTIR.bat`, `SEKILLER.bat`: CRLF line endings, plain `cmd` (no
-PowerShell), every path derived from `%~dp0` and quoted, so folders with spaces or
-parentheses work; they end with `pause` so a double-clicked window stays open and
-shows the exit code. The `.sh` files: LF, `#!/usr/bin/env bash`, `set -euo pipefail`,
-executable bit set.
+`KUR.bat`, `DEMO_CALISTIR.bat`, `SEKILLER.bat`, `PANO.bat`, `SIMULATOR.bat`: CRLF line
+endings, plain `cmd` (no PowerShell), every path derived from `%~dp0` and quoted, so
+folders with spaces or parentheses work; they end with `pause` so a double-clicked window
+stays open and shows the exit code. The `.sh` files: LF, `#!/usr/bin/env bash`,
+`set -euo pipefail`, executable bit set.
+
+### Training dashboard (`PANO`) and concept simulator (`SIMULATOR`)
+
+`PANO` serves the read-only "GEO-PUB training" page (`final_project/demo/pano_app.py`, a
+small wrapper around the byte-copied `dashboard/ui/geo_pub.py`). It shows, per arm and
+seed, the per-epoch training loss and validation-select macro-F1 curves with the selected
+epoch marked, an "All fits" table (epochs, selected epoch, val macro-F1, final train loss, recorded
+checkpoint hash, verdict), an `environment:` badge with the recorded run environment and an expander with data/configuration/code/score-table hash
+comparisons. The bundled run directories `final_project/demo/pano_runs/geo-pub-1` and
+`geo-pub-2` hold training **records only** (`FREEZE.json` and `fits/*/freeze.json`);
+`model.pt`, `train_outputs.npz` and the score tables are deliberately not shipped. The page
+therefore shows the badges `0/18 checkpoints match the committed FREEZE.json` and
+`18 fits: model.pt or train_outputs.npz absent, not hashed (recorded hash only)` (`0/6`,
+`6 fits` for GEO-PUB/2), the warning `RESULT: 0/18 fits reproduced bit for bit; 0 DIFFERENT,
+18 MISSING ...` and the per-fit verdict `missing (model.pt and train_outputs.npz absent;
+checkpoint hash equal)`: nothing was re-hashed because the files are absent, and the
+recorded hashes equal the committed record. That wording is the frozen page's own; it is
+explained, not hidden, in the wrapper's information block and in `KULLANIM.md`. A full run
+directory can be used instead by typing its path into "Run directory" or by setting
+`GEO_PUB_RUN_DIR` / `GEO_PUB2_RUN_DIR` before starting the launcher. The page never shows
+test observations, score values or thresholds, and it produces none of the paper's numbers.
+Observed on 2026-12-19 while installing `streamlit==1.65.0` into an existing `.venv_demo`
+with `kur.sh`: pip replaced `pillow 13.0.0` by `pillow 12.3.0` as a streamlit dependency;
+`demo_calistir.sh` and `sekiller.sh` then still passed (`DEMO PASS`, `FIGURES PASS 12/12
+identical to the recorded sha256`). Since then the second pip step restates the three demo pins
+in the same command, so it cannot change numpy, scipy or matplotlib (pillow is not pinned by
+the demo and may still be replaced).
+
+`SIMULATOR` opens `final_project/demo/simulator/geo_openset_simulator.html`: one offline
+HTML file with six tabs, a teaching aid built in this project with toy data and simplified
+physics (64 MHz sample rate, no IMUX/OMUX, simplified carrier placement). A self-test
+comparison of its JavaScript functions against the repository's Python functions
+(geosim/geoml) was performed before the file was handed over; its record is NOT STATED in
+this package. It produces none of the paper's numbers and is not evidence. See
+`final_project/demo/simulator/README.md`.
 
 ## Expected screen
 
@@ -95,6 +140,8 @@ show instead (cached expected output, committed figures; no video is stored).
 | Per-seed results, score tables, freeze records | `final_project/results/raw_seed_outputs/geo_pub_1/`, `geo_pub_2/`, `cpu_delivery_2026-11-04/`, `fiot_cnn2_2026-12-08.*` |
 | Generated paper tables | `final_project/results/raw_seed_outputs/geo_pub_1/tables.md`, `geo_pub_2/tables.md` |
 | Figures (committed) | `final_project/figures/` |
+| Dashboard wrapper, bundled training records | `final_project/demo/pano_app.py`, `final_project/demo/pano_runs/` (`README.md` there), `final_project/demo/requirements_pano.txt` |
+| Concept simulator | `final_project/demo/simulator/geo_openset_simulator.html` (`README.md` there) |
 | Package README, environment, limitations | `final_project/README.md`, `environment.yml`, `FAILURES_AND_LIMITATIONS.md` |
 
 ## The desktop bundle
@@ -106,8 +153,8 @@ python Masaustu/make_desktop_bundle.py --dry-run  # lists the members and the co
 
 The zip has one top folder `GEO_Final_Project_Masaustu/` containing `final_project/**`
 (every file as it is on disk, skipping `__pycache__/`, `.venv_demo/` and
-`demo/out_figures/`), the six launchers, `README.md`, `KULLANIM.md` and a generated
-`BASLA.txt` (Turkish five-line quick start). It is deterministic: members sorted by
+`demo/out_figures/`), the ten launchers, `README.md`, `KULLANIM.md` and a generated
+`BASLA.txt` (Turkish seven-line quick start). It is deterministic: members sorted by
 name, fixed timestamp 2026-12-16 00:00:00, `ZIP_DEFLATED` at a fixed level, Unix
 external attributes `0755` for files executable on disk (the `.sh` launchers) and
 `0644` otherwise. `dist/` is git-ignored; the archive is not committed and no
@@ -129,9 +176,11 @@ run and exit code:
 
 | Command (repository root) | Expected last line | Exit code |
 |---|---|---|
-| `bash Masaustu/kur.sh` (needs PyPI access) | `INSTALL DONE. Next: run demo_calistir.sh (demo) or sekiller.sh (figures).` | 0 |
+| `bash Masaustu/kur.sh` (needs PyPI access) | `INSTALL DONE. Next: run demo_calistir.sh (demo), sekiller.sh (figures) or pano.sh (dashboard).`; a run whose only failure is the streamlit install prints a three-line block starting `WARNING: pip install of streamlit==1.65.0 failed ...` (stderr) instead of INSTALL DONE | 0 (6 when only the streamlit install failed) |
 | `bash Masaustu/demo_calistir.sh` | `RESULT: demo passed (exit code 0).`, preceded by `DEMO PASS sha256=b4a12a07...` | 0 |
 | `bash Masaustu/sekiller.sh` | `RESULT: figures step passed (exit code 0). PNG files: <path>/final_project/demo/out_figures/` followed by two explanatory lines; before it `FIGURES PASS 12/12 identical to the recorded sha256` or `FIGURES PASS WITH TOOLCHAIN DIFFERENCES ...` | 0 |
+| `bash Masaustu/pano.sh` (interactive; stop with Ctrl+C) | before the server starts: `The dashboard opens in the browser at http://127.0.0.1:8501`; after Ctrl+C: `RESULT: dashboard server stopped (exit code N).` plus two explanatory lines | streamlit's own code |
+| `bash Masaustu/simulator.sh` | `The simulator runs entirely inside the browser tab (offline, no Python). Close the tab to finish.`, or without `xdg-open`/`open`: `  file://<path>/final_project/demo/simulator/geo_openset_simulator.html`; or, when `xdg-open`/`open` exists but cannot open a browser (headless host): `ERROR: xdg-open exited with code N. Open this file in any modern browser yourself:` followed by the `file://` path (stderr), exit N (observed 3 here: `xdg-open: no method available`) | 0 (N, the opener's code, on a headless host) |
 | `python Masaustu/make_desktop_bundle.py --dry-run` | `output (not written): <repository root>/dist/GEO_Final_Project_Masaustu.zip`, preceded by the member list and `members: <count>` | 0 |
 
 Any other last line, or a non-zero exit code, is a failure; the exit-code table at the

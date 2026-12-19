@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO Açık Küme Girişim Tanıma — Yöntem Simülatörü</title>
+<style>
+/* ---- layout and theme (no external resources) ---- */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2430; --muted:#5b6678; --line:#d8dde6;
+  --accent:#1f5fa8; --accent2:#c8572b; --ok:#2d8a4e; --warn:#b26a00; --grid:#e9edf2;
+  --known:#2b6cb0; --unknown:#d2512f; --mask:#9fc2e8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sub{color:var(--muted);font-size:12px}
+header .seedbox{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px}
+header input[type=number]{width:110px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;font:inherit}
+button{font:inherit;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer;color:var(--ink)}
+button:hover{background:#eef2f7}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{background:#174b85}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs button{border-radius:6px 6px 0 0;border-bottom:none;padding:8px 12px;background:#eef1f5}
+nav.tabs button.active{background:#fff;border-color:var(--accent);border-bottom:2px solid #fff;margin-bottom:-1px;font-weight:600;color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 30px}
+section.panel{display:none}
+section.panel.active{display:block}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:14px;font-weight:650}
+.controls{min-width:270px;max-width:330px;flex:0 0 310px}
+.plots{flex:1 1 600px;min-width:320px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:6px 0}
+.ctl label{font-size:13px}
+.ctl .val{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;text-align:right;min-width:64px}
+.ctl input[type=range]{grid-column:1 / span 2;width:100%}
+.ctl select,.ctl input[type=number]{grid-column:1 / span 2;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:4px}
+.ctl .caption{grid-column:1 / span 2;margin:1px 0 0}
+.ctl.off{opacity:.45}   /* a control that does not act on the current data source (tab 3, source = tab 2) */
+canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+.canvasgrid{display:grid;grid-template-columns:1fr;gap:10px}   /* one column: a 560-px canvas is shown at >= its own width, so canvas text stays legible */
+.canvasgrid.one{grid-template-columns:1fr}
+.caption{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.explain{background:#fbf6ea;border:1px solid #e8d9ad;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+.explain b.tag{display:inline-block;background:#e8d9ad;border-radius:4px;padding:0 6px;margin-right:6px;font-size:12px}
+.explain ul{margin:6px 0 0 18px;padding:0}
+.explain li{margin:2px 0}
+.note{font-size:12px;color:var(--muted)}
+.warnbox{background:#fdeeea;border:1px solid #f2c0b3;border-radius:6px;padding:8px 10px;font-size:12px;margin-top:8px}
+table.tbl{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+table.tbl th{background:#f1f4f8;font-weight:600}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+pre{white-space:pre-wrap;word-break:break-word;background:#f1f4f8;border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;margin:6px 0}
+.formula{font-family:"Times New Roman",Times,serif;font-size:15px;background:#f8f9fb;border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.kv span:nth-child(odd){color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.btnrow button{font-size:12px;padding:4px 8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.legend i.box{height:10px;opacity:.6}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:12px 16px;font-size:12px;color:var(--muted)}
+footer ul{margin:4px 0 0 18px;padding:0}
+.status{font-size:12px;color:var(--muted);margin-top:4px}
+@media (max-width:900px){.controls{flex:1 1 100%;max-width:none}.canvasgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>GEO Transponder Açık Küme Girişim Tanıma — Yöntem Simülatörü</h1>
+    <div class="sub">Oyuncak (toy) veri ile makaledeki yöntemlerin aritmetiğini gösterir. Tüm sayılar bu sayfada, deterministik tohumla (seed) üretilir; makalenin verisi değildir.</div>
+  </div>
+  <div class="seedbox">
+    <label for="seed">Tohum (seed)</label>
+    <input type="number" id="seed" value="20261208" step="1" min="0" max="4294967295" title="Tohum 32-bit işaretsiz tamsayı olarak kullanılır (0 … 4 294 967 295). Bu aralığın dışındaki tamsayılar 2³² modunda indirgenir (ör. 20261208 + 2³² ≡ 20261208) ve alan indirgenmiş değerle güncellenir; boş veya geçersiz alan 0 sayılır.">
+    <span class="note" id="seednote"></span>
+    <button class="primary" id="regen">Yeniden üret</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="t1" class="active">1. Transponder ve Spektrum</button>
+  <button data-tab="t2">2. Gömme Uzayı ve Skorlar</button>
+  <button data-tab="t3">3. Eşik ve Metrikler</button>
+  <button data-tab="t4">4. Grup Bootstrap</button>
+  <button data-tab="t5">5. Kalibrasyon (ECE)</button>
+  <button data-tab="t6">6. Model ve Parametre Sayacı</button>
+</nav>
+<main>
+<!-- ============================ TAB 1 ============================ -->
+<section class="panel active" id="t1">
+  <div class="explain"><b class="tag">Ne görüyorum?</b> <b>Anlatım Bölüm 2–3 (simülatör fiziği ve monitör).</b>
+    Basitleştirilmiş bir 36 MHz transponder zinciri: planlı taşıyıcılar (SRRC şekilli) + yukarı yön (uplink) girişim + yukarı yön gürültüsü → sabit sürme kazancı (IBO) → belleksiz TWTA (Saleh / EN 302 307-1 tabloları / ideal) → aşağı yön (downlink) gürültüsü → Welch PSD (512 bin, Hann, %50 örtüşme).
+    <ul>
+      <li><b>Basitleştirme (depodaki zincire göre):</b> burada karmaşık taban bandı örnekleme hızı 64 MHz ve anlık görüntü (snapshot) 1024 örnek (16 µs); depoda 288 MHz, 14 592 örnek, 3'e desimasyon ile 96 MHz'te 4096 örnek (42.67 µs), 2304 örnek (288 MHz'te; 96 MHz'te 768) ısınma atımı. <b>IMUX/OMUX 1024-tap ETSI FIR filtreleri burada yoktur</b>; desimasyon yoktur (doğrudan monitör hızında üretim). Bin genişliği burada 125 kHz (depoda 187.5 kHz). Semboller her anlık görüntüde bağımsızdır; 128 anlık görüntü 10 ms arayla, 4'lü doğrusal-güç havuzlama ile 32 satır — bu kısım depodaki gibidir.</li>
+      <li><b>Depodaki gibi olanlar:</b> Saleh katsayıları (A<sub>A</sub>=2.1587, B<sub>A</sub>=1.1517, A<sub>P</sub>=4.0033, B<sub>P</sub>=9.1040), EN 302 307-1 H.2/H.3 AM/AM–AM/PM tabloları ve normalizasyonu, IBO tanımı ve sürme kazancı, C/N tanımları (yukarı yön: toplam planlı taşıyıcı gücü 1 / B·N₀; aşağı yön: toplam çıkış gücü / B·N₀), CW/taramalı CW/yetkisiz taşıyıcı/darbeli/patlamalı/geniş bant gürültü dalga biçimleri, plan maskesi formülü (−60 dB tabanlı dB, çekirdek bin &gt; −3 dB), plan-referanslı ve plan-bağımsız seviye tanımları.</li>
+      <li><b>Darbeli girişim:</b> periyot ve AÇIK süresi burada kaydırıcıyla seçilir (depoda <code>unknowns.py</code> bunları U(0.04, 0.09) s ve U(0.006, 0.018) s'den çeker); faz ofseti tohumdan gelir. Depodaki görünürlük koşullandırması (en az bir tam AÇIK ve bir tam KAPALI pencere bulunana kadar yeniden çekme) burada uygulanmaz. Anlık görüntüler 10 ms aralıklı olduğundan AÇIK süresini değiştirmek yalnızca bir görüntünün başlangıç fazı AÇIK penceresine girdiğinde ya da çıktığında görüntüyü değiştirir.</li>
+    </ul></div>
+  <div class="row">
+    <div class="card controls">
+      <h3>Plan ve bağlantı</h3>
+      <div class="ctl"><label>Taşıyıcı sayısı</label><span class="val" id="v_ncar"></span><input type="range" id="ncar" min="1" max="8" step="1" value="5"></div>
+      <div class="ctl"><label>Doluluk hedefi (fill)</label><span class="val" id="v_fill"></span><input type="range" id="fill" min="0.5" max="0.95" step="0.01" value="0.85"></div>
+      <div class="ctl"><label>Roll-off α</label><select id="rolloff"><option value="0.20">0.20</option><option value="0.25" selected>0.25</option><option value="0.35">0.35</option><option value="mix">karışık (0.20/0.25/0.35)</option></select></div>
+      <div class="ctl"><label>Yukarı yön C/N</label><span class="val" id="v_cnup"></span><input type="range" id="cnup" min="15" max="30" step="0.5" value="22"></div>
+      <div class="ctl"><label>Aşağı yön C/N</label><span class="val" id="v_cndn"></span><input type="range" id="cndn" min="15" max="30" step="0.5" value="22"></div>
+      <div class="ctl"><label>IBO (dB)</label><span class="val" id="v_ibo"></span><input type="range" id="ibo" min="0" max="14" step="0.5" value="11"></div>
+      <div class="ctl"><label>Yükselteç modeli</label><select id="amp"><option value="dvbs2_nl" title="EN 302 307-1 Fig. H.3 AM/AM–AM/PM tablosu; makalenin nominal TWTA'sı.">dvbs2_nl — nominal TWTA</option><option value="dvbs2_lin" title="EN 302 307-1 Fig. H.2 tablosu; lineerize TWTA.">dvbs2_lin — lineerize TWTA</option><option value="saleh" title="Saleh (1981) kapalı form (A_A=2.1587, B_A=1.1517, A_P=4.0033, B_P=9.1040).">Saleh (1981) kapalı form</option><option value="linear" title="İdeal / lineer: y = (küçük-işaret kazancı)·x, dvbs2_nl'in küçük-işaret kazancıyla; faz dönmesi yok.">ideal / lineer</option></select><div class="caption" id="amp_desc"></div></div>
+      <h3 style="margin-top:12px">Girişim</h3>
+      <div class="ctl"><label>Tür</label><select id="itype">
+        <option value="none">yok (clean)</option>
+        <option value="cw">CW (sürüklenen ton)</option>
+        <option value="unauth">yetkisiz taşıyıcı (boşlukta)</option>
+        <option value="overdrive">aşırı sürme (overdrive, IBO 1–4 dB)</option>
+        <option value="swept">taramalı CW (swept)</option>
+        <option value="pulsed">darbeli (pulsed)</option>
+        <option value="bursts">patlamalar (intermittent bursts)</option>
+        <option value="wbn">geniş bant gürültü (wideband noise)</option></select></div>
+      <div id="ictl_ci" class="ctl"><label>C/I (dB)</label><span class="val" id="v_ci"></span><input type="range" id="ci" min="5" max="35" step="0.5" value="15"></div>
+      <div id="ictl_f0" class="ctl"><label>Frekans f₀ (MHz)</label><span class="val" id="v_if0"></span><input type="range" id="if0" min="-17" max="17" step="0.1" value="3"></div>
+      <div id="ictl_drift" class="ctl"><label>Sürüklenme (kHz/s)</label><span class="val" id="v_drift"></span><input type="range" id="drift" min="-50" max="50" step="1" value="30"></div>
+      <div id="ictl_psd" class="ctl"><label>PSD ofseti Δ (dB)</label><span class="val" id="v_psd"></span><input type="range" id="psd" min="-10" max="3" step="0.5" value="0"></div>
+      <div id="ictl_oibo" class="ctl"><label>Aşırı sürme (overdrive) IBO (dB)</label><span class="val" id="v_oibo"></span><input type="range" id="oibo" min="1" max="4" step="0.1" value="2"></div>
+      <div id="ictl_span" class="ctl"><label>Tarama genişliği (MHz)</label><span class="val" id="v_span"></span><input type="range" id="span" min="1" max="32" step="0.5" value="12"></div>
+      <div id="ictl_period" class="ctl"><label>Tarama periyodu (s)</label><span class="val" id="v_period"></span><input type="range" id="period" min="0.04" max="1.28" step="0.01" value="0.5"></div>
+      <div id="ictl_pperiod" class="ctl"><label>Darbe periyodu (s; depo U(0.04, 0.09))</label><span class="val" id="v_pperiod"></span><input type="range" id="pperiod" min="0.04" max="0.09" step="0.001" value="0.063"></div>
+      <div id="ictl_duty" class="ctl"><label>AÇIK süresi (s; depo U(0.006, 0.018))</label><span class="val" id="v_duty"></span><input type="range" id="duty" min="0.006" max="0.018" step="0.001" value="0.012"></div>
+      <div id="ictl_wbw" class="ctl"><label>Gürültü bant genişliği (B oranı)</label><span class="val" id="v_wbw"></span><input type="range" id="wbw" min="0.6" max="0.9" step="0.01" value="0.75"></div>
+      <div class="ctl"><label>Spektrum görünümü</label><select id="view"><option value="plan" title="L_plan: plan maskesinin çekirdek binlerinin (M_k > −3 dB) ortalama PSD'si; görünüm S − L_plan.">plan-referanslı dB (L_plan)</option><option value="free" title="L_free: zaman-ortalamalı PSD'nin %90 yüzdeliği; görünüm S − L_free.">plan-bağımsız dB (L_free)</option><option value="abs" title="Referans yok: zaman-ortalamalı PSD, mutlak dB(güç/Hz).">mutlak dB(güç/Hz)</option></select><div class="caption" id="view_desc"></div></div>
+      <div class="status" id="t1status"></div>
+    </div>
+    <div class="plots">
+      <div class="canvasgrid">
+        <div><canvas id="c_psd" width="560" height="300"></canvas><div class="caption">(a) Welch PSD, zaman ortalaması: TWTA girişi (sürme kazancından sonra; her 4. anlık görüntüden, 32 × 3 segment) ve çıkışı (aşağı yön gürültüsü eklenmiş; 128 × 3 segment). Mavi gölge: plan maskesi çekirdek binleri (M<sub>k</sub> &gt; −3 dB). IBO düştükçe taşıyıcılar arasına ve bant dışına spektral yeniden büyüme (spectral regrowth) dolar.</div></div>
+        <div><canvas id="c_amam" width="560" height="300"></canvas><div class="caption">(c) Seçili yükseltecin AM/AM (çıkış genliği) ve AM/PM (faz, derece) eğrileri; işaretli nokta = ortalama sürme genliği √E|x|² = r<sub>sat</sub>·10<sup>−IBO/20</sup>.</div></div>
+      </div>
+      <div class="canvasgrid one">
+        <div><canvas id="c_spec" width="800" height="260"></canvas><div class="caption">(b) 32 × 512 spektrogram: 128 anlık görüntü (10 ms arayla, 1.27 s) 4'lü doğrusal-güç havuzlama ile; renk = seçili görünümde dB (plan-referanslı/plan-bağımsız görünümde değerler [−60, +20] dB'ye kırpılır, model girişi bu değerin 1/20'sidir; renk aralığı görünürlük için otomatiktir: %1 yüzdelik → maksimum). Zamanla değişen girişimler (tarama, darbe, patlama) satırlar arasında hareket eder/yanıp söner.</div></div>
+      </div>
+      <div class="canvasgrid one">
+        <div><canvas id="c_view" width="800" height="240"></canvas><div class="caption">(d) Aynı zaman-ortalamalı çıkış spektrumunun seçili referans seviyesine göre dB görünümü (kesikli çizgi: referans L; gri bant: [−60, +20] dB kırpma penceresi). Plan-referanslı görünümde mutlak güç (sönümleme, sıkıştırma) modele görünmez; plan-bağımsız görünümde referans tüm gözlemler için tek sabittir (burada bu gözlemin kendi L_free'si kullanılır — depoda eğitim kümesi ortalaması).</div></div>
+      </div>
+      <div class="card"><h3>Ölçülen değerler (bu gözlem)</h3><div class="kv" id="t1kv"></div>
+        <div class="formula" id="t1formula">IBO = 10·log₁₀(r²<sub>sat</sub> / E|x|²), g = √(r²<sub>sat</sub>·10<sup>−IBO/10</sup> / P<sub>nom</sub>), P<sub>nom</sub> = Σ<sub>c</sub> P<sub>c</sub> = 1; OBO = 10·log₁₀(a²<sub>max</sub> / E|y|²); N<sub>0,up</sub> = 1/(B·10<sup>(C/N)<sub>up</sub>/10</sup>); N<sub>0,dn</sub> = P<sub>out</sub>/(B·10<sup>(C/N)<sub>dn</sub>/10</sup>)</div>
+        <table class="tbl" id="t1plan"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 2 ============================ -->
+<section class="panel" id="t2">
+  <div class="explain"><b class="tag">Ne görüyorum?</b> <b>Anlatım Bölüm 6–7 (gömme uzayı, beş bilinmeyen skoru, eşik).</b>
+    Gerçek modelde gömme (embedding) 128 boyutludur; burada 2-B oyuncak bir gömme uzayı var: K = 4 bilinen sınıf Gauss kümeleri (eğitim 150/sınıf, kalibrasyon 40/sınıf, test-bilinen 40/sınıf). Doğrusal baş (head) W, b softmax çapraz-entropi üzerinde gradyan inişiyle (300 adım) oturtulur; logit z = W·e + b. Beş skor <b>depodaki kodun aritmetiğiyle</b> hesaplanır: MSP = 1 − max softmax(z/T); Energy = −T·logsumexp(z/T); Mahalanobis = min<sub>c</sub> (e−μ<sub>c</sub>)ᵀΣ⁻¹(e−μ<sub>c</sub>) (havuzlanmış kovaryans, payda N−K, büzülme a=0.1 → (1−a)S + (a·tr(S)/D + taban)·I); k-NN = L2-normalize edilmiş gömmede k. en yakın eğitim noktasına Öklid uzaklığı; ViM = α·‖P<sup>⊥</sup>(e − o)‖ − logsumexp(z), o = −W⁺b. Eşik τ = kalibrasyon skorlarının %95 'higher' yüzdeliği; skor &gt; τ ise reddedilir (eşitlik kabul).
+    <ul><li><b>Ders:</b> Veriden çok uzak bir noktada softmax doygunlaşır → MSP ≈ 0 ve Energy çok negatif olur (bilinen gibi görünür). Mahalanobis uzaklıkla (kareli) büyümeye devam eder. ViM'in artık terimi α·‖P<sup>⊥</sup>(e − o)‖ de, ana alt uzaya paralel olmayan her yönde, uzaklıkla doğrusal büyür; ama −logsumexp(z) terimi de doğrusal değiştiği için toplam ViM skoru yöne bağlı olarak artabilir ya da azalabilir. <b>k-NN farklıdır:</b> depodaki <code>fit_knn</code>/<code>score_knn</code> hem eğitim hem sorgu gömmelerini L2-normalize eder; normalizasyon normu atar, skor yalnızca yöne bağlıdır ve 2'yi aşamaz (birim vektörler arası en büyük uzaklık). Bu yüzden k-NN skoru orijinden çıkan bir ışın boyunca sabittir ve bilinen bir sınıfın yönündeki çok uzak bir nokta <i>kabul edilir</i>. "Uzak" ve "k-NN: uzak nokta kabulü" ön ayarlarını deneyin, ısı haritalarını karşılaştırın.</li>
+    <li>Pozitif sınıf = bilinmeyen; "bilinen kabul" paydası test-bilinen sayısı (n=160), "bilinmeyen ret" paydası eklediğiniz bilinmeyen sayısı. OSCR için doğruluk = argmax logit == etiket (ret öncesi).</li></ul></div>
+  <div class="row">
+    <div class="card controls">
+      <h3>Gömme uzayı</h3>
+      <div class="ctl"><label>Küme yayılımı σ</label><span class="val" id="v_spread"></span><input type="range" id="spread" min="0.2" max="1.5" step="0.05" value="0.6"></div>
+      <div class="ctl"><label>Sınıf ayrımı (merkez yarıçapı)</label><span class="val" id="v_sep"></span><input type="range" id="sep" min="1" max="5" step="0.1" value="2.5"></div>
+      <h3 style="margin-top:12px">Skor</h3>
+      <div class="ctl"><label>Skor</label><select id="score"><option value="msp">MSP (1 − max softmax)</option><option value="energy">Energy (−T·logsumexp)</option><option value="mahalanobis" selected>Mahalanobis (en yakın sınıf, kareli)</option><option value="knn">k-NN (L2-normalize, k. uzaklık)</option><option value="vim">ViM (sanal logit)</option></select></div>
+      <div class="ctl"><label>Sıcaklık T (MSP/Energy)</label><span class="val" id="v_T"></span><input type="range" id="T" min="0.25" max="4" step="0.05" value="1"></div>
+      <div class="ctl"><label>Büzülme a (Mahalanobis)</label><span class="val" id="v_reg"></span><input type="range" id="reg" min="0.01" max="1" step="0.01" value="0.1"></div>
+      <div class="ctl"><label>k (k-NN)</label><span class="val" id="v_k"></span><input type="range" id="k" min="1" max="20" step="1" value="5"></div>
+      <div class="ctl" id="ctl_vdim" hidden><label>ViM ana boyut d</label><span class="val" id="v_vdim">1</span><input type="range" id="vdim" min="1" max="1" step="1" value="1" disabled></div>
+      <div class="note">ViM ana alt uzay boyutu d = 1 (sabit): 2-B gömmede tek geçerli değer (d &lt; D zorunlu), bu yüzden kaydırıcı gösterilmez; depoda d = 64, D = 128.</div>
+      <h3 style="margin-top:12px">Bilinmeyen noktalar</h3>
+      <div class="note">Tuvale tıklayarak nokta ekleyin veya ön ayar seçin.</div>
+      <div class="btnrow"><button data-preset="far">uzak</button><button data-preset="between">sınıflar arası</button><button data-preset="inside">bir sınıfın içinde</button><button data-preset="ring">halka</button><button data-preset="knnfar">k-NN: uzak nokta kabulü</button><button data-preset="clear">temizle</button></div>
+      <div class="note">Aynı ön ayar (aynı tohum, ayrım ve yayılımla) ikinci kez eklenmez; "temizle" tüm bilinmeyenleri siler.</div>
+      <div class="status" id="t2status"></div>
+    </div>
+    <div class="plots">
+      <div class="canvasgrid">
+        <div><canvas id="c_emb" width="560" height="520"></canvas><div class="caption">Isı haritası: seçili skor (açık/sarı = bilinen-benzeri yani düşük skor, koyu/mor = bilinmeyen-benzeri yani yüksek skor). Siyah eğri: eşik τ (%95 'higher'); dışı reddedilir. Renkli noktalar: eğitim (küçük), test-bilinen (halka), bilinmeyen (× turuncu). Koyu artılar (+): sınıf ortalamaları (yanında sınıf numarası). Çember içindeki × = eşiğin altında kalan (kabul edilen) bilinmeyen. Tıklayarak bilinmeyen ekleyin. Isı haritasının her hücresi bir ızgara düğümünü merkez alır (96 × 96 düğüm). <span id="t2range"></span></div></div>
+        <div>
+          <canvas id="c_loss" width="560" height="180"></canvas><div class="caption">Doğrusal başın eğitim kaybı (softmax çapraz-entropi, tam-batch gradyan inişi, 300 adım, öğrenme oranı 0.1).</div>
+          <canvas id="c_prof" width="560" height="200"></canvas><div class="caption">Seçili skorun, sınıf 0 merkezinden dışa doğru bir ışın boyunca profili (yarıçap 0 → 8; ışın orijinden geçer, yani yön sabittir): MSP/Energy uzakta düzleşir/düşer (softmax doygunluğu); Mahalanobis artar; ViM bu yönde artabilir ya da düşebilir; k-NN bu ışın boyunca <b>sabittir</b> (L2-normalizasyonu normu atar, skor yalnızca yöne bağlı, ≤ 2). Başlık, profilin r = 4 ve r = 8 değerlerini göreli 10⁻⁹ toleransla karşılaştırır. Kesikli: τ.</div>
+        </div>
+      </div>
+      <div class="card"><h3>Beş skor, aynı veri, aynı eşik kuralı</h3><table class="tbl" id="t2table"></table>
+        <div class="note" id="t2note"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 3 ============================ -->
+<section class="panel" id="t3">
+  <div class="explain"><b class="tag">Ne görüyorum?</b> <b>Anlatım Bölüm 7–8 (eşik, kabul/ret oranları, sıralama metrikleri).</b>
+    Bilinen ve bilinmeyen skor histogramları; eşik τ (varsayılan: bilinen kalibrasyon skorlarının %95 'higher' yüzdeliği — numpy <code>np.quantile(..., method="higher")</code>, sıralı dizide indeks ⌈0.95·(n−1)⌉). Ret kuralı: skor &gt; τ (kesin), eşitlik kabul. Sıralama metrikleri depodaki <code>research/geo_pub/stats.py</code> ile aynıdır: AUROC rank-sum (beraberlik ½), AP (beraberlikler tek adım), FPR@95%TPR (bilinmeyenlerin ⌈0.95·m − 1e-9⌉'u yakalanan en gevşek eşikte bilinenlerin <b>≥</b> oranı — işletim noktasındaki &gt; kuralından farklı!), OSCR (kabul edilen <i>ve doğru sınıflanan</i> bilinenler / tüm bilinenler, bilinmeyen yanlış kabul oranına karşı, yamuk alanı).
+    <ul><li>Kaynak "Sekme 2" seçilirse, 2. sekmedeki seçili skorun kalibrasyon/test-bilinen/bilinmeyen skorları kullanılır; "sentetik" seçilirse iki Gauss (ayrım ve örtüşme kaydırıcıları).</li></ul></div>
+  <div class="row">
+    <div class="card controls">
+      <h3>Veri kaynağı</h3>
+      <div class="ctl"><label>Kaynak</label><select id="m_src"><option value="tab2">Sekme 2 (seçili skor)</option><option value="synth" selected>Sentetik iki Gauss</option></select></div>
+      <div class="note" id="m_srcnote" hidden>Kaynak = Sekme 2: aşağıdaki beş sentetik veri kaydırıcısı kullanılmaz ve devre dışıdır; skorlar, n, m ve kapalı küme doğruluğu Sekme 2'den gelir.</div>
+      <div class="ctl"><label>Ayrım (bilinmeyen ortalaması − bilinen)</label><span class="val" id="v_msep"></span><input type="range" id="msep" min="0" max="4" step="0.1" value="1.5"></div>
+      <div class="ctl"><label>Örtüşme (bilinmeyen σ)</label><span class="val" id="v_msig"></span><input type="range" id="msig" min="0.3" max="3" step="0.1" value="1.2"></div>
+      <div class="ctl"><label>n bilinen (kalib. aynı n)</label><span class="val" id="v_mn"></span><input type="range" id="mn" min="20" max="500" step="10" value="160"></div>
+      <div class="ctl"><label>m bilinmeyen</label><span class="val" id="v_mm"></span><input type="range" id="mm" min="10" max="500" step="10" value="160"></div>
+      <div class="ctl"><label>Kapalı küme doğruluğu (OSCR için)</label><span class="val" id="v_macc"></span><input type="range" id="macc" min="0.25" max="1" step="0.01" value="0.9"></div>
+      <h3 style="margin-top:12px">Eşik</h3>
+      <div class="ctl"><label>τ (kaydırıcı)</label><span class="val" id="v_tau"></span><input type="range" id="tau" min="0" max="1000" step="1" value="500"></div>
+      <div class="btnrow"><button id="tau95">τ = %95 'higher' (kalibrasyon)</button></div>
+      <div class="status" id="t3status"></div>
+    </div>
+    <div class="plots">
+      <div class="canvasgrid">
+        <div><canvas id="c_hist" width="560" height="280"></canvas><div class="caption">Histogramlar: bilinen (mavi) ve bilinmeyen (turuncu) skorları; kırmızı: τ; yeşil kesikli: kalibrasyon %95 'higher' eşiği.</div></div>
+        <div><canvas id="c_roc" width="560" height="280"></canvas><div class="caption">ROC (pozitif = bilinmeyen): TPR = bilinmeyen ret oranı, FPR = bilinen ret oranı. Nokta: FPR@95%TPR; kare: seçili τ'daki işletim noktası.</div></div>
+      </div>
+      <div class="canvasgrid">
+        <div><canvas id="c_oscr" width="560" height="260"></canvas><div class="caption">OSCR eğrisi: x = bilinmeyen yanlış kabul oranı, y = doğru sınıflanan ve kabul edilen bilinen oranı (payda: tüm bilinenler). Üst sınır = kapalı küme doğruluğu.</div></div>
+        <div class="card"><h3>Sayımlar ve metrikler</h3><div class="kv" id="t3kv"></div>
+          <div class="formula">AUROC = (Σ<sub>j∈bilinmeyen</sub> R<sub>j</sub> − m(m+1)/2) / (n·m) &nbsp; (R: birleşik örneklemde orta-sıralar; beraberlik ½ sayılır)</div>
+          <div class="kv" id="t3u"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 4 ============================ -->
+<section class="panel" id="t4">
+  <div class="explain"><b class="tag">Ne görüyorum?</b> <b>Anlatım Bölüm 9 (belirsizlik: senaryo-grubu bootstrap'i).</b>
+    G senaryo grubu × 4 eşli varyant (aynı tohum: clean/cw/unauthorized/overdrive gibi). Gözlem değeri y<sub>g,v</sub> = μ + a<sub>g</sub> + ε<sub>g,v</sub>; a<sub>g</sub> ~ N(0, σ<sub>grup</sub>²) grup etkisi (ortak plan/bağlantı), ε ~ N(0, σ<sub>gürültü</sub>²). Metrik = ortalama. İki yeniden örnekleme kıyaslanır: i.i.d. (4G satır tek tek, yanlış: eşli varyantları bağımsız sayar) ve <b>grup</b> (G grubu bütün olarak, depodaki <code>stats.group_resamples</code>: ilk örnek kimlik = nokta kestirimi, sonra <code>rng.integers(0, G, G)</code> ile gruplar). B = 2000, %95 yüzdelik aralığı (numpy doğrusal yüzdelik, kimlik örneği hariç).
+    <ul><li><b>Ders:</b> grup etkisi büyüdükçe i.i.d. aralık gerçekçi olmayan biçimde dar kalır; grup aralığı genişler. Depoda kestirimler yeniden oturtulmaz: modeller ve eşikler sabit, yalnızca test gruplarının çekilişi örneklenir.</li></ul></div>
+  <div class="row">
+    <div class="card controls">
+      <h3>Veri</h3>
+      <div class="ctl"><label>G grup sayısı</label><span class="val" id="v_G"></span><input type="range" id="G" min="5" max="60" step="1" value="20"></div>
+      <div class="ctl"><label>Grup etkisi σ<sub>grup</sub></label><span class="val" id="v_sg"></span><input type="range" id="sg" min="0" max="2" step="0.05" value="1"></div>
+      <div class="ctl"><label>Gürültü σ<sub>gürültü</sub></label><span class="val" id="v_sn"></span><input type="range" id="sn" min="0.05" max="2" step="0.05" value="0.5"></div>
+      <div class="ctl"><label>B (yeniden örnek sayısı)</label><span class="val" id="v_B">2000</span><input type="range" id="B" min="200" max="2000" step="100" value="2000"></div>
+      <h3 style="margin-top:12px">Adım adım</h3>
+      <div class="note">Küçük G için tek bir grup-yeniden-örneğinin indeks dizisini gösterir.</div>
+      <div class="btnrow"><button id="stepPrev">◀</button><button id="stepNext">▶ sonraki örnek</button></div>
+      <pre id="stepbox" style="max-height:220px"></pre>
+      <div class="status" id="t4status"></div>
+    </div>
+    <div class="plots">
+      <div class="canvasgrid">
+        <div><canvas id="c_boot" width="560" height="300"></canvas><div class="caption">Bootstrap dağılımları (metrik: ortalama): i.i.d. (gri) ve grup (mavi). Dikey çizgiler: %2.5 ve %97.5 yüzdelikleri.</div></div>
+        <div><canvas id="c_groups" width="560" height="300"></canvas><div class="caption">Ham veri: her sütun bir grup (4 varyant nokta; mavi kısa yatay çizgi = o grubun ortalaması). Grup indeksleri sırasızdır, bu yüzden grup ortalamaları birbirine bağlanmaz. Grup etkisi, aynı grubun 4 noktasını birlikte kaydırır.</div></div>
+      </div>
+      <div class="card"><h3>Aralıklar</h3><table class="tbl" id="t4table"></table>
+      <div class="note">Not: aralıklar yüzdelik (percentile) aralıklarıdır; p-değeri yoktur; depoda bootstrap yalnızca test gruplarının çekilişini kapsar (eğitim/kalibrasyon kümesi çekilişi dahil değil).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 5 ============================ -->
+<section class="panel" id="t5">
+  <div class="explain"><b class="tag">Ne görüyorum?</b> <b>Anlatım Bölüm 7 (kalibrasyon, ECE).</b>
+    4 sınıf için sentetik logitler: doğru sınıf gerçek olasılıkla seçilir, logit vektörü "keskinlik" çarpanı ile ölçeklenir (aşırı güven &gt; 1, düşük güven &lt; 1) ve sıcaklık T'ye bölünür (yalnızca gösterim: depoda sıcaklık ölçekleme <b>kullanılmaz</b>, T = 1). ECE depodaki <code>stats.ece</code> / <code>analyze.py</code> kuralıyla: güven c = max softmax, bin indeksi clip(⌈15c⌉ − 1, 0, 14) (sağ-kapalı binler), ECE = Σ<sub>b</sub> (n<sub>b</sub>/N)·|acc<sub>b</sub> − conf<sub>b</sub>|.
+    <ul><li>Depoda ECE, bilinen test satırlarında c = 1 − MSP ile hesaplanır; aynı şeydir. Makale: "ECE, 15 bin".</li></ul></div>
+  <div class="row">
+    <div class="card controls">
+      <h3>Sentetik logitler</h3>
+      <div class="ctl"><label>N gözlem</label><span class="val" id="v_eN"></span><input type="range" id="eN" min="100" max="2000" step="100" value="600"></div>
+      <div class="ctl"><label>Hedef doğruluk (gürültü öncesi; gürültü argmax'ı değiştirebilir)</label><span class="val" id="v_eacc"></span><input type="range" id="eacc" min="0.3" max="1" step="0.01" value="0.8"></div>
+      <div class="ctl"><label>Keskinlik (aşırı/düşük güven)</label><span class="val" id="v_esharp"></span><input type="range" id="esharp" min="0.2" max="4" step="0.05" value="1.6"></div>
+      <div class="ctl"><label>Sıcaklık T</label><span class="val" id="v_eT"></span><input type="range" id="eT" min="0.25" max="4" step="0.05" value="1"></div>
+      <div class="ctl"><label>Logit gürültüsü σ</label><span class="val" id="v_enoise"></span><input type="range" id="enoise" min="0" max="2" step="0.05" value="0.8"></div>
+      <div class="status" id="t5status"></div>
+    </div>
+    <div class="plots">
+      <div class="canvasgrid">
+        <div><canvas id="c_rel" width="560" height="360"></canvas><div class="caption">Güvenilirlik diyagramı (15 eşit-genişlikli bin): çubuk = bin aralığı (lo, hi], çubuk yüksekliği = bindeki doğruluk acc<sub>b</sub>; turuncu çentik = bindeki ortalama güven conf<sub>b</sub> (x-konumu) ve doğruluk (y-konumu); köşegen = mükemmel kalibrasyon; saydamlık = bin dolgusu n<sub>b</sub>.</div></div>
+        <div><canvas id="c_conf" width="560" height="360"></canvas><div class="caption">Güven (max softmax) histogramı; doğru (yeşil) ve yanlış (kırmızı) tahminler ayrı yığılmış.</div></div>
+      </div>
+      <div class="card"><h3>Bin tablosu</h3><div class="kv" id="t5kv"></div><table class="tbl" id="t5table"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 6 ============================ -->
+<section class="panel" id="t6">
+  <div class="explain"><b class="tag">Ne görüyorum?</b> <b>Anlatım Bölüm 5 (sınıflandırıcı: SmallResNet).</b>
+    <code>src/geoml/model.py</code>'deki mimari: 5×5 tam-çözünürlüklü kök (stem, stride 1, bias yok) + BN + ReLU; dört artık (residual) blok (stride (1,2), 2, 2, 2; kanal w, 2w, 4w, 8w); her blokta 3×3 konv ×2 (bias yok) + BN ×2 ve <b>her blokta</b> 1×1 projeksiyon atlama yolu (+BN), çünkü blok 0'da stride ≠ 1, blok 1–3'te stride 2 ve c<sub>in</sub> ≠ c<sub>out</sub>; küresel ortalama ⊕ küresel maksimum havuzlama → 16w boyutlu gömme; Linear(16w, K) baş (bias var). Parametre sayımı: BatchNorm ağırlık+bias (2/kanal) parametredir; koşan istatistikler tampondur (buffer).
+    <ul><li>Makalenin konfigürasyonu w = 8, 2 kanal (spektrogram + plan maskesi), K = 4 → <b>78 132</b> parametre; 1 kanallı (plan yok) görünüm 77 932 (fark 200 = 5·5·8); w = 16 → 309 220 (makale Ek Tablo A16 "W16"). Dondurma (freeze) kayıtlarındaki <code>n_parameters</code> ile aynıdır.</li></ul></div>
+  <div class="row">
+    <div class="card controls">
+      <h3>Mimari seçimleri</h3>
+      <div class="ctl"><label>Genişlik w</label><select id="mw"><option value="8" selected>8 (makale)</option><option value="16">16</option></select></div>
+      <div class="ctl"><label>Giriş kanalı</label><select id="mch"><option value="2" selected>2 (spektrogram + plan maskesi)</option><option value="1">1 (plan yok)</option></select></div>
+      <div class="ctl"><label>Sınıf sayısı K</label><span class="val" id="v_mK"></span><input type="range" id="mK" min="2" max="8" step="1" value="4"></div>
+      <div class="kv" id="t6kv"></div>
+      <div class="formula" style="font-size:13px">N = 25·c<sub>in</sub>·w + 2w + Σ<sub>blok</sub>[9·c<sub>in</sub>c<sub>out</sub> + 2c<sub>out</sub> + 9·c<sub>out</sub>² + 2c<sub>out</sub> + c<sub>in</sub>c<sub>out</sub> + 2c<sub>out</sub>] + 16w·K + K</div>
+    </div>
+    <div class="plots">
+      <canvas id="c_model" width="800" height="440"></canvas>
+      <div class="caption">Blok diyagramı ve şekil izi (N, kanal, zaman, frekans); 2×32×512 giriş = 2 kanal × 32 havuzlanmış satır × 512 bin.</div>
+      <div class="card"><h3>Katman başına parametre</h3><table class="tbl" id="t6table"></table></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <b>Dürüstlük notu.</b>
+  <ul>
+    <li>Bu sayfadaki tüm veriler <b>simüle edilmiş oyuncak (toy) verilerdir</b>; makalenin verisi değildir. Gerçek deneyler, dondurulmuş protokolleri ve sonuçları depodadır (<code>research/geo_pub/</code>, <code>docs/results/geo_pub_1/</code>, <code>docs/results/geo_pub_2/</code>). Bu sayfa yeni bir sonuç üretmez ve hiçbir makale sayısını yeniden üretmez.</li>
+    <li>Gösterilen parametreler dondurulmuş değerleriyle verilir: 128 anlık görüntü × 512 bin, 4'lü zaman havuzlama → 32×512; eşik = kalibrasyon skorlarının %95 'higher' yüzdeliği, ret: skor &gt; τ; Mahalanobis büzülme 0.1; k-NN k = 5; ViM d = 64 (128-B gömmede); bootstrap B = 2000, tohum 20261208; ECE 15 bin; SmallResNet w = 8, 78 132 parametre; Saleh A<sub>A</sub>=2.1587, B<sub>A</sub>=1.1517, A<sub>P</sub>=4.0033, B<sub>P</sub>=9.1040; MSP/Energy'de T = 1 (sıcaklık ölçekleme kullanılmaz).</li>
+    <li>Sekme 1'in zinciri bilinçli olarak basitleştirilmiştir (64 MHz, 1024 örnek/anlık görüntü, IMUX/OMUX ve desimasyon yok); sekme 2–5 oyuncak dağılımlar kullanır; sekme 6 yalnızca sayım/şekil hesabıdır. B2 üretim hattı (çift polarizasyon) bu sayfada yoktur ve çalıştırılmamıştır (NO-GO).</li>
+    <li>Programatik test için saf fonksiyonlar <code>window.GEOSIM</code> altında dışa verilmiştir (ör. <code>GEOSIM.auroc(known, unknown)</code>).</li>
+  </ul>
+</footer>
+<script>
+'use strict';
+/* =====================================================================
+   Core numerical library. Pure functions, no DOM. Exported on window.GEOSIM.
+   Arithmetic mirrors the repository:
+     research/geo_pub/stats.py   (auroc, average_precision, fpr_at_tpr, oscr,
+                                  exact_interval, ece, group_resamples, percentile_interval)
+     research/geo_pub/scores.py  (fit_knn/KnnScorer, fit_vim/VimScorer)
+     src/geoml/openset.py        (unknown_scores: msp, energy)
+     src/geoml/mahalanobis.py    (fit_mahalanobis / MahalanobisScorer.score)
+     src/geosim/payload.py       (Saleh model, table amplifiers, drive gain, OBO)
+     src/geosim/sensor.py        (Welch PSD: hann, nperseg 512, noverlap 256, density)
+     src/geoml/model.py          (SmallResNet parameter count)
+   ===================================================================== */
+const GEOSIM = (function () {
+  // ---------------- seeded PRNG (mulberry32) ----------------
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // Acklam's rational approximation of the standard normal quantile (abs. error < 1.2e-9); cheaper than Box-Muller for bulk noise.
+  const NQ_A = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  const NQ_B = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  const NQ_C = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  const NQ_D = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  function normalQuantile(p) {
+    if (p < 0.02425) { const q = Math.sqrt(-2 * Math.log(p)); return (((((NQ_C[0] * q + NQ_C[1]) * q + NQ_C[2]) * q + NQ_C[3]) * q + NQ_C[4]) * q + NQ_C[5]) / ((((NQ_D[0] * q + NQ_D[1]) * q + NQ_D[2]) * q + NQ_D[3]) * q + 1); }
+    if (p > 1 - 0.02425) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((NQ_C[0] * q + NQ_C[1]) * q + NQ_C[2]) * q + NQ_C[3]) * q + NQ_C[4]) * q + NQ_C[5]) / ((((NQ_D[0] * q + NQ_D[1]) * q + NQ_D[2]) * q + NQ_D[3]) * q + 1); }
+    const q = p - 0.5, r = q * q;
+    return (((((NQ_A[0] * r + NQ_A[1]) * r + NQ_A[2]) * r + NQ_A[3]) * r + NQ_A[4]) * r + NQ_A[5]) * q / (((((NQ_B[0] * r + NQ_B[1]) * r + NQ_B[2]) * r + NQ_B[3]) * r + NQ_B[4]) * r + 1);
+  }
+  function makeRng(seed) {
+    const u = mulberry32(seed);
+    return {
+      uniform: () => u(),
+      range: (a, b) => a + (b - a) * u(),
+      int: (n) => Math.floor(u() * n),
+      normal() { let p = u(); if (p < 1e-300) p = 1e-300; return normalQuantile(p); },   // one uniform per deviate (Acklam's inverse CDF)
+      pick: (arr) => arr[Math.floor(u() * arr.length)],
+      shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(u() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+    };
+  }
+
+  // ---------------- radix-2 FFT (in place, complex split arrays) ----------------
+  const twiddleCache = new Map();
+  function twiddles(n) {
+    if (!twiddleCache.has(n)) {
+      const c = new Float64Array(n / 2), s = new Float64Array(n / 2);
+      for (let i = 0; i < n / 2; i++) { c[i] = Math.cos(-2 * Math.PI * i / n); s[i] = Math.sin(-2 * Math.PI * i / n); }
+      twiddleCache.set(n, { c, s });
+    }
+    return twiddleCache.get(n);
+  }
+  function fft(re, im, inverse) {
+    const n = re.length;
+    if (n & (n - 1)) throw new Error('fft length must be a power of two');
+    for (let i = 1, j = 0; i < n; i++) {               // bit reversal
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+    }
+    const tw = twiddles(n), sign = inverse ? -1 : 1;
+    for (let len = 2; len <= n; len <<= 1) {
+      const step = n / len, half = len >> 1;
+      for (let i = 0; i < n; i += len) {
+        for (let k = 0; k < half; k++) {
+          const wr = tw.c[k * step], wi = sign * tw.s[k * step];
+          const a = i + k, b = a + half;
+          const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        }
+      }
+    }
+    if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+
+  // ---------------- small dense linear algebra ----------------
+  function zeros(r, c) { const m = []; for (let i = 0; i < r; i++) m.push(new Float64Array(c)); return m; }
+  function transpose(A) { const r = A.length, c = A[0].length, T = zeros(c, r); for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) T[j][i] = A[i][j]; return T; }
+  function matmul(A, B) { const r = A.length, k = B.length, c = B[0].length, C = zeros(r, c); for (let i = 0; i < r; i++) for (let p = 0; p < k; p++) { const a = A[i][p]; if (a === 0) continue; for (let j = 0; j < c; j++) C[i][j] += a * B[p][j]; } return C; }
+  function matvec(A, v) { return A.map(row => { let s = 0; for (let j = 0; j < v.length; j++) s += row[j] * v[j]; return s; }); }
+  // Cyclic Jacobi eigen-decomposition of a symmetric matrix; returns ascending eigenvalues and eigenvector columns.
+  function symEig(S) {
+    const n = S.length, A = S.map(r => Float64Array.from(r)), V = zeros(n, n);
+    for (let i = 0; i < n; i++) V[i][i] = 1;
+    for (let sweep = 0; sweep < 100; sweep++) {
+      let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j];
+      if (off < 1e-30) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+        if (Math.abs(A[p][q]) < 1e-300) continue;
+        const theta = (A[q][q] - A[p][p]) / (2 * A[p][q]);
+        const t = Math.sign(theta || 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+        const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = c * akp - s * akq; A[k][q] = s * akp + c * akq; }
+        for (let k = 0; k < n; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - s * aqk; A[q][k] = s * apk + c * aqk; }
+        for (let k = 0; k < n; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq; }
+      }
+    }
+    const idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => A[a][a] - A[b][b]);
+    return { values: idx.map(i => A[i][i]), vectors: V.map(row => idx.map(i => row[i])) };   // vectors[k][j] = component k of eigenvector j
+  }
+  // Moore-Penrose pseudo-inverse of W [K,D] through the eigen-decomposition of W^T W (no SVD here).
+  // NOT the numpy.linalg.pinv cutoff: numpy drops singular values sigma <= 1e-15 * sigma_max. The eigenvalues of W^T W are
+  // lambda = sigma^2 and carry an absolute rounding error of order eps * lambda_max, so an exactly-zero direction (rank K < D)
+  // shows up as lambda ~ 1e-16 * lambda_max, i.e. sigma ~ 1e-8 * sigma_max, which numpy's cutoff would keep. The cutoff is
+  // therefore applied to lambda: lambda <= 1e-15 * max(D, K) * lambda_max, i.e. sigma <= sqrt(1e-15 * max(D, K)) * sigma_max
+  // (4.5e-8 * sigma_max for D = 2). Both agree whenever
+  // W has no singular value between these two cutoffs (checked against numpy for D = 2, 5, 8 in the self-tests).
+  function pinv(W) {
+    const WT = transpose(W), G = matmul(WT, W), e = symEig(G), D = G.length;
+    const maxv = Math.max(...e.values.map(Math.abs)), tol = 1e-15 * Math.max(D, W.length) * maxv;
+    const Gp = zeros(D, D);
+    for (let j = 0; j < D; j++) {
+      if (Math.abs(e.values[j]) <= tol) continue;
+      for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) Gp[a][b] += e.vectors[a][j] * e.vectors[b][j] / e.values[j];
+    }
+    return matmul(Gp, WT);   // [D,K]
+  }
+  function cholesky(A) {
+    const n = A.length, L = zeros(n, n);
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+      let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k];
+      if (i === j) { if (s <= 0 || !isFinite(s)) throw new Error('matrix not positive definite'); L[i][i] = Math.sqrt(s); }
+      else L[i][j] = s / L[j][j];
+    }
+    return L;
+  }
+  function solveLower(L, b) { const n = L.length, y = new Float64Array(n); for (let i = 0; i < n; i++) { let s = b[i]; for (let k = 0; k < i; k++) s -= L[i][k] * y[k]; y[i] = s / L[i][i]; } return y; }
+
+  // ---------------- ranks and ranking metrics (stats.py) ----------------
+  function rankdata(values) {   // scipy.stats.rankdata, method="average"
+    const n = values.length, idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => values[a] - values[b]);
+    const ranks = new Float64Array(n);
+    let i = 0;
+    while (i < n) { let j = i; while (j + 1 < n && values[idx[j + 1]] === values[idx[i]]) j++; const r = (i + j) / 2 + 1; for (let k = i; k <= j; k++) ranks[idx[k]] = r; i = j + 1; }
+    return ranks;
+  }
+  function auroc(known, unknown) {
+    const n = known.length, m = unknown.length;
+    if (!n || !m) throw new Error('both populations must be nonempty');
+    const ranks = rankdata(Array.from(known).concat(Array.from(unknown)));
+    let u = 0; for (let j = n; j < n + m; j++) u += ranks[j];
+    u -= m * (m + 1) / 2;
+    return u / (n * m);
+  }
+  function averagePrecision(known, unknown) {
+    const n = known.length, m = unknown.length, N = n + m;
+    const scores = Array.from(known).concat(Array.from(unknown));
+    const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => (scores[b] - scores[a]) || (a - b));  // stable descending
+    let tp = 0, prevRecall = 0, ap = 0;
+    for (let i = 0; i < N; i++) {
+      if (order[i] >= n) tp++;
+      const last = (i === N - 1) || scores[order[i + 1]] !== scores[order[i]];
+      if (last) { const precision = tp / (i + 1), recall = tp / m; ap += (recall - prevRecall) * precision; prevRecall = recall; }
+    }
+    return ap;
+  }
+  function fprAtTpr(known, unknown, target = 0.95) {
+    const m = unknown.length, need = Math.ceil(target * m - 1e-9);
+    const desc = Array.from(unknown).sort((a, b) => b - a);
+    const threshold = desc[need - 1];
+    let c = 0; for (const k of known) if (k >= threshold) c++;
+    return c / known.length;
+  }
+  function oscr(known, unknown, knownCorrect) {
+    const n = known.length, m = unknown.length, N = n + m;
+    const scores = Array.from(known).concat(Array.from(unknown));
+    const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => (scores[a] - scores[b]) || (a - b));  // stable ascending
+    let cu = 0, cc = 0, px = 0, py = 0, area = 0;
+    const pts = [[0, 0]];
+    for (let i = 0; i < N; i++) {
+      const o = order[i];
+      if (o >= n) cu++; else if (knownCorrect[o]) cc++;
+      const last = (i === N - 1) || scores[order[i + 1]] !== scores[o];
+      if (last) { const x = cu / m, y = cc / n; area += (x - px) * (y + py) * 0.5; px = x; py = y; pts.push([x, y]); }
+    }
+    oscr.lastCurve = pts;
+    return area;
+  }
+  function rocCurve(known, unknown) {   // grouped-tie ROC points (fpr, tpr), descending threshold; for plotting only
+    const n = known.length, m = unknown.length, N = n + m;
+    const scores = Array.from(known).concat(Array.from(unknown));
+    const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => (scores[b] - scores[a]) || (a - b));
+    const pts = [[0, 0]]; let fp = 0, tp = 0;
+    for (let i = 0; i < N; i++) { if (order[i] >= n) tp++; else fp++; const last = (i === N - 1) || scores[order[i + 1]] !== scores[order[i]]; if (last) pts.push([fp / n, tp / m]); }
+    return pts;
+  }
+  function rejectionCounts(scores, threshold) { let c = 0; for (const s of scores) if (s > threshold) c++; return [c, scores.length]; }
+
+  // ---------------- threshold: numpy quantile method="higher" ----------------
+  function thresholdHigher(scores, q = 0.95) {
+    const s = Array.from(scores).sort((a, b) => a - b), n = s.length;
+    if (!n) throw new Error('empty scores');
+    const idx = Math.min(n - 1, Math.max(0, Math.ceil(q * (n - 1))));   // numpy: ceil((n-1)*q)
+    return s[idx];
+  }
+
+  // ---------------- logit scores (openset.py) ----------------
+  function msp(logitsRows, T = 1) {
+    return logitsRows.map(z => { const mx = Math.max(...z); let tot = 0; for (const v of z) tot += Math.exp((v - mx) / T); return 1 - 1 / tot; });
+  }
+  function energy(logitsRows, T = 1) {
+    return logitsRows.map(z => { const mx = Math.max(...z); let tot = 0; for (const v of z) tot += Math.exp((v - mx) / T); return -mx - T * Math.log(tot); });
+  }
+  function logsumexp(z) { const mx = Math.max(...z); let tot = 0; for (const v of z) tot += Math.exp(v - mx); return mx + Math.log(tot); }
+  function softmax(z, T = 1) { const mx = Math.max(...z); const e = z.map(v => Math.exp((v - mx) / T)); const s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
+
+  // ---------------- Mahalanobis (mahalanobis.py:147-180, 90-106) ----------------
+  function fitMahalanobis(emb, labels, K, reg = 0.1) {
+    const N = emb.length, D = emb[0].length;
+    if (!(reg > 0 && reg <= 1)) throw new Error('regularization must lie in (0, 1]');
+    const counts = new Array(K).fill(0), means = zeros(K, D);
+    for (let i = 0; i < N; i++) { counts[labels[i]]++; for (let d = 0; d < D; d++) means[labels[i]][d] += emb[i][d]; }
+    for (let c = 0; c < K; c++) { if (!counts[c]) throw new Error('every known class must have training observations'); for (let d = 0; d < D; d++) means[c][d] /= counts[c]; }
+    const cov = zeros(D, D);
+    for (let i = 0; i < N; i++) { const mu = means[labels[i]]; for (let a = 0; a < D; a++) { const ra = emb[i][a] - mu[a]; for (let b = 0; b < D; b++) cov[a][b] += ra * (emb[i][b] - mu[b]); } }
+    const denom = Math.max(N - K, 1);
+    for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) cov[a][b] /= denom;
+    let tr = 0; for (let a = 0; a < D; a++) tr += cov[a][a];
+    const variance = tr / D, floor = Math.max(variance * 1e-6, 1e-8);
+    for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) cov[a][b] *= (1 - reg);
+    for (let a = 0; a < D; a++) cov[a][a] += reg * variance + floor;
+    return { means, cholesky: cholesky(cov), covariance: cov, counts, regularization: reg, covarianceFloor: floor };
+  }
+  function mahalanobisScore(model, emb) {
+    const D = model.means[0].length;
+    return emb.map(x => {
+      let best = Infinity;
+      for (const mu of model.means) { const r = new Float64Array(D); for (let d = 0; d < D; d++) r[d] = x[d] - mu[d]; const w = solveLower(model.cholesky, r); let s = 0; for (let d = 0; d < D; d++) s += w[d] * w[d]; if (s < best) best = s; }
+      return best;
+    });
+  }
+
+  // ---------------- deep k-NN (scores.py:35-58) ----------------
+  function l2norm(rows) { return rows.map(x => { let n = 0; for (const v of x) n += v * v; n = Math.max(Math.sqrt(n), 1e-12); return x.map(v => v / n); }); }
+  function fitKnn(emb, k) {
+    if (!(Number.isInteger(k) && k >= 1 && k < emb.length)) throw new Error('k must be an integer in [1, N)');
+    return { reference: l2norm(emb), k };
+  }
+  function knnScore(model, emb, excludeSelf = false) {
+    const q = l2norm(emb), rank = model.k + (excludeSelf ? 1 : 0);
+    return q.map(x => {
+      const sq = model.reference.map(r => { let dot = 0; for (let d = 0; d < x.length; d++) dot += x[d] * r[d]; return Math.max(2 - 2 * dot, 0); });
+      sq.sort((a, b) => a - b);
+      return Math.sqrt(sq[rank - 1]);
+    });
+  }
+
+  // ---------------- ViM (scores.py:61-91) ----------------
+  function fitVim(emb, logits, W, b, dim) {
+    const N = emb.length, D = emb[0].length;
+    if (!(Number.isInteger(dim) && dim >= 1 && dim < D)) throw new Error('principal_dim must be an integer in [1, D)');
+    const Wp = pinv(W), origin = matvec(Wp, b).map(v => -v);
+    const centered = emb.map(x => x.map((v, d) => v - origin[d]));
+    const C = zeros(D, D);
+    for (const x of centered) for (let a = 0; a < D; a++) for (let bb = 0; bb < D; bb++) C[a][bb] += x[a] * x[bb] / N;
+    const e = symEig(C);                                   // ascending
+    const keep = D - dim;                                  // the D-dim smallest eigenvalues span the residual (null) space
+    const nullSpace = zeros(D, keep);
+    for (let j = 0; j < keep; j++) for (let a = 0; a < D; a++) nullSpace[a][j] = e.vectors[a][j];
+    const residual = centered.map(x => { let s = 0; for (let j = 0; j < keep; j++) { let p = 0; for (let a = 0; a < D; a++) p += x[a] * nullSpace[a][j]; s += p * p; } return Math.sqrt(s); });
+    const total = residual.reduce((a, c) => a + c, 0);
+    if (!(total > 0) || !isFinite(total)) throw new Error('no residual energy outside the principal subspace');
+    const maxSum = logits.reduce((a, z) => a + Math.max(...z), 0);
+    return { origin, nullSpace, alpha: maxSum / total, eigenvalues: e.values };
+  }
+  function vimScore(model, emb, logits) {
+    const D = model.origin.length, keep = model.nullSpace[0].length;
+    return emb.map((x, i) => { let s = 0; for (let j = 0; j < keep; j++) { let p = 0; for (let a = 0; a < D; a++) p += (x[a] - model.origin[a]) * model.nullSpace[a][j]; s += p * p; } return model.alpha * Math.sqrt(s) - logsumexp(logits[i]); });
+  }
+
+  // ---------------- ECE (stats.py:72-81) ----------------
+  function ece(probRows, labels, bins = 15) {
+    const N = probRows.length, idx = new Int32Array(N), conf = new Float64Array(N), correct = new Uint8Array(N);
+    for (let i = 0; i < N; i++) {
+      let mx = -Infinity, arg = -1; probRows[i].forEach((p, k) => { if (p > mx) { mx = p; arg = k; } });
+      conf[i] = mx; correct[i] = arg === labels[i] ? 1 : 0;
+      idx[i] = Math.min(bins - 1, Math.max(0, Math.ceil(mx * bins) - 1));
+    }
+    let total = 0; const table = [];
+    for (let b = 0; b < bins; b++) {
+      let n = 0, sc = 0, sa = 0; for (let i = 0; i < N; i++) if (idx[i] === b) { n++; sc += conf[i]; sa += correct[i]; }
+      const row = { bin: b, lo: b / bins, hi: (b + 1) / bins, n, acc: n ? sa / n : null, conf: n ? sc / n : null };
+      if (n) { row.contrib = (n / N) * Math.abs(row.acc - row.conf); total += row.contrib; } else row.contrib = 0;
+      table.push(row);
+    }
+    ece.lastTable = table;
+    return total;
+  }
+
+  // ---------------- group bootstrap (stats.py:84-108) ----------------
+  function groupResample(groups, nBoot, seedFn) {
+    const rand = typeof seedFn === 'function' ? seedFn : mulberry32(seedFn >>> 0);
+    const ids = Array.from(new Set(groups)).sort((a, b) => a - b);
+    const pos = new Map(ids.map((g, i) => [g, i]));
+    const members = ids.map(() => []);
+    groups.forEach((g, row) => members[pos.get(g)].push(row));
+    const out = [Array.from({ length: groups.length }, (_, i) => i)];   // identity first = point estimate
+    const G = ids.length;
+    for (let r = 0; r < nBoot; r++) { const rows = []; for (let j = 0; j < G; j++) { const pick = Math.floor(rand() * G); for (const m of members[pick]) rows.push(m); } out.push(rows); }
+    return out;
+  }
+  function percentile(sorted, p) {   // numpy default "linear"
+    const n = sorted.length, h = (n - 1) * p / 100, lo = Math.floor(h), hi = Math.ceil(h);
+    return sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo]);
+  }
+  function percentileInterval(values, level = 0.95) {
+    const v = Array.from(values).filter(Number.isFinite).sort((a, b) => a - b);
+    if (!v.length) return [null, null];
+    const a = 100 * (1 - level) / 2;
+    return [percentile(v, a), percentile(v, 100 - a)];
+  }
+
+  // ---------------- Clopper-Pearson via regularized incomplete beta ----------------
+  function lgamma(x) {   // Lanczos approximation (g=7, n=9)
+    const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+    x -= 1; let a = c[0]; const t = x + 7.5;
+    for (let i = 1; i < 9; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function betacf(a, b, x) {   // continued fraction for the incomplete beta (Numerical Recipes, modified Lentz)
+    const MAXIT = 300, EPS = 1e-16, FPMIN = 1e-300;
+    const qab = a + b, qap = a + 1, qam = a - 1;
+    let c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < FPMIN) d = FPMIN; d = 1 / d; let h = d;
+    for (let m = 1; m <= MAXIT; m++) {
+      const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d;
+      const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break;
+    }
+    return h;
+  }
+  function betainc(a, b, x) {   // regularized incomplete beta I_x(a, b)
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return (x < (a + 1) / (a + b + 2)) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function betaQuantile(p, a, b) {   // inverse CDF by bisection on [0,1]
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 200; i++) { const mid = 0.5 * (lo + hi); if (betainc(a, b, mid) < p) lo = mid; else hi = mid; if (hi - lo < 1e-16) break; }
+    return 0.5 * (lo + hi);
+  }
+  function clopperPearson(k, n, level = 0.95) {
+    if (n < 1 || k < 0 || k > n) throw new Error('need 0 <= k <= n and n >= 1');
+    const a = (1 - level) / 2;
+    const low = k === 0 ? 0 : betaQuantile(a, k, n - k + 1);
+    const high = k === n ? 1 : betaQuantile(1 - a, k + 1, n - k);
+    return [low, high];
+  }
+
+  // ---------------- amplifiers (payload.py) ----------------
+  const SALEH = { alphaA: 2.1587, betaA: 1.1517, alphaP: 4.0033, betaP: 9.1040 };   // payload.py:79, exactly
+  function saleh(r, coef = SALEH) {
+    const r2 = r * r;
+    return { amplitude: coef.alphaA * r / (1 + coef.betaA * r2), phase: coef.alphaP * r2 / (1 + coef.betaP * r2) };   // phase in radians
+  }
+  function interp(x, xs, ys) {   // numpy.interp (clamped at the ends)
+    if (x <= xs[0]) return ys[0]; if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    let lo = 0, hi = xs.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+    const t = (x - xs[lo]) / (xs[hi] - xs[lo]); return ys[lo] + t * (ys[hi] - ys[lo]);
+  }
+  // _table_amp normalization (payload.py:115-130): 0 dB = saturation, gain = pout - pin, AM/PM relative to the lowest drive,
+  // constant small-signal gain below the drawn range (anchor -300 dB), linear continuation of the last 2 dB trend for 12 dB above.
+  function tableAmplifier(name, raw) {
+    const pinRaw = raw.input_power_db, poutRaw = raw.output_power_db, phRaw = raw.phase_deg;
+    const pmax = Math.max(...poutRaw), imax = poutRaw.indexOf(pmax);
+    const pout = poutRaw.map(v => v - pmax), pin = pinRaw.map(v => v - pinRaw[imax]);
+    const gain = pout.map((v, i) => v - pin[i]), ph = phRaw.map(v => v - phRaw[0]);
+    const n = Math.round(2 / (pin[1] - pin[0])), L = pin.length;
+    const hi = pin[L - 1] + 12, gainHi = gain[L - 1] + (gain[L - 1] - gain[L - 1 - n]) / 2 * 12, phHi = ph[L - 1] + (ph[L - 1] - ph[L - 1 - n]) / 2 * 12;
+    const pinX = [-300].concat(pin, [hi]), gainX = [gain[0]].concat(gain, [gainHi]), phX = [0].concat(ph, [phHi]).map(v => v * Math.PI / 180);
+    return {
+      name, rSat: 1, aMax: 1, smallSignalGain: Math.pow(10, gain[0] / 20), table: { pin: pinX, gain: gainX, phase: phX },
+      apply(re, im) {            // y = x * 10^(G(p)/20) * exp(j Phi(p)), p = 10 log10(max(|x|^2, 1e-30))
+        for (let i = 0; i < re.length; i++) {
+          const p = 10 * Math.log10(Math.max(re[i] * re[i] + im[i] * im[i], 1e-30));
+          const g = Math.pow(10, interp(p, pinX, gainX) / 20), f = interp(p, pinX, phX);
+          const c = Math.cos(f) * g, s = Math.sin(f) * g, xr = re[i], xi = im[i];
+          re[i] = xr * c - xi * s; im[i] = xr * s + xi * c;
+        }
+      },
+      amam(r) { const p = 10 * Math.log10(Math.max(r * r, 1e-30)); return { amplitude: r * Math.pow(10, interp(p, pinX, gainX) / 20), phase: interp(p, pinX, phX) }; }
+    };
+  }
+  function salehAmplifier() {
+    const rSat = 1 / Math.sqrt(SALEH.betaA);
+    return {
+      name: 'saleh', rSat, aMax: SALEH.alphaA * rSat / (1 + SALEH.betaA * rSat * rSat), smallSignalGain: SALEH.alphaA, table: null,
+      apply(re, im) { for (let i = 0; i < re.length; i++) { const r2 = re[i] * re[i] + im[i] * im[i]; const g = SALEH.alphaA / (1 + SALEH.betaA * r2), f = SALEH.alphaP * r2 / (1 + SALEH.betaP * r2); const c = Math.cos(f) * g, s = Math.sin(f) * g, xr = re[i], xi = im[i]; re[i] = xr * c - xi * s; im[i] = xr * s + xi * c; } },
+      amam(r) { return saleh(r); }
+    };
+  }
+  function linearAmplifier(base) {   // Amplifier.linear: y = small_signal_gain * x
+    return { name: 'linear(' + base.name + ')', rSat: base.rSat, aMax: base.aMax, smallSignalGain: base.smallSignalGain, table: null,
+      apply(re, im) { const g = base.smallSignalGain; for (let i = 0; i < re.length; i++) { re[i] *= g; im[i] *= g; } },
+      amam(r) { return { amplitude: base.smallSignalGain * r, phase: 0 }; } };
+  }
+  function driveGain(amp, nominalPower, iboDb) { return Math.sqrt(amp.rSat * amp.rSat * Math.pow(10, -iboDb / 10) / nominalPower); }   // payload.py:104-109
+  function oboDb(amp, meanPowerOut) { return 10 * Math.log10(amp.aMax * amp.aMax / meanPowerOut); }                                      // payload.py:111-112
+
+  // ---------------- Welch PSD (sensor.py:29-33 semantics) ----------------
+  const welchCache = new Map();
+  function welchPsd(iq, nfft = 512, overlap = nfft / 2, fs = 1) {
+    const re = iq.re, im = iq.im, N = re.length, step = nfft - overlap;
+    if (N < nfft) throw new Error('signal shorter than nfft');
+    let W = welchCache.get(nfft);
+    if (!W) { const w = new Float64Array(nfft); let wsum2 = 0; for (let n = 0; n < nfft; n++) { w[n] = 0.5 - 0.5 * Math.cos(2 * Math.PI * n / nfft); wsum2 += w[n] * w[n]; } W = { w, wsum2, br: new Float64Array(nfft), bi: new Float64Array(nfft) }; welchCache.set(nfft, W); }   // periodic Hann, as scipy get_window('hann')
+    const w = W.w, wsum2 = W.wsum2, br = W.br, bi = W.bi, acc = new Float64Array(nfft);
+    let nseg = 0;
+    for (let s = 0; s + nfft <= N; s += step) {
+      for (let n = 0; n < nfft; n++) { br[n] = re[s + n] * w[n]; bi[n] = im[s + n] * w[n]; }
+      fft(br, bi, false);
+      for (let k = 0; k < nfft; k++) acc[k] += br[k] * br[k] + bi[k] * bi[k];
+      nseg++;
+    }
+    const out = new Float64Array(nfft), scale = 1 / (fs * wsum2 * nseg), half = nfft / 2;
+    for (let k = 0; k < nfft; k++) out[(k + half) % nfft] = acc[k] * scale;   // fftshift
+    welchPsd.lastSegments = nseg;
+    return out;
+  }
+
+  // ---------------- SmallResNet parameter count (model.py) ----------------
+  function smallResNetBreakdown(width, inCh, nClasses) {
+    const w = width, conv = (ci, co, k) => ci * co * k * k, bn = (c) => 2 * c;
+    const rows = [];
+    rows.push({ name: 'stem', detail: `kök: Conv2d(${inCh}, ${w}, 5×5, adım 1, dolgu 2, bias'sız) + BN(${w}) + ReLU`, conv: conv(inCh, w, 5), bn: bn(w), skip: 0 });
+    const stages = [[w, w, '(1, 2)'], [w, 2 * w, '2'], [2 * w, 4 * w, '2'], [4 * w, 8 * w, '2']];
+    stages.forEach(([ci, co, st], i) => rows.push({ name: `stages.${i}`, detail: `artık blok (${ci} → ${co}, adım ${st}): 3×3 konv, BN, 3×3 konv, BN; 1×1 izdüşüm atlama yolu (projection skip) + BN`, conv: conv(ci, co, 3) + conv(co, co, 3), bn: bn(co) * 2, skip: conv(ci, co, 1) + bn(co) }));
+    rows.push({ name: 'head', detail: `doğrusal baş: Linear(${16 * w}, ${nClasses}), bias'lı`, conv: 16 * w * nClasses, bn: nClasses, skip: 0 });
+    rows.forEach(r => r.total = r.conv + r.bn + r.skip);
+    return { rows, total: rows.reduce((a, r) => a + r.total, 0), embeddingDim: 16 * w };
+  }
+  function smallResNetParams(width, inCh, nClasses) { return smallResNetBreakdown(width, inCh, nClasses).total; }
+
+  return { mulberry32, makeRng, normalQuantile, fft, symEig, pinv, cholesky, solveLower, matmul, transpose, matvec, rankdata,
+    auroc, averagePrecision, fprAtTpr, oscr, rocCurve, rejectionCounts, thresholdHigher, msp, energy, logsumexp, softmax,
+    fitMahalanobis, mahalanobisScore, fitKnn, knnScore, fitVim, vimScore, ece, groupResample, percentileInterval, percentile,
+    clopperPearson, betainc, betaQuantile, lgamma, saleh, SALEH, salehAmplifier, tableAmplifier, linearAmplifier, driveGain, oboDb, interp,
+    welchPsd, smallResNetParams, smallResNetBreakdown };
+})();
+window.GEOSIM = GEOSIM;
+</script>
+<script>
+'use strict';
+/* ---------------- shared UI helpers: sliders, canvas plotting, colour maps, tabs ---------------- */
+const UI = (function () {
+  const $ = (id) => document.getElementById(id);
+  function bindSlider(id, fmt, onChange) {
+    const el = $(id), val = $('v_' + id);
+    const show = () => { if (val && fmt) val.textContent = fmt(parseFloat(el.value)); };
+    el.addEventListener('input', () => { show(); if (onChange) onChange(); });
+    show();
+    return el;
+  }
+  // ---- number display convention (display only; no computation uses these strings) ----
+  // decimal point; a value that rounds to zero is shown without a sign (no '-0.000'); integers with five or more digits are
+  // grouped by three with a narrow no-break space U+202F (78 132), shorter integers are not grouped (1264); percentages are
+  // written with the sign first (%95.6).
+  const NNBSP = ' ';
+  function fx(x, d) { const s = Number(x).toFixed(d); return /^-0(\.0*)?$/.test(s) ? s.slice(1) : s; }
+  function groupDigits(digits) { return digits.length >= 5 ? digits.replace(/\B(?=(\d{3})+$)/g, NNBSP) : digits; }
+  function fmtNum(x, d) { const s = fx(x, d), neg = s[0] === '-', body = neg ? s.slice(1) : s, dot = body.indexOf('.'); return (neg ? '-' : '') + (dot < 0 ? groupDigits(body) : groupDigits(body.slice(0, dot)) + body.slice(dot)); }
+  function fmtInt(n) { return fmtNum(Math.round(n), 0); }
+  function pct(p, d) { return '%' + fx(p, d); }                 // p is already in percent
+  const f = {
+    fix: (d) => (x) => fx(x, d), int: (x) => fmtInt(x),
+    db: (x) => fx(x, 1) + ' dB', mhz: (x) => fx(x, 1) + ' MHz', s: (x) => fx(x, 3) + ' s', pct: (x) => pct(100 * x, 1)
+  };
+  // simple axes-based plot on a canvas; data in user units
+  function plot(canvas, opt) {
+    const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+    const m = Object.assign({ l: 52, r: 14, t: opt.title ? 26 : 10, b: 36 }, opt.margin || {});
+    ctx.save();                                                    // no text/line state leaks between renders
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const [x0, x1] = opt.xlim, [y0, y1] = opt.ylim;
+    const px = (x) => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r), py = (y) => H - m.b - (y - y0) / (y1 - y0) * (H - m.t - m.b);
+    ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, W - m.l - m.r, H - m.t - m.b); ctx.clip();
+    (opt.shade || []).forEach(s => { ctx.fillStyle = s.color; ctx.fillRect(px(s.x0), m.t, Math.max(1, px(s.x1) - px(s.x0)), H - m.t - m.b); });
+    (opt.hband || []).forEach(s => { ctx.fillStyle = s.color; ctx.fillRect(m.l, py(s.y1), W - m.l - m.r, py(s.y0) - py(s.y1)); });
+    // grid
+    ctx.strokeStyle = '#e9edf2'; ctx.lineWidth = 1;
+    const xt = ticks(x0, x1, opt.xticks || 8), yt = ticks(y0, y1, opt.yticks || 6);
+    xt.forEach(x => { ctx.beginPath(); ctx.moveTo(px(x), m.t); ctx.lineTo(px(x), H - m.b); ctx.stroke(); });
+    yt.forEach(y => { ctx.beginPath(); ctx.moveTo(m.l, py(y)); ctx.lineTo(W - m.r, py(y)); ctx.stroke(); });
+    // reference lines, then the data (curves, steps, bars, scatter points)
+    (opt.vlines || []).forEach(v => { ctx.strokeStyle = v.color; ctx.setLineDash(v.dash || []); ctx.lineWidth = v.width || 1.2; ctx.beginPath(); ctx.moveTo(px(v.x), m.t); ctx.lineTo(px(v.x), H - m.b); ctx.stroke(); ctx.setLineDash([]); });
+    (opt.hlines || []).forEach(v => { ctx.strokeStyle = v.color; ctx.setLineDash(v.dash || []); ctx.lineWidth = v.width || 1.2; ctx.beginPath(); ctx.moveTo(m.l, py(v.y)); ctx.lineTo(W - m.r, py(v.y)); ctx.stroke(); ctx.setLineDash([]); });
+    (opt.series || []).forEach(s => {
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 1.4; ctx.setLineDash(s.dash || []);
+      if (s.step) { ctx.beginPath(); for (let i = 0; i < s.x.length; i++) { const X = px(s.x[i]), Y = py(s.y[i]); if (i === 0) ctx.moveTo(X, Y); else { ctx.lineTo(X, py(s.y[i - 1])); ctx.lineTo(X, Y); } } ctx.stroke(); }
+      else if (s.bars) { ctx.fillStyle = s.color; for (let i = 0; i < s.x.length; i++) { const X = px(s.x[i]), w = px(s.x[i] + s.bars) - X; ctx.fillRect(X + 0.5, py(s.y[i]), Math.max(1, w - 1), py(s.y0 !== undefined ? s.y0 : 0) - py(s.y[i])); } }
+      else if (s.points) { ctx.fillStyle = s.color; for (let i = 0; i < s.x.length; i++) { ctx.beginPath(); ctx.arc(px(s.x[i]), py(s.y[i]), s.radius || 2.5, 0, 2 * Math.PI); ctx.fill(); } }
+      else { ctx.beginPath(); let started = false; for (let i = 0; i < s.x.length; i++) { const Y = s.y[i]; if (!Number.isFinite(Y)) { started = false; continue; } const X = px(s.x[i]), yy = Math.max(m.t - 2, Math.min(H - m.b + 2, py(Y))); if (!started) { ctx.moveTo(X, yy); started = true; } else ctx.lineTo(X, yy); } ctx.stroke(); }
+      ctx.setLineDash([]);
+    });
+    // ---- labels (line labels and marker labels) ----
+    // Each label tries candidate positions next to its line or marker, in order of preference, and takes the one with the lowest
+    // score = 1000·(hard overlaps) + 10·(data under the label box) + 3·(reference lines under it) + (distance penalty of far
+    // positions); lengths in px of curve, ties go to the earlier candidate. Hard obstacles, never covered: labels placed earlier,
+    // marker symbols, the legend box and the plot frame. Data: curves, bars and scatter points. Reference lines: the other
+    // vertical/horizontal lines and series flagged ref (e.g. the ROC chance diagonal). A label that touches nothing is drawn on
+    // a semi-opaque white box (which then covers only grid lines); a label that has to touch something (no free position near
+    // its line or marker) is drawn with a white halo and no box, so the lines stay visible around the glyphs. Labels are drawn
+    // after all data; marker symbols are drawn last, on top of every label.
+    ctx.font = '11px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const segs = [], blocks = [];                            // segs: [x1, y1, x2, y2, owner, ref]; blocks: [l, t, r, b, cost per px²]
+    (opt.vlines || []).forEach((v, i) => segs.push([px(v.x), m.t, px(v.x), H - m.b, 'v' + i, true]));
+    (opt.hlines || []).forEach((v, i) => segs.push([m.l, py(v.y), W - m.r, py(v.y), 'h' + i, true]));
+    (opt.series || []).forEach(s => {                        // the same geometry as drawn above (owner null: a series)
+      const ref = !!s.ref;
+      if (s.step) { for (let i = 1; i < s.x.length; i++) { const Xa = px(s.x[i - 1]), X = px(s.x[i]), Ya = py(s.y[i - 1]); segs.push([Xa, Ya, X, Ya, null, ref], [X, Ya, X, py(s.y[i]), null, ref]); } }
+      else if (s.bars) { for (let i = 0; i < s.x.length; i++) { const X = px(s.x[i]), w = px(s.x[i] + s.bars) - X, ya = py(s.y[i]), yb = py(s.y0 !== undefined ? s.y0 : 0); blocks.push([X + 0.5, Math.min(ya, yb), X + 0.5 + Math.max(1, w - 1), Math.max(ya, yb), 1 / 13]); } }
+      else if (s.points) { const r = (s.radius || 2.5) + 1; for (let i = 0; i < s.x.length; i++) { const X = px(s.x[i]), Y = py(s.y[i]); blocks.push([X - r, Y - r, X + r, Y + r, 6 / (4 * r * r)]); } }
+      else { let last = null; for (let i = 0; i < s.x.length; i++) { const Y = s.y[i]; if (!Number.isFinite(Y)) { last = null; continue; } const p = [px(s.x[i]), Math.max(m.t - 2, Math.min(H - m.b + 2, py(Y)))]; if (last) segs.push([last[0], last[1], p[0], p[1], null, ref]); last = p; } }
+    });
+    // shaded x bands (e.g. the plan-mask core) are weak obstacles: a label prefers not to fade them under its box
+    (opt.shade || []).forEach(s => blocks.push([px(s.x0), m.t, px(s.x0) + Math.max(1, px(s.x1) - px(s.x0)), H - m.b, 1 / 40]));
+    const mk = (opt.markers || []).map(k => ({ k, X: px(k.x), Y: py(k.y), r: k.square ? 5 : (k.r || 5) }));
+    let legendBox = null;                                    // the legend drawn at the end (same geometry), plus 2 px
+    if (opt.legend) { const total = opt.legend.reduce((a, e) => a + ctx.measureText(e.label).width + 30, 0) - 12, bx = W - m.r - 8 - total - 6; legendBox = [bx - 2, m.t + 1, bx + total + 12, m.t + 21]; }
+    const overlap = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    function segIn(s, b) {                                   // length of segment s inside box b (Liang-Barsky clip)
+      const x1 = s[0], y1 = s[1], dx = s[2] - x1, dy = s[3] - y1;
+      if (Math.max(x1, s[2]) < b[0] || Math.min(x1, s[2]) > b[2] || Math.max(y1, s[3]) < b[1] || Math.min(y1, s[3]) > b[3]) return 0;
+      const P = [-dx, dx, -dy, dy], Q = [x1 - b[0], b[2] - x1, y1 - b[1], b[3] - y1]; let t0 = 0, t1 = 1;
+      for (let i = 0; i < 4; i++) { const p = P[i], q = Q[i]; if (p === 0) { if (q < 0) return 0; } else { const t = q / p; if (p < 0) { if (t > t1) return 0; if (t > t0) t0 = t; } else { if (t < t0) return 0; if (t < t1) t1 = t; } } }
+      return (t1 - t0) * Math.hypot(dx, dy);
+    }
+    const placed = [], labels = [];                          // placed: drawn label boxes; labels: what to draw
+    function hardCost(b, self) {                             // b: drawn label box; self: the marker a marker label belongs to (may touch it)
+      let h = 0;
+      for (const p of placed) if (overlap(b, [p[0] - 4, p[1], p[2] + 4, p[3]])) h += 1;   // stacked text lines 13 px apart are allowed
+      for (const o of mk) { const g = o === self ? 0 : 3; if (overlap(b, [o.X - o.r - g, o.Y - o.r - g, o.X + o.r + g, o.Y + o.r + g])) h += 1; }
+      if (legendBox && overlap(b, [legendBox[0] - 1, legendBox[1] - 1, legendBox[2] + 1, legendBox[3] + 1])) h += 1;
+      return h;
+    }
+    function softCost(b, own) {                              // [data, reference]; own: the line a line label belongs to (not an obstacle for it)
+      let data = 0, ref = 0;
+      for (const s of segs) if (own === null || s[4] !== own) { const l = segIn(s, b); if (s[5]) ref += l; else data += l; }
+      for (const q of blocks) { const w = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), h = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if (w > 0 && h > 0) data += w * h * q[4]; }
+      return [data, ref];
+    }
+    // cands: [left, baseline y, strict, distance penalty]; a strict candidate whose box leaves the plot is skipped (a line label
+    // must not be pushed onto its own line), the others are clamped into the plot
+    function place(text, color, cands, own, self) {
+      const w = ctx.measureText(text).width; let best = null;
+      for (const [x, y0, strict, pen] of cands) {
+        let left = x, y = y0;
+        if (left < m.l + 2 || left + w > W - m.r - 2 || y - 10 < m.t + 1 || y + 3 > H - m.b - 1) {
+          if (strict) continue;
+          left = Math.max(m.l + 2, Math.min(left, W - m.r - 2 - w)); y = Math.max(m.t + 11, Math.min(H - m.b - 4, y));
+        }
+        const b = [left - 2, y - 10, left + w + 2, y + 3];   // the box drawn behind the text (a line on its edge is not covered)
+        const hard = hardCost(b, self), [data, ref] = softCost(b, own), score = 1000 * hard + 10 * data + 3 * ref + (pen || 0);
+        if (!best || score < best.score) best = { left, y, score, clear: hard === 0 && data === 0 && ref === 0 };
+        if (score === 0) break;
+      }
+      placed.push([best.left - 2, best.y - 10, best.left + w + 2, best.y + 3]);
+      labels.push({ text, color, left: best.left, y: best.y, w, boxed: best.clear });
+    }
+    // vertical-line labels: right of the line (left of it when the right side has no room, then the other side), as high as possible
+    (opt.vlines || []).forEach((v, i) => {
+      if (!v.label) return;
+      const X = px(v.x), w = ctx.measureText(v.label).width, sides = X + 3 + w <= W - m.r - 2 ? [X + 3, X - 3 - w] : [X - 3 - w, X + 3], cands = [];
+      for (let y = m.t + 11; y <= H - m.b - 4; y += 6.5) for (const x of sides) cands.push([x, y, true]);
+      cands.push([sides[0], m.t + 11, false]);
+      place(v.label, v.color, cands, 'v' + i, null);
+    });
+    // horizontal-line labels: below the line at the left end (labelRight: right end first), then at the other end, then above the
+    // line (both ends), then three positions along the line (below, above), then one text line further away
+    (opt.hlines || []).forEach((v, i) => {
+      if (!v.label) return;
+      const Y = py(v.y), w = ctx.measureText(v.label).width, xL = m.l + 4, xR = W - m.r - 4 - w, at = (f) => xL + f * (xR - xL);
+      const xs = v.labelRight ? [xR, xL, at(0.75), at(0.5), at(0.25)] : [xL, xR, at(0.25), at(0.5), at(0.75)];
+      const ys = [Y + 13, Y - 5, Y + 26, Y - 18], cands = [];
+      for (const y of ys.slice(0, 2)) for (const x of xs.slice(0, 2)) cands.push([x, y, true]);
+      for (const y of ys.slice(0, 2)) for (const x of xs.slice(2)) cands.push([x, y, true]);
+      for (const y of ys.slice(2)) for (const x of xs) cands.push([x, y, true, 40]);
+      cands.push([xs[0], ys[0], false]);
+      place(v.label, v.color, cands, 'h' + i, null);
+    });
+    // marker labels: right of the marker (left of it in the right 30 % of the plot), above it (below when asked or near the top);
+    // then the other side, then the other direction, then stepping one text line further away (penalty 10·t² for t steps: a label
+    // moves away from its marker to avoid other labels and markers, but only a little to avoid lines)
+    mk.forEach(o => {
+      const k = o.k; if (!k.label) return;
+      const w = ctx.measureText(k.label).width, dx = k.labelDx !== undefined ? k.labelDx : 7, onLeft = o.X > m.l + 0.7 * (W - m.l - m.r);
+      const sides = onLeft ? [o.X - dx - w, o.X + dx] : [o.X + dx, o.X - dx - w], dirs = k.labelBelow || o.Y - 6 < m.t + 12 ? [1, -1] : [-1, 1], cands = [];
+      for (let t = 0; t < 8; t++) for (const d of dirs) for (const x of sides) cands.push([x, (d > 0 ? o.Y + 15 : o.Y - 6) + 13 * d * t, false, 10 * t * t]);
+      place(k.label, k.color, cands, null, o);
+    });
+    labels.forEach(L => {
+      if (L.boxed) { ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(L.left - 2, L.y - 10, L.w + 4, 13); }
+      else { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeText(L.text, L.left, L.y); ctx.lineJoin = 'miter'; }
+      ctx.fillStyle = L.color; ctx.fillText(L.text, L.left, L.y);
+    });
+    mk.forEach(({ k, X, Y, r }) => { ctx.fillStyle = k.color; ctx.strokeStyle = k.color; ctx.lineWidth = 2; ctx.beginPath(); if (k.square) ctx.rect(X - 5, Y - 5, 10, 10); else ctx.arc(X, Y, r, 0, 2 * Math.PI); if (k.fill === false) ctx.stroke(); else ctx.fill(); });
+    ctx.restore();
+    // axes and tick labels
+    ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(m.l, m.t, W - m.l - m.r, H - m.t - m.b); ctx.stroke();
+    ctx.fillStyle = '#5b6678'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
+    xt.forEach(x => ctx.fillText(fmtTick(x, xt), px(x), H - m.b + 14));
+    ctx.textAlign = 'right'; yt.forEach(y => ctx.fillText(fmtTick(y, yt), m.l - 5, py(y) + 4));
+    ctx.textAlign = 'center'; ctx.fillStyle = '#1d2430'; ctx.font = '12px system-ui';
+    if (opt.xlabel) ctx.fillText(opt.xlabel, m.l + (W - m.l - m.r) / 2, H - 6);
+    if (opt.ylabel) { ctx.save(); ctx.translate(13, m.t + (H - m.t - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(opt.ylabel, 0, 0); ctx.restore(); }
+    if (opt.title) { ctx.textAlign = 'left'; fitFont(ctx, opt.title, W - m.l - 4, 600, 12); ctx.fillText(opt.title, m.l, 16); }
+    if (opt.legend) {
+      // legend in the top-right corner on a semi-opaque white box, so that plot lines do not cross the legend text
+      ctx.font = '11px system-ui'; ctx.textAlign = 'right';
+      const widths = opt.legend.map(e => ctx.measureText(e.label).width), total = widths.reduce((a, w) => a + w + 30, 0) - 12;
+      const bx = W - m.r - 8 - total - 6;
+      ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(bx, m.t + 3, total + 10, 16);
+      ctx.strokeStyle = 'rgba(154,163,178,0.6)'; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, m.t + 3.5, total + 9, 15);
+      let x = W - m.r - 8; opt.legend.slice().reverse().forEach(e => { const w = ctx.measureText(e.label).width; ctx.fillStyle = '#1d2430'; ctx.fillText(e.label, x, m.t + 14); ctx.fillStyle = e.color; ctx.fillRect(x - w - 18, m.t + 7, 12, 6); x -= w + 30; });
+    }
+    ctx.restore();
+    return { px, py, m };
+  }
+  // set the largest font (size .. 9 px) at which text fits into maxWidth
+  function fitFont(ctx, text, maxWidth, weight, size) {
+    for (let px = size; px >= 9; px -= 0.5) { ctx.font = `${weight} ${px}px system-ui`; if (ctx.measureText(text).width <= maxWidth) return px; }
+    return 9;
+  }
+  function ticks(a, b, n) {
+    const span = b - a; if (!(span > 0)) return [a];
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), norm = raw / mag;
+    const step = (norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10) * mag;
+    const out = []; for (let v = Math.ceil(a / step) * step; v <= b + 1e-9 * span; v += step) out.push(Math.abs(v) < 1e-12 ? 0 : v);
+    return out;
+  }
+  function fmtTick(v, all) { const step = all.length > 1 ? Math.abs(all[1] - all[0]) : 1; const d = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); return fx(v, Math.min(6, d)); }
+  // histogram helper: returns bin edges and counts
+  function histogram(values, lo, hi, nb) { const c = new Float64Array(nb); const w = (hi - lo) / nb; for (const v of values) { let i = Math.floor((v - lo) / w); if (i === nb) i = nb - 1; if (i >= 0 && i < nb) c[i]++; } return { counts: c, edges: Array.from({ length: nb + 1 }, (_, i) => lo + i * w), width: w }; }
+  // sequential colour map (dark blue -> teal -> yellow), 0..1
+  const STOPS = [[13, 8, 135], [84, 2, 163], [139, 10, 165], [185, 50, 137], [219, 92, 104], [244, 136, 73], [254, 188, 43], [240, 249, 33]];
+  function cmap(t) { t = Math.max(0, Math.min(1, t)); const p = t * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(p)), u = p - i; const a = STOPS[i], b = STOPS[i + 1]; return [a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1]), a[2] + u * (b[2] - a[2])]; }
+  function imageFromMatrix(canvas, rows, vmin, vmax, opt) {   // rows: array of Float64Array (same length); draws scaled with a colour bar
+    const nr = rows.length, nc = rows[0].length, off = document.createElement('canvas'); off.width = nc; off.height = nr;
+    const octx = off.getContext('2d'), img = octx.createImageData(nc, nr);
+    for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) { const t = (rows[r][c] - vmin) / (vmax - vmin), col = cmap(t), k = 4 * (r * nc + c); img.data[k] = col[0]; img.data[k + 1] = col[1]; img.data[k + 2] = col[2]; img.data[k + 3] = 255; }
+    octx.putImageData(img, 0, 0);
+    const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, m = { l: 52, r: 70, t: 10, b: 34 };
+    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(off, m.l, m.t, W - m.l - m.r, H - m.t - m.b);
+    // colour bar
+    for (let i = 0; i < 100; i++) { const col = cmap(1 - i / 99); ctx.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`; ctx.fillRect(W - m.r + 18, m.t + i * (H - m.t - m.b) / 100, 14, (H - m.t - m.b) / 100 + 1); }
+    ctx.fillStyle = '#5b6678'; ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+    ctx.fillText(fx(vmax, 0), W - m.r + 36, m.t + 10); ctx.fillText(fx(vmin, 0), W - m.r + 36, H - m.b); const cbLabel = opt.cbar || 'dB'; ctx.fillText(cbLabel, Math.min(W - m.r + 18, W - 3 - ctx.measureText(cbLabel).width), H - m.b + 14);   // kept inside the canvas
+    ctx.strokeStyle = '#9aa3b2'; ctx.strokeRect(m.l, m.t, W - m.l - m.r, H - m.t - m.b);
+    ctx.textAlign = 'center'; const xt = ticks(opt.xlim[0], opt.xlim[1], 8);
+    xt.forEach(x => { const X = m.l + (x - opt.xlim[0]) / (opt.xlim[1] - opt.xlim[0]) * (W - m.l - m.r); ctx.fillText(fmtTick(x, xt), X, H - m.b + 14); });
+    ctx.fillStyle = '#1d2430'; ctx.font = '12px system-ui'; ctx.fillText(opt.xlabel || '', m.l + (W - m.l - m.r) / 2, H - 6);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#5b6678'; ctx.font = '11px system-ui';
+    (opt.yticks || []).forEach(([frac, label]) => ctx.fillText(label, m.l - 5, m.t + frac * (H - m.t - m.b) + 4));
+    ctx.save(); ctx.translate(13, m.t + (H - m.t - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = '#1d2430'; ctx.font = '12px system-ui'; ctx.fillText(opt.ylabel || '', 0, 0); ctx.restore();
+    ctx.restore();
+    return { m };
+  }
+  function percentileLinear(valuesSorted, p) { return GEOSIM.percentile(valuesSorted, p); }
+  function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+  function table(el, header, rows) { el.innerHTML = '<thead><tr>' + header.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody>'; }
+  function kv(el, pairs) { el.innerHTML = pairs.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join(''); }
+  return { $, bindSlider, f, fx, fmtInt, fmtNum, pct, plot, fitFont, ticks, histogram, cmap, imageFromMatrix, percentileLinear, esc, table, kv };
+})();
+</script>
+<script>
+'use strict';
+/* EN 302 307-1 V1.4.1 Annex H TWTA tables, copied verbatim from src/geosim/data/dvbs2_twta.json (digitized from the PDF vector paths). */
+const DVBS2_NL_RAW = {
+  input_power_db: [-20.0,-19.5,-19.0,-18.5,-18.0,-17.5,-17.0,-16.5,-16.0,-15.5,-15.0,-14.5,-14.0,-13.5,-13.0,-12.5,-12.0,-11.5,-11.0,-10.5,-10.0,-9.5,-9.0,-8.5,-8.0,-7.5,-7.0,-6.5,-6.0,-5.5,-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5],
+  output_power_db: [-13.186,-12.651,-12.131,-11.652,-11.157,-10.67,-10.191,-9.703,-9.224,-8.753,-8.29,-7.819,-7.356,-6.894,-6.447,-6.009,-5.562,-5.132,-4.718,-4.32,-3.923,-3.557,-3.193,-2.852,-2.527,-2.21,-1.934,-1.675,-1.431,-1.195,-0.992,-0.822,-0.652,-0.518,-0.389,-0.276,-0.186,-0.129,-0.064,-0.024,0.001,-0.02,-0.04,-0.093,-0.153,-0.215,-0.293,-0.385,-0.48,-0.602,-0.731,-0.877],
+  phase_deg: [-0.08,0.08,0.25,0.49,0.77,0.9,1.22,1.63,1.91,2.4,2.85,3.26,3.91,4.43,5.16,5.85,6.67,7.48,8.45,9.42,10.54,11.6,12.78,14.03,15.41,16.79,18.21,19.76,21.3,22.8,24.5,26.17,27.87,29.65,31.32,33.15,34.89,36.68,38.46,40.21,41.99,43.9,45.81,47.65,49.54,51.49,53.44,55.36,57.25,59.14,61.06,62.85],
+};
+const DVBS2_LIN_RAW = {
+  input_power_db: [-28.0,-27.0,-26.0,-25.0,-24.0,-23.0,-22.0,-21.0,-20.0,-19.0,-18.0,-17.0,-16.0,-15.0,-14.0,-13.0,-12.0,-11.0,-10.0,-9.0,-8.0,-7.0,-6.0,-5.0,-4.0,-3.0,-2.0,-1.0,0.0,1.0,2.0,3.0,4.0,5.0],
+  output_power_db: [-23.906,-23.184,-22.384,-21.553,-20.699,-19.788,-18.869,-17.905,-16.906,-15.855,-14.789,-13.717,-12.513,-11.291,-10.043,-8.599,-7.177,-5.776,-4.466,-3.393,-2.517,-1.805,-1.236,-0.775,-0.463,-0.266,-0.11,-0.023,-0.0,-0.088,-0.044,-0.436,-1.011,-1.82],
+  phase_deg: [0.04,0.14,0.24,0.42,0.52,0.62,0.8,1.1,1.28,1.56,2.03,2.66,3.52,4.72,5.94,7.38,8.47,8.67,8.68,8.78,8.8,10.23,10.4,10.4,10.4,10.38,10.66,11.42,12.31,13.92,15.92,17.61,20.32,23.0],
+};
+</script>
+<script>
+'use strict';
+/* ============================ TAB 1: transponder chain and spectrum ============================ */
+const TAB1 = (function () {
+  const $ = UI.$, G = GEOSIM;
+  // Reduced-rate toy chain. Repository values: FS_SIM 288 MHz, N_SIM 14592, decimation 3 -> 96 MHz, 4096 kept, NFFT 512.
+  const FS = 64e6, N = 1024, B = 36e6, NFFT = 512, NSNAP = 128, DT = 10e-3, POOL = 4, CORE_DB = -3;
+  const SPS_OPTIONS = [8, 9, 10, 12, 13, 14, 16, 18, 20, 24, 28, 32, 40, 48, 64];      // integer samples/symbol >= 8 (repo rule) at 64 MHz
+  const RATES = SPS_OPTIONS.map(s => FS / s);                                          // 8 MHz ... 1 MHz
+  const MODS = ['QPSK', '8PSK', '16APSK', '32APSK'];
+  const AMPS = { saleh: G.salehAmplifier(), dvbs2_nl: G.tableAmplifier('dvbs2_nl', DVBS2_NL_RAW), dvbs2_lin: G.tableAmplifier('dvbs2_lin', DVBS2_LIN_RAW) };
+  const fbin = Array.from({ length: NFFT }, (_, k) => (k - NFFT / 2) * FS / NFFT);     // fftshifted monitor grid
+  const CONST = {};                                                                     // constellations (waveform.py, key "3/4")
+  function ring(n, r, ph0) { return Array.from({ length: n }, (_, i) => [r * Math.cos(ph0 + 2 * Math.PI * i / n), r * Math.sin(ph0 + 2 * Math.PI * i / n)]); }
+  function constellation(mod) {
+    if (CONST[mod]) return CONST[mod];
+    let pts;
+    if (mod === 'QPSK') pts = ring(4, 1, Math.PI / 4); else if (mod === '8PSK') pts = ring(8, 1, Math.PI / 4);
+    else if (mod === '16APSK') pts = ring(4, 1, Math.PI / 4).concat(ring(12, 2.85, Math.PI / 12));
+    else pts = ring(4, 1, Math.PI / 4).concat(ring(12, 2.84, Math.PI / 12), ring(16, 5.27, 0));
+    const e = Math.sqrt(pts.reduce((a, p) => a + p[0] * p[0] + p[1] * p[1], 0) / pts.length);
+    return CONST[mod] = pts.map(p => [p[0] / e, p[1] / e]);
+  }
+  function srrc(f, rs, alpha) {   // waveform.py:41-46, peak 1
+    const a = Math.abs(f), f1 = (1 - alpha) * rs / 2, f2 = (1 + alpha) * rs / 2;
+    if (a <= f1) return 1; if (a >= f2) return 0; return Math.sqrt(0.5 * (1 + Math.cos(Math.PI * (a - f1) / (alpha * rs))));
+  }
+  function rcPsd(f, c) {   // plan.py raised_cosine_psd shape: P/Rs * RC(f - f0)
+    const d = Math.abs(f - c.f0), f1 = (1 - c.alpha) * c.rs / 2, f2 = (1 + c.alpha) * c.rs / 2;
+    const rc = d <= f1 ? 1 : d >= f2 ? 0 : 0.5 * (1 + Math.cos(Math.PI * (d - f1) / (c.alpha * c.rs)));
+    return c.power / c.rs * rc;
+  }
+  // ---- toy plan: n carriers aiming at fill*B occupied+guard, placed like plan.py (guards 5 %, Dirichlet slack, power = Rs*10^(U(-2,2)/10) normalized) ----
+  function makePlan(rng, n, fill, rolloff) {
+    const target = fill * B, weights = Array.from({ length: n }, () => rng.range(0.6, 1.4)), wsum = weights.reduce((a, b) => a + b, 0);
+    const alphas = weights.map(() => rolloff === 'mix' ? rng.pick([0.20, 0.25, 0.35]) : parseFloat(rolloff));
+    let chosen = weights.map((w, i) => { const want = target * w / wsum / (1 + alphas[i] + 0.05); const fits = RATES.filter(r => r <= want); return { rs: fits.length ? fits[0] : RATES[RATES.length - 1], alpha: alphas[i] }; });
+    const occupied = () => chosen.reduce((a, c) => a + c.rs * (1 + c.alpha), 0) + chosen.slice(1).reduce((a, c, i) => a + 0.05 * Math.min(c.rs, chosen[i].rs), 0);
+    for (let guard = 0; occupied() > B && guard < 100; guard++) { const i = chosen.reduce((bi, c, idx) => c.rs > chosen[bi].rs ? idx : bi, 0); const smaller = RATES.filter(r => r < chosen[i].rs); if (!smaller.length) break; chosen[i].rs = smaller[0]; }
+    rng.shuffle(chosen);
+    const guards = chosen.slice(1).map((c, i) => 0.05 * Math.min(c.rs, chosen[i].rs));
+    const slack = Math.max(0, B - chosen.reduce((a, c) => a + c.rs * (1 + c.alpha), 0) - guards.reduce((a, b) => a + b, 0));
+    const gam = Array.from({ length: n + 1 }, () => -Math.log(Math.max(rng.uniform(), 1e-12))), gs = gam.reduce((a, b) => a + b, 0);
+    const extra = gam.map(g => g / gs * slack);
+    const carriers = []; let edge = -B / 2;
+    chosen.forEach((c, i) => { edge += extra[i] + (i ? guards[i - 1] : 0); const w = c.rs * (1 + c.alpha); carriers.push({ f0: edge + w / 2, rs: c.rs, alpha: c.alpha, mod: rng.pick(MODS), power: c.rs * Math.pow(10, rng.range(-2, 2) / 10), sps: Math.round(FS / c.rs) }); edge += w; });
+    const tot = carriers.reduce((a, c) => a + c.power, 0); carriers.forEach(c => c.power /= tot);
+    return carriers;
+  }
+  function planMask(carriers) {
+    const s = fbin.map(f => carriers.reduce((a, c) => a + rcPsd(f, c), 0)), mx = Math.max(...s);
+    return s.map(v => Math.max(10 * Math.log10(v / mx + 1e-300), -60));
+  }
+  // ---- carrier synthesis in the frequency domain (one FFT of the symbol impulse train, SRRC shaping, whole-bin shift + sub-bin modulation) ----
+  const bufRe = new Float64Array(N), bufIm = new Float64Array(N);
+  function addCarrier(accRe, accIm, c, rng, amplitude) {   // adds the carrier spectrum (unshifted FFT order) into acc
+    const pts = constellation(c.mod), sps = c.sps, d = rng.int(sps), nsym = Math.ceil(N / sps);
+    bufRe.fill(0); bufIm.fill(0);
+    for (let m = 0; m < nsym; m++) { const p = pts[rng.int(pts.length)], idx = (m * sps + d) % N; bufRe[idx] += p[0]; bufIm[idx] += p[1]; }
+    const b = c.f0 / FS * N, k0 = Math.round(b), delta = b - k0;         // sub-bin part applied as e^{2 pi j delta n / N}
+    if (delta !== 0) for (let n = 0; n < N; n++) { if (bufRe[n] === 0 && bufIm[n] === 0) continue; const ph = 2 * Math.PI * delta * n / N, cr = Math.cos(ph), ci = Math.sin(ph), xr = bufRe[n], xi = bufIm[n]; bufRe[n] = xr * cr - xi * ci; bufIm[n] = xr * ci + xi * cr; }
+    G.fft(bufRe, bufIm, false);
+    const ph0 = rng.range(0, 2 * Math.PI), cr0 = Math.cos(ph0), ci0 = Math.sin(ph0), scale = amplitude * sps;   // sps restores unit power for unit-energy symbols
+    if (!c.h) { c.h = new Float64Array(N); for (let k = 0; k < N; k++) c.h[k] = srrc(((k + N / 2) % N - N / 2) * FS / N, c.rs, c.alpha); }   // SRRC response per bin, cached
+    for (let k = 0; k < N; k++) {
+      const h = c.h[k]; if (h === 0) continue;
+      const kk = (k + k0 + N) % N, xr = bufRe[k] * h * scale, xi = bufIm[k] * h * scale;
+      accRe[kk] += xr * cr0 - xi * ci0; accIm[kk] += xr * ci0 + xi * cr0;
+    }
+  }
+  // ---- interferer waveforms (time domain), evaluated at absolute times t0 + n/FS as in interferers.py / unknowns.py ----
+  function interfererFactory(kind, p, carriers, rng) {
+    const amp = Math.sqrt(Math.pow(10, -p.ci / 10));
+    if (kind === 'cw') { let phase = 0; return { info: `CW (sürüklenen ton) f₀=${UI.fx((p.f0 / 1e6), 2)} MHz, C/I=${p.ci} dB, sürüklenme ${UI.fx((p.drift / 1e3), 0)} kHz/s`, gen(re, im, t0) { for (let n = 0; n < N; n++) { const t = t0 + n / FS; phase += 2 * Math.PI * (p.f0 + p.drift * t) / FS; re[n] += amp * Math.cos(phase); im[n] += amp * Math.sin(phase); } } }; }
+    if (kind === 'swept') {
+      const half = Math.min(p.span / 2, 0.48 * B), fc = Math.max(-0.48 * B + half, Math.min(0.48 * B - half, p.f0)), flo = fc - half, fhi = fc + half, toff = rng.range(0, p.period), tri = rng.uniform() < 0.5; let phase = 0;
+      return { info: `taramalı CW ${UI.fx((flo / 1e6), 1)}..${UI.fx((fhi / 1e6), 1)} MHz, periyot T=${UI.fx(p.period, 2)} s, ${tri ? 'üçgen' : 'testere dişi'} tarama, C/I=${p.ci} dB`, gen(re, im, t0) { for (let n = 0; n < N; n++) { const t = t0 + n / FS; let u = ((t + toff) / p.period) % 1; if (tri) u = 1 - Math.abs(2 * u - 1); const f = flo + (fhi - flo) * u; phase += 2 * Math.PI * f / FS; re[n] += amp * Math.cos(phase); im[n] += amp * Math.sin(phase); } } };
+    }
+    if (kind === 'pulsed') {   // own period slider (repository U(0.04, 0.09) s); gate per sample as unknowns.py: ((t + offset) % period) < on
+      const P = p.pperiod, off = rng.range(0, P), ph0 = rng.range(0, 2 * Math.PI);
+      let lit = 0; for (let s = 0; s < NSNAP; s++) if (((s * DT + off) % P) < p.duty) lit++;
+      return { info: `darbeli CW f₀=${UI.fx((p.f0 / 1e6), 2)} MHz, periyot T=${UI.fx(P, 3)} s, AÇIK süresi ${UI.fx(p.duty, 3)} s, aktif C/I=${p.ci} dB (sürekli görev oranı ${UI.fx((p.duty / P), 3)}); anlık görüntüler ${UI.fx((DT * 1e3), 0)} ms aralıklı olduğundan AÇIK süresi bu aralığa göre kuantalanır: ${NSNAP} görüntüden ${lit} tanesi AÇIK fazda başlıyor`,
+        gen(re, im, t0) { for (let n = 0; n < N; n++) { const t = t0 + n / FS; if (((t + off) % P) >= p.duty) continue; const ph = 2 * Math.PI * p.f0 * t + ph0; re[n] += amp * Math.cos(ph); im[n] += amp * Math.sin(ph); } } };
+    }
+    if (kind === 'bursts') {
+      const horizon = (NSNAP - 1) * DT, iv = []; let t = Math.min(rng.range(0.03, 0.08), horizon - 0.10);
+      while (t + 0.08 <= horizon - 0.01 + 1e-12) { const end = Math.min(t + rng.range(0.08, 0.16), horizon - 0.01); iv.push([t, end]); t = end + rng.range(0.12, 0.30); }
+      const ph0 = rng.range(0, 2 * Math.PI);
+      return { info: `aralıklı patlamalar f₀=${UI.fx((p.f0 / 1e6), 2)} MHz, aktif C/I=${p.ci} dB, aralıklar (s): ${iv.map(a => a.map(v => UI.fx(v, 2)).join('–')).join(', ')}`, gen(re, im, t0) { if (!iv.some(([a, b]) => t0 >= a && t0 < b)) return; for (let n = 0; n < N; n++) { const tt = t0 + n / FS, ph = 2 * Math.PI * p.f0 * tt + ph0; re[n] += amp * Math.cos(ph); im[n] += amp * Math.sin(ph); } } };
+    }
+    if (kind === 'wbn') {
+      const W = p.wbw * B, nb = fbinCount(W), scale = Math.sqrt(Math.pow(10, -p.ci / 10) * N / nb);
+      const wr = new Float64Array(N), wi = new Float64Array(N);
+      // unknowns.py draws white complex Gaussian noise in time and band-limits it with a rectangular FFT mask; drawing the in-band FFT
+      // coefficients directly (i.i.d. complex Gaussian, variance N per bin) is statistically the same and saves one FFT.
+      const inband = []; for (let k = 0; k < N; k++) { const f = ((k + N / 2) % N - N / 2) * FS / N; if (Math.abs(f) < W / 2) inband.push(k); }
+      const sq = Math.sqrt(N / 2);
+      return { info: `geniş bant gürültü, W=${UI.fx((W / 1e6), 1)} MHz (0 Hz merkezli), aktif C/I=${p.ci} dB`, gen(re, im) { wr.fill(0); wi.fill(0); for (const k of inband) { wr[k] = sq * rng.normal(); wi[k] = sq * rng.normal(); } G.fft(wr, wi, true); for (let n = 0; n < N; n++) { re[n] += scale * wr[n]; im[n] += scale * wi[n]; } } };
+    }
+    return null;
+  }
+  function fbinCount(W) { let c = 0; for (let k = 0; k < N; k++) { const f = ((k + N / 2) % N - N / 2) * FS / N; if (Math.abs(f) < W / 2) c++; } return c; }
+  function unauthorizedCarrier(carriers, psdOffsetDb, rng) {   // interferers.py:53-94 rule, toy choice: widest gap, largest fitting rate
+    const edges = carriers.map(c => [c.f0 - c.rs * (1 + c.alpha) / 2, c.f0 + c.rs * (1 + c.alpha) / 2]).sort((a, b) => a[0] - b[0]);
+    const gaps = []; let lo = -B / 2; for (const [a, b] of edges) { if (a > lo) gaps.push([lo, a]); lo = Math.max(lo, b); } if (B / 2 > lo) gaps.push([lo, B / 2]);
+    if (!gaps.length) return null;
+    const gap = gaps.reduce((g, x) => (x[1] - x[0] > g[1] - g[0] ? x : g));
+    const alpha = 0.25, fits = RATES.filter(r => r * (1 + alpha) + 2 * 0.05 * r <= gap[1] - gap[0]);
+    if (!fits.length) return null;                                                      // InfeasibleCarrierError in the repository
+    const rs = fits[0], need = rs * (1 + alpha) + 0.1 * rs, f0 = rng.range(gap[0] + need / 2, gap[1] - need / 2);
+    const meanPsd = carriers.reduce((a, c) => a + c.power, 0) / carriers.reduce((a, c) => a + c.rs, 0);
+    const power = meanPsd * rs * Math.pow(10, psdOffsetDb / 10);
+    return { f0, rs, alpha, mod: rng.pick(MODS), power, sps: Math.round(FS / rs), ci: -10 * Math.log10(power), gap };
+  }
+  // ---- full observation ----
+  function simulate(cfg, seed) {
+    const t0 = performance.now(), rng = G.makeRng(seed ^ 0x9e3779b9);
+    const carriers = makePlan(rng, cfg.ncar, cfg.fill, cfg.rolloff), mask = planMask(carriers);
+    const ampBase = cfg.amp === 'linear' ? AMPS.dvbs2_nl : AMPS[cfg.amp], amp = cfg.amp === 'linear' ? G.linearAmplifier(ampBase) : ampBase;
+    const ibo = cfg.itype === 'overdrive' ? cfg.oibo : cfg.ibo, gain = G.driveGain(amp, 1.0, ibo);
+    const n0up = 1 / (B * Math.pow(10, cfg.cnup / 10)), sUp = Math.sqrt(n0up * FS / 2);
+    let unauth = null, interf = null;
+    if (cfg.itype === 'unauth') unauth = unauthorizedCarrier(carriers, cfg.psd, rng);
+    else if (cfg.itype !== 'none' && cfg.itype !== 'overdrive') interf = interfererFactory(cfg.itype, cfg, carriers, rng);
+    const specRe = new Float64Array(N), specIm = new Float64Array(N), xr = new Float64Array(N), xi = new Float64Array(N);
+    const inPsd = new Float64Array(NFFT), outSnaps = [], ySnaps = [];
+    let pIn = 0, pOut = 0;
+    for (let s = 0; s < NSNAP; s++) {
+      specRe.fill(0); specIm.fill(0);
+      for (const c of carriers) addCarrier(specRe, specIm, c, rng, Math.sqrt(c.power));
+      if (unauth) addCarrier(specRe, specIm, unauth, rng, Math.sqrt(unauth.power));
+      G.fft(specRe, specIm, true);                                              // -> time domain uplink carriers
+      for (let n = 0; n < N; n++) { xr[n] = specRe[n]; xi[n] = specIm[n]; }
+      if (interf) interf.gen(xr, xi, s * DT);
+      for (let n = 0; n < N; n++) { xr[n] = (xr[n] + sUp * rng.normal()) * gain; xi[n] = (xi[n] + sUp * rng.normal()) * gain; }   // uplink AWGN, then fixed drive gain
+      for (let n = 0; n < N; n++) pIn += xr[n] * xr[n] + xi[n] * xi[n];
+      if (s % POOL === 0) { const pin = G.welchPsd({ re: xr, im: xi }, NFFT, NFFT / 2, FS); for (let k = 0; k < NFFT; k++) inPsd[k] += pin[k] / (NSNAP / POOL); }   // input PSD: every 4th snapshot (display only)
+      amp.apply(xr, xi);                                                        // memoryless TWTA (no IMUX/OMUX in this toy chain)
+      for (let n = 0; n < N; n++) pOut += xr[n] * xr[n] + xi[n] * xi[n];
+      ySnaps.push([Float64Array.from(xr), Float64Array.from(xi)]);
+    }
+    pIn /= NSNAP * N; pOut /= NSNAP * N;
+    const n0dn = pOut / (B * Math.pow(10, cfg.cndn / 10)), sDn = Math.sqrt(n0dn * FS / 2);
+    const outPsd = new Float64Array(NFFT);
+    for (const [yr, yi] of ySnaps) { for (let n = 0; n < N; n++) { yr[n] += sDn * rng.normal(); yi[n] += sDn * rng.normal(); } const p = G.welchPsd({ re: yr, im: yi }, NFFT, NFFT / 2, FS); outSnaps.push(p); for (let k = 0; k < NFFT; k++) outPsd[k] += p[k] / NSNAP; }
+    // time pooling of 4 adjacent snapshots in linear power (geoml.data preprocess)
+    const pooled = []; for (let r = 0; r < NSNAP / POOL; r++) { const row = new Float64Array(NFFT); for (let i = 0; i < POOL; i++) for (let k = 0; k < NFFT; k++) row[k] += outSnaps[r * POOL + i][k] / POOL; pooled.push(row.map(v => 10 * Math.log10(v + 1e-30))); }
+    const avgDb = Array.from(outPsd, v => 10 * Math.log10(v + 1e-30));
+    const core = mask.map(m => m > CORE_DB);
+    let coreSum = 0, coreN = 0; mask.forEach((m, k) => { if (m > CORE_DB) { coreSum += outPsd[k]; coreN++; } });
+    const Lplan = 10 * Math.log10(coreSum / coreN);                                      // data.py reference_level: mean linear PSD over core bins
+    const Lfree = UI.percentileLinear(avgDb.slice().sort((a, b) => a - b), 90);           // data.py observed_level_db: 90th percentile over bins
+    return { carriers, mask, core, unauth, interfInfo: interf ? interf.info : unauth ? `yetkisiz taşıyıcı f₀=${UI.fx((unauth.f0 / 1e6), 2)} MHz, R_s=${UI.fx((unauth.rs / 1e6), 2)} Mbaud, ${unauth.mod}, Δ=${cfg.psd} dB → C/I=${UI.fx(unauth.ci, 2)} dB (boşluk ${UI.fx((unauth.gap[0] / 1e6), 1)}..${UI.fx((unauth.gap[1] / 1e6), 1)} MHz)` : cfg.itype === 'overdrive' ? `aşırı sürme (overdrive): IBO ${cfg.oibo} dB, girişim yok` : cfg.itype === 'unauth' ? 'yetkisiz taşıyıcı: hiçbir boşluk en dar taşıyıcıyı almıyor (depoda InfeasibleCarrierError → varyant atlanır)' : 'temiz (clean): girişim yok',
+      amp, ibo, gain, pIn, pOut, iboActual: 10 * Math.log10(amp.rSat * amp.rSat / pIn), obo: G.oboDb(amp, pOut), n0up, n0dn, inPsd, outPsd, avgDb, pooled, Lplan, Lfree, coreN, ms: performance.now() - t0 };
+  }
+  // ---- UI ----
+  const ids = ['ncar', 'fill', 'cnup', 'cndn', 'ibo', 'ci', 'if0', 'drift', 'psd', 'oibo', 'span', 'period', 'pperiod', 'duty', 'wbw'];
+  let state = null, seed = 0, lastKey = null;
+  function cfg() {
+    const v = (id) => parseFloat($(id).value);
+    return { ncar: v('ncar'), fill: v('fill'), rolloff: $('rolloff').value, cnup: v('cnup'), cndn: v('cndn'), ibo: v('ibo'), amp: $('amp').value, itype: $('itype').value,
+      ci: v('ci'), f0: v('if0') * 1e6, drift: v('drift') * 1e3, psd: v('psd'), oibo: v('oibo'), span: v('span') * 1e6, period: v('period'), pperiod: v('pperiod'), duty: v('duty'), wbw: v('wbw'), view: $('view').value };
+  }
+  // long descriptions of the amplifier and view options (caption under the select and its tooltip; the option texts stay short)
+  const DESC = {
+    amp: { dvbs2_nl: 'EN 302 307-1 Fig. H.3 AM/AM–AM/PM tablosu; makalenin nominal TWTA\'sı.', dvbs2_lin: 'EN 302 307-1 Fig. H.2 tablosu; lineerize TWTA.',
+      saleh: 'Saleh (1981) kapalı form (A_A=2.1587, B_A=1.1517, A_P=4.0033, B_P=9.1040).', linear: 'İdeal / lineer: y = (küçük-işaret kazancı)·x, dvbs2_nl\'in küçük-işaret kazancıyla; faz dönmesi yok.' },
+    view: { plan: 'L_plan: plan maskesinin çekirdek binlerinin (M_k > −3 dB) ortalama PSD\'si; görünüm S − L_plan.', free: 'L_free: zaman-ortalamalı PSD\'nin %90 yüzdeliği; görünüm S − L_free.', abs: 'Referans yok: zaman-ortalamalı PSD, mutlak dB(güç/Hz).' } };
+  function showDescriptions() { for (const id of ['amp', 'view']) { const d = DESC[id][$(id).value]; $(id + '_desc').textContent = d; $(id).title = d; } }
+  function showControls() {
+    showDescriptions();
+    const t = $('itype').value, show = { ci: ['cw', 'swept', 'pulsed', 'bursts', 'wbn'], f0: ['cw', 'swept', 'pulsed', 'bursts'], drift: ['cw'], psd: ['unauth'], oibo: ['overdrive'], span: ['swept'], period: ['swept'], pperiod: ['pulsed'], duty: ['pulsed'], wbw: ['wbn'] };
+    for (const k in show) $('ictl_' + k).style.display = show[k].includes(t) ? '' : 'none';
+  }
+  function render() {
+    const c = cfg(), key = JSON.stringify(Object.assign({}, c, { view: null, seed }));
+    if (key !== lastKey || !state) { state = simulate(c, seed); lastKey = key; }   // a view change only redraws
+    const s = state;
+    const fM = fbin.map(f => f / 1e6), shade = [];
+    for (let k = 0; k < NFFT; k++) if (s.core[k]) { const last = shade[shade.length - 1]; if (last && Math.abs(last.x1 - fM[k]) < 1e-9) last.x1 = fM[k] + FS / NFFT / 1e6; else shade.push({ x0: fM[k], x1: fM[k] + FS / NFFT / 1e6, color: 'rgba(159,194,232,0.45)' }); }
+    const inDb = Array.from(s.inPsd, v => 10 * Math.log10(v + 1e-30)), outDb = s.avgDb;
+    const lo = Math.min(...inDb, ...outDb), hi = Math.max(...inDb, ...outDb);
+    UI.plot($('c_psd'), { xlim: [-32, 32], ylim: [Math.floor(lo / 10) * 10 - 5, Math.ceil(hi / 10) * 10 + 5], xlabel: 'Frekans (MHz)', ylabel: 'dB(güç/Hz)', title: `(a) Welch PSD — ${s.amp.name}, IBO ${UI.fx(s.ibo, 1)} dB (gerçekleşen ${UI.fx(s.iboActual, 2)} dB), OBO ${UI.fx(s.obo, 2)} dB`, shade,
+      vlines: [{ x: -18, color: '#9aa3b2', dash: [4, 3], label: '−B/2' }, { x: 18, color: '#9aa3b2', dash: [4, 3], label: '+B/2' }],
+      series: [{ x: fM, y: inDb, color: '#7d8da3', width: 1.2 }, { x: fM, y: outDb, color: '#c8572b', width: 1.4 }],
+      legend: [{ color: '#7d8da3', label: 'TWTA girişi (g·x)' }, { color: '#c8572b', label: 'çıkış + aşağı yön gürültüsü' }, { color: 'rgba(159,194,232,0.9)', label: 'plan maskesi çekirdeği' }] });
+    // (c) AM/AM, AM/PM
+    const rs = Array.from({ length: 161 }, (_, i) => i * 0.01), aa = rs.map(r => s.amp.amam(r)), rOp = Math.sqrt(s.pIn);
+    const op = s.amp.amam(rOp);
+    // AM/PM is drawn in units of 45 degrees; dvbs2_nl reaches 57.6 deg (1.28) at r = 1.6, above the former fixed top 1.2. The top
+    // is raised so that the whole phase curve and the whole AM/AM curve (hence also the operating-point marker, which lies on it)
+    // stay below the legend box (the top ~8 % of the plot area). Only the ideal / linear amplifier needs the AM/AM term: its output
+    // grows without limit (small-signal gain 2.2: A = 3.5 at r = 1.6), so its axis is [0, 4] at every IBO.
+    const phMax = Math.max(...aa.map(a => a.phase * 180 / Math.PI / 45)), amMax = Math.max(...aa.map(a => a.amplitude));
+    const yTop = Math.max(1.2, Math.ceil(phMax * 1.12 * 10) / 10, Math.ceil(amMax * 1.12 * 10) / 10);
+    UI.plot($('c_amam'), { xlim: [0, 1.6], ylim: [0, yTop], xlabel: 'giriş genliği r (r_sat = ' + UI.fx(s.amp.rSat, 4) + ')', ylabel: 'çıkış genliği A(r)  /  faz (×45°)', title: '(c) AM/AM (düz) ve AM/PM (kesikli, derece/45)',
+      vlines: [{ x: s.amp.rSat, color: '#9aa3b2', dash: [3, 3], label: 'r_sat' }, { x: rOp, color: '#1f5fa8', dash: [6, 3], label: `√E|x|² (IBO ${UI.fx(s.iboActual, 1)} dB)` }],
+      series: [{ x: rs, y: aa.map(a => a.amplitude), color: '#c8572b', width: 2 }, { x: rs, y: aa.map(a => a.phase * 180 / Math.PI / 45), color: '#2d8a4e', width: 1.6, dash: [5, 4] }, { x: rs, y: rs.map(r => s.amp.smallSignalGain * r), color: '#9aa3b2', width: 1, dash: [2, 3], ref: true }],
+      markers: [{ x: rOp, y: op.amplitude, color: '#1f5fa8', labelBelow: true, labelDx: 10, label: `A=${UI.fx(op.amplitude, 3)}, φ=${UI.fx((op.phase * 180 / Math.PI), 1)}°` }],   // label below-right: clear of the dashed operating-point line and the curve
+      legend: [{ color: '#c8572b', label: 'AM/AM' }, { color: '#2d8a4e', label: 'AM/PM (°/45)' }, { color: '#9aa3b2', label: 'küçük-işaret doğrusu' }] });
+    // (b) spectrogram in the selected view
+    const L = c.view === 'plan' ? s.Lplan : c.view === 'free' ? s.Lfree : 0;
+    let rows, vmin, vmax, cbar;
+    if (c.view === 'abs') { rows = s.pooled; vmin = Math.floor(Math.min(...outDb) / 10) * 10; vmax = Math.ceil(Math.max(...outDb) / 10) * 10; cbar = 'dB/Hz'; }
+    else { rows = s.pooled.map(r => r.map(v => Math.max(-60, Math.min(20, v - L)))); const flat = Array.prototype.concat.apply([], rows.map(r => Array.from(r))).sort((a, b) => a - b); vmin = Math.floor(UI.percentileLinear(flat, 1) / 5) * 5; vmax = Math.ceil(flat[flat.length - 1]); cbar = 'dB (göreli)'; }
+    UI.imageFromMatrix($('c_spec'), rows, vmin, vmax, { xlim: [-32, 32], xlabel: 'Frekans (MHz)', ylabel: 'havuzlanmış satır (0 → 1.27 s)', cbar, yticks: [[0.02, '0'], [0.5, '16'], [0.98, '31']] });
+    // (d) view of the time-averaged output spectrum
+    const rel = outDb.map(v => v - L), maskSeries = s.mask.map(m => m);
+    UI.plot($('c_view'), { xlim: [-32, 32], ylim: c.view === 'abs' ? [vmin - 5, vmax + 5] : [-75, 30], xlabel: 'Frekans (MHz)', ylabel: c.view === 'abs' ? 'dB(güç/Hz)' : 'dB (referansa göre)',
+      title: c.view === 'plan' ? `(d) plan-referanslı: S − L_plan, L_plan = ${UI.fx(s.Lplan, 2)} dB/Hz (çekirdek ${s.coreN} bin)` : c.view === 'free' ? `(d) plan-bağımsız: S − L_free, L_free = ${UI.fx(s.Lfree, 2)} dB/Hz (zaman-ort. PSD'nin %90 yüzdeliği)` : '(d) mutlak dB(güç/Hz)',
+      shade, hband: c.view === 'abs' ? [] : [{ y0: -60, y1: 20, color: 'rgba(0,0,0,0.04)' }],
+      hlines: c.view === 'abs' ? [] : [{ y: 0, color: '#1f5fa8', dash: [6, 4], label: 'L (referans)' }, { y: -60, color: '#9aa3b2', dash: [2, 3], label: 'kırpma −60' }, { y: 20, color: '#9aa3b2', dash: [2, 3], label: 'kırpma +20' }],
+      series: [{ x: fM, y: rel, color: '#c8572b', width: 1.4 }].concat(c.view === 'plan' ? [{ x: fM, y: maskSeries, color: '#1f5fa8', width: 1, dash: [3, 3] }] : []),
+      legend: [{ color: '#c8572b', label: 'çıkış spektrumu' }].concat(c.view === 'plan' ? [{ color: '#1f5fa8', label: 'plan maskesi M_k (dB, −60 taban)' }] : []) });
+    UI.kv($('t1kv'), [
+      ['İstenen IBO / gerçekleşen IBO', `${UI.fx(s.ibo, 2)} dB / ${UI.fx(s.iboActual, 3)} dB (E|g·x|² gürültü ve girişimi içerir)`],
+      ['Sürme kazancı g', UI.fx(s.gain, 4) + ` (r_sat ${UI.fx(s.amp.rSat, 4)}, P_nom = 1)`],
+      ['OBO', `${UI.fx(s.obo, 3)} dB (a_max ${UI.fx(s.amp.aMax, 4)}, P_out = ${s.pOut.toExponential(3)})`],
+      ['Küçük-işaret kazancı', `${UI.fx(s.amp.smallSignalGain, 4)} (${UI.fx((20 * Math.log10(s.amp.smallSignalGain)), 2)} dB)`],
+      ['N₀,up / N₀,dn', `${s.n0up.toExponential(3)} / ${s.n0dn.toExponential(3)} W/Hz (C/N ${c.cnup} / ${c.cndn} dB, B = 36 MHz)`],
+      ['L_plan / L_free', `${UI.fx(s.Lplan, 2)} / ${UI.fx(s.Lfree, 2)} dB/Hz (çekirdek bin sayısı ${s.coreN}/512)`],
+      ['Girişim', UI.esc(s.interfInfo)],
+      ['Welch', `${NSNAP} anlık görüntü × ${N} örnek @ ${FS / 1e6} MHz, nfft 512, örtüşme 256 → ${G.welchPsd.lastSegments} segment/anlık görüntü; havuz 4 → ${s.pooled.length} satır; bin ${UI.fx((FS / NFFT / 1e3), 1)} kHz`],
+      ['Hesap süresi', UI.fx(s.ms, 0) + ' ms']]);
+    const meanPsd = s.carriers.reduce((a, x) => a + x.power, 0) / s.carriers.reduce((a, x) => a + x.rs, 0);
+    UI.table($('t1plan'), ['#', 'f₀ (MHz)', 'R_s (Mbaud)', 'sps', 'α', 'mod', 'P_c', 'PSD − ortalama (dB)', 'işgal (MHz)'],
+      s.carriers.map((x, i) => [i + 1, UI.fx((x.f0 / 1e6), 3), UI.fx((x.rs / 1e6), 3), x.sps, UI.fx(x.alpha, 2), x.mod, UI.fx(x.power, 4), UI.fx((10 * Math.log10(x.power / x.rs / meanPsd)), 2), UI.fx((x.rs * (1 + x.alpha) / 1e6), 3)])
+        .concat(s.unauth ? [['U', UI.fx((s.unauth.f0 / 1e6), 3), UI.fx((s.unauth.rs / 1e6), 3), s.unauth.sps, UI.fx(s.unauth.alpha, 2), s.unauth.mod, UI.fx(s.unauth.power, 4), UI.fx(c.psd, 2), UI.fx((s.unauth.rs * 1.25 / 1e6), 3)]] : []));
+    const occ = s.carriers.reduce((a, x) => a + x.rs * (1 + x.alpha), 0);
+    // every carrier at the toy maximum symbol rate (FS / 8 = 8 MBd) and still below the target: the fill slider cannot raise the occupancy
+    const capped = s.carriers.every(x => x.rs === RATES[0]) && occ < c.fill * B;
+    $('t1status').textContent = `Plan: ${s.carriers.length} taşıyıcı; doluluk = Σ(1+α)R_s / B = ${UI.fx((occ / 1e6), 2)} / ${UI.fx((B / 1e6), 0)} MHz = %${UI.fx((100 * occ / B), 1)} (hedef %${UI.fx((100 * c.fill), 0)}); Σ P_c = ${UI.fx(s.carriers.reduce((a, x) => a + x.power, 0), 6)}.`
+      + (capped ? ` Hedefe ulaşılamıyor: bu oyuncak zincirde en yüksek sembol hızı R_s = ${UI.fx((RATES[0] / 1e6), 0)} MBd (${FS / 1e6} MHz / 8 örnek/sembol), yani bir taşıyıcı en fazla (1+α)·${UI.fx((RATES[0] / 1e6), 0)} MHz kaplar; az taşıyıcıyla doluluk kaydırıcısının etkisi görünmez.` : '');
+  }
+  function init(initialSeed) {
+    seed = initialSeed;
+    ids.forEach(id => UI.bindSlider(id, { ncar: UI.f.int, fill: UI.f.fix(2), cnup: UI.f.db, cndn: UI.f.db, ibo: UI.f.db, ci: UI.f.db, if0: UI.f.mhz, drift: (x) => UI.fx(x, 0) + ' kHz/s', psd: UI.f.db, oibo: UI.f.db, span: UI.f.mhz, period: UI.f.s, pperiod: UI.f.s, duty: UI.f.s, wbw: UI.f.fix(2) }[id], schedule));
+    ['rolloff', 'amp', 'itype', 'view'].forEach(id => $(id).addEventListener('change', () => { showControls(); schedule(); }));
+    showControls();
+  }
+  let pending = null;
+  function schedule() { if (pending) return; pending = requestAnimationFrame(() => { pending = null; render(); }); }
+  return { init, render, setSeed(s) { seed = s; lastKey = null; }, get state() { return state; } };
+})();
+</script>
+<script>
+'use strict';
+/* ============================ TAB 2: toy embedding space and the five scores ============================ */
+const TAB2 = (function () {
+  const $ = UI.$, G = GEOSIM, K = 4, N_TRAIN = 150, N_CAL = 40, N_TEST = 40, LIM = 8, GRID = 96, STEPS = 300, LR = 0.1;
+  const COLORS = ['#2b6cb0', '#2d8a4e', '#8e44ad', '#b26a00'];
+  const LABEL_COLORS = ['#2b6cb0', '#23703e', '#8e44ad', '#8a5200'];   // class colours darkened where needed for text (contrast >= 4.5:1 on white)
+  const MARGIN = { l: 40, r: 14, t: 26, b: 34 };                                   // c_emb plot margins (drawing and click mapping)
+  let seed = 0, data = null, head = null, scorers = null, unknown = [], cache = {}, applied = new Set(), version = 0;   // version: bumped on every render/reseed (tab 3 uses it to detect stale data)
+  function sample(rng, n, c, sep, spread) {   // anisotropic Gaussian cluster (shared stretch 1.4 x / 0.8 y) around a centre on a circle
+    const ang = Math.PI / 4 + c * Math.PI / 2, cx = sep * Math.cos(ang), cy = sep * Math.sin(ang), out = [];
+    for (let i = 0; i < n; i++) out.push([cx + 1.4 * spread * rng.normal(), cy + 0.8 * spread * rng.normal()]);
+    return out;
+  }
+  function build() {
+    const rng = G.makeRng(seed ^ 0x51ed270b), sep = parseFloat($('sep').value), spread = parseFloat($('spread').value);
+    const d = { train: [], ytr: [], cal: [], ycal: [], test: [], ytest: [] };
+    for (let c = 0; c < K; c++) {
+      sample(rng, N_TRAIN, c, sep, spread).forEach(p => { d.train.push(p); d.ytr.push(c); });
+      sample(rng, N_CAL, c, sep, spread).forEach(p => { d.cal.push(p); d.ycal.push(c); });
+      sample(rng, N_TEST, c, sep, spread).forEach(p => { d.test.push(p); d.ytest.push(c); });
+    }
+    data = d; head = fitHead(d.train, d.ytr); cache = {};
+  }
+  function fitHead(X, y) {   // full-batch gradient descent on softmax cross-entropy; logits z = W x + b
+    const W = [[0, 0], [0, 0], [0, 0], [0, 0]], b = [0, 0, 0, 0], N = X.length, loss = [];
+    for (let step = 0; step < STEPS; step++) {
+      const gW = [[0, 0], [0, 0], [0, 0], [0, 0]], gb = [0, 0, 0, 0]; let L = 0;
+      for (let i = 0; i < N; i++) {
+        const z = W.map((w, k) => w[0] * X[i][0] + w[1] * X[i][1] + b[k]), p = G.softmax(z);
+        L -= Math.log(Math.max(p[y[i]], 1e-300));
+        for (let k = 0; k < K; k++) { const g = (p[k] - (k === y[i] ? 1 : 0)) / N; gW[k][0] += g * X[i][0]; gW[k][1] += g * X[i][1]; gb[k] += g; }
+      }
+      loss.push(L / N);
+      for (let k = 0; k < K; k++) { W[k][0] -= LR * gW[k][0]; W[k][1] -= LR * gW[k][1]; b[k] -= LR * gb[k]; }
+    }
+    return { W, b, loss, logits: (rows) => rows.map(x => W.map((w, k) => w[0] * x[0] + w[1] * x[1] + b[k])) };
+  }
+  function fitScorers() {
+    const reg = parseFloat($('reg').value), k = parseInt($('k').value, 10), trL = head.logits(data.train);
+    scorers = { mahalanobis: G.fitMahalanobis(data.train, data.ytr, K, reg), knn: G.fitKnn(data.train, k), vim: G.fitVim(data.train, trL, head.W, head.b, 1) };
+    cache = {};
+  }
+  function scoreRows(name, rows) {
+    const T = parseFloat($('T').value);
+    if (name === 'msp') return G.msp(head.logits(rows), T);
+    if (name === 'energy') return G.energy(head.logits(rows), T);
+    if (name === 'mahalanobis') return G.mahalanobisScore(scorers.mahalanobis, rows);
+    if (name === 'knn') return G.knnScore(scorers.knn, rows);
+    return G.vimScore(scorers.vim, rows, head.logits(rows));
+  }
+  const NAMES = { msp: 'MSP', energy: 'Energy', mahalanobis: 'Mahalanobis', knn: 'k-NN', vim: 'ViM' };
+  function evaluate(name) {   // threshold from calibration, rates on test-known / unknown, AUROC, OSCR
+    const cal = scoreRows(name, data.cal), kn = scoreRows(name, data.test), un = unknown.length ? scoreRows(name, unknown) : [];
+    const tau = G.thresholdHigher(cal, 0.95), correct = head.logits(data.test).map((z, i) => z.indexOf(Math.max(...z)) === data.ytest[i]);
+    const accK = kn.filter(s => s <= tau).length, rejU = un.filter(s => s > tau).length;
+    return { name: NAMES[name], key: name, cal, known: kn, unknown: un, correct, tau, calAcc: cal.filter(s => s <= tau).length / cal.length, accK, rejU,
+      auroc: un.length ? G.auroc(kn, un) : null, oscr: un.length ? G.oscr(kn, un, correct) : null, closedAcc: correct.filter(Boolean).length / correct.length };
+  }
+  // marching squares for the threshold contour on the score grid
+  function contour(grid, tau, x0, dx) {
+    const segs = [], n = grid.length;
+    const interp = (a, b, va, vb) => a + (tau - va) / (vb - va) * (b - a);
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < n - 1; j++) {
+      const v = [grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]];      // TL, TR, BR, BL (i = y index, j = x index)
+      const x = x0 + j * dx, y = x0 + i * dx, pts = [];
+      const edge = (p, q, ax, ay, bx, by) => { if ((v[p] > tau) !== (v[q] > tau)) pts.push([interp(ax, bx, v[p], v[q]), interp(ay, by, v[p], v[q])]); };
+      edge(0, 1, x, y, x + dx, y); edge(1, 2, x + dx, y, x + dx, y + dx); edge(2, 3, x + dx, y + dx, x, y + dx); edge(3, 0, x, y + dx, x, y);
+      if (pts.length === 2) segs.push(pts); else if (pts.length === 4) { segs.push([pts[0], pts[1]]); segs.push([pts[2], pts[3]]); }
+    }
+    return segs;
+  }
+  function render() {
+    version++;
+    if (!data) build();
+    if (!scorers) fitScorers();
+    const name = $('score').value, ev = evaluate(name);
+    // heat map grid
+    const dx = 2 * LIM / (GRID - 1), pts = [];
+    for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) pts.push([-LIM + j * dx, -LIM + i * dx]);
+    const sc = scoreRows(name, pts), grid = []; for (let i = 0; i < GRID; i++) grid.push(Float64Array.from(sc.slice(i * GRID, (i + 1) * GRID)));
+    const sorted = Array.from(sc).sort((a, b) => a - b), vmin = UI.percentileLinear(sorted, 1), vmax = UI.percentileLinear(sorted, 99);
+    const cv = $('c_emb'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, m = MARGIN;
+    const px = (x) => m.l + (x + LIM) / (2 * LIM) * (W - m.l - m.r), py = (y) => H - m.b - (y + LIM) / (2 * LIM) * (H - m.t - m.b);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const off = document.createElement('canvas'); off.width = GRID; off.height = GRID; const octx = off.getContext('2d'), img = octx.createImageData(GRID, GRID);
+    for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) { const t = (grid[i][j] - vmin) / (vmax - vmin || 1), c = UI.cmap(1 - Math.max(0, Math.min(1, t))), k = 4 * ((GRID - 1 - i) * GRID + j); img.data[k] = 255 - 0.75 * (255 - c[0]); img.data[k + 1] = 255 - 0.75 * (255 - c[1]); img.data[k + 2] = 255 - 0.75 * (255 - c[2]); img.data[k + 3] = 255; }
+    octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true;
+    // node j sits at -LIM + j*dx; its cell spans +-dx/2, so the image covers [-LIM - dx/2, LIM + dx/2] (clipped to the plot area)
+    ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, W - m.l - m.r, H - m.t - m.b); ctx.clip();
+    ctx.drawImage(off, px(-LIM - dx / 2), py(LIM + dx / 2), px(LIM + dx / 2) - px(-LIM - dx / 2), py(-LIM - dx / 2) - py(LIM + dx / 2));
+    ctx.restore();
+    // contour at tau
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1.6; ctx.beginPath();
+    for (const [a, b] of contour(grid, ev.tau, -LIM, dx)) { ctx.moveTo(px(a[0]), py(a[1])); ctx.lineTo(px(b[0]), py(b[1])); }
+    ctx.stroke();
+    // points
+    data.train.forEach((p, i) => { ctx.fillStyle = COLORS[data.ytr[i]]; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(px(p[0]), py(p[1]), 1.8, 0, 2 * Math.PI); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    data.test.forEach((p, i) => { ctx.strokeStyle = COLORS[data.ytest[i]]; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(px(p[0]), py(p[1]), 3.2, 0, 2 * Math.PI); ctx.stroke(); });
+    unknown.forEach((p, i) => { const rej = ev.unknown[i] > ev.tau; ctx.strokeStyle = rej ? '#d2512f' : '#7a2e1a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px(p[0]) - 5, py(p[1]) - 5); ctx.lineTo(px(p[0]) + 5, py(p[1]) + 5); ctx.moveTo(px(p[0]) - 5, py(p[1]) + 5); ctx.lineTo(px(p[0]) + 5, py(p[1]) - 5); ctx.stroke(); if (!rej) { ctx.beginPath(); ctx.arc(px(p[0]), py(p[1]), 7, 0, 2 * Math.PI); ctx.stroke(); } });
+    // class means, drawn after all points: a dark cross with a white outline, and the class label with a white halo in the
+    // class colour, darkened for text where needed (the colour links the label to its cluster; the halo keeps it legible on top of
+    // same-coloured points)
+    scorers.mahalanobis.means.forEach((mu, c) => {
+      const X = px(mu[0]), Y = py(mu[1]), cross = () => { ctx.beginPath(); ctx.moveTo(X - 7, Y); ctx.lineTo(X + 7, Y); ctx.moveTo(X, Y - 7); ctx.lineTo(X, Y + 7); ctx.stroke(); };
+      ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; cross(); ctx.strokeStyle = '#1d2430'; ctx.lineWidth = 2.2; cross(); ctx.lineCap = 'butt';
+      ctx.font = '600 11.5px system-ui'; ctx.textAlign = 'left'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5;
+      ctx.strokeText('sınıf ' + c, X + 9, Y - 8); ctx.fillStyle = LABEL_COLORS[c]; ctx.fillText('sınıf ' + c, X + 9, Y - 8); ctx.lineJoin = 'miter';
+    });
+    ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1; ctx.strokeRect(m.l, m.t, W - m.l - m.r, H - m.t - m.b);
+    ctx.fillStyle = '#5b6678'; ctx.font = '11px system-ui'; ctx.textAlign = 'center'; [-8, -4, 0, 4, 8].forEach(v => { ctx.fillText(v, px(v), H - m.b + 14); ctx.textAlign = 'right'; ctx.fillText(v, m.l - 4, py(v) + 4); ctx.textAlign = 'center'; });
+    ctx.fillStyle = '#1d2430'; ctx.textAlign = 'left';
+    const calK = ev.cal.filter(v => v <= ev.tau).length, embTitle = `${NAMES[name]} — τ = ${UI.fx(ev.tau, 4)} (kalibrasyon kabulü ${calK}/${ev.cal.length} = ${UI.pct(100 * ev.calAcc, 1)})`;
+    UI.fitFont(ctx, embTitle, W - m.l - 6, 600, 12); ctx.fillText(embTitle, m.l, 16);
+    // axis titles (the circled-x legend is in the HTML caption)
+    ctx.fillStyle = '#1d2430'; ctx.font = '12px system-ui'; ctx.textAlign = 'center'; ctx.fillText('e₁ (gömme boyutu 1)', m.l + (W - m.l - m.r) / 2, H - 6);
+    ctx.save(); ctx.translate(12, m.t + (H - m.t - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('e₂ (gömme boyutu 2)', 0, 0); ctx.restore(); ctx.textAlign = 'left';
+    $('t2range').textContent = `Renk ölçeği: ızgara skorlarının %1–%99 yüzdelik aralığı [${UI.fx(vmin, 2)}, ${UI.fx(vmax, 2)}] (${NAMES[name]}); bu aralığın dışı uç renge kırpılır.`;
+    // loss curve
+    UI.plot($('c_loss'), { xlim: [0, STEPS], ylim: [0, Math.max(...head.loss) * 1.05], xlabel: 'GD adımı', ylabel: 'CE kaybı', title: `Doğrusal baş: son kayıp ${UI.fx(head.loss[STEPS - 1], 4)}, eğitim doğruluğu ${trainCorrect()}/${data.train.length} = ${UI.pct(100 * trainCorrect() / data.train.length, 1)}`, series: [{ x: head.loss.map((_, i) => i), y: head.loss, color: '#1f5fa8', width: 1.6 }] });
+    // radial profile from class-0 mean outward
+    const mu0 = scorers.mahalanobis.means[0], nrm = Math.hypot(mu0[0], mu0[1]) || 1, dir = [mu0[0] / nrm, mu0[1] / nrm];
+    const rs = Array.from({ length: 161 }, (_, i) => i * 0.05), prof = scoreRows(name, rs.map(r => [mu0[0] + r * dir[0], mu0[1] + r * dir[1]]));
+    const plo = Math.min(...prof, ev.tau), phi = Math.max(...prof, ev.tau);
+    UI.plot($('c_prof'), { xlim: [0, 8], ylim: [plo - 0.05 * (phi - plo || 1), phi + 0.05 * (phi - plo || 1)], xlabel: 'sınıf 0 merkezinden uzaklık (dışa doğru ışın)', ylabel: NAMES[name] + ' skoru', title: `${NAMES[name]}: uzaklaştıkça skor ${profileVerdict(name, prof[80], prof[160])}`,
+      hlines: [{ y: ev.tau, color: '#000', dash: [5, 4], label: 'τ' }], series: [{ x: rs, y: prof, color: '#c8572b', width: 2 }] });
+    // table of all five
+    const rows = Object.keys(NAMES).map(n => { const e = n === name ? ev : evaluate(n); return [NAMES[n] + (n === name ? ' ◀' : ''), UI.fx(e.tau, 4), `${e.accK}/${e.known.length} = ${UI.pct(100 * e.accK / e.known.length, 1)}`, e.unknown.length ? `${e.rejU}/${e.unknown.length} = ${UI.pct(100 * e.rejU / e.unknown.length, 1)}` : '— (bilinmeyen yok)', e.auroc === null ? '—' : UI.fx(e.auroc, 4), e.oscr === null ? '—' : UI.fx(e.oscr, 4)]; });
+    UI.table($('t2table'), ['Skor', 'τ (%95 higher, n=' + ev.cal.length + ')', 'Bilinen kabul (s ≤ τ) / test-bilinen', 'Bilinmeyen ret (s > τ) / bilinmeyen', 'AUROC (pozitif = bilinmeyen)', 'OSCR'], rows);
+    $('t2note').textContent = `Kapalı küme doğruluğu (argmax logit, test-bilinen): ${ev.correct.filter(Boolean).length}/${ev.known.length} = ${UI.pct(100 * ev.closedAcc, 1)} — OSCR'nin üst sınırı. Mahalanobis büzülme a=${$('reg').value}, kovaryans tabanı ${scorers.mahalanobis.covarianceFloor.toExponential(2)}; k-NN k=${$('k').value}; ViM d=1, α=${UI.fx(scorers.vim.alpha, 4)}, o=(${scorers.vim.origin.map(v => UI.fx(v, 3)).join(', ')}); T=${$('T').value} (yalnızca MSP/Energy). Eğitim 600, kalibrasyon 160, test-bilinen 160 nokta.`;
+    $('t2status').textContent = `Bilinmeyen nokta sayısı: ${unknown.length}.`;
+  }
+  function trainCorrect() { const L = head.logits(data.train); let c = 0; L.forEach((z, i) => { if (z.indexOf(Math.max(...z)) === data.ytr[i]) c++; }); return c; }
+  // Compare the profile at r = 4 and r = 8 with a relative tolerance: floating-point noise must not decide the verdict.
+  function profileVerdict(name, y80, y160) {
+    if (Math.abs(y160 - y80) < 1e-9 * Math.max(1, Math.abs(y80))) return name === 'knn' ? 'sabit (L2-normalizasyonu normu atar; skor yalnızca yöne bağlı, ≤ 2)' : 'sabit';
+    if (y160 > y80) return name === 'mahalanobis' ? 'artıyor (uzaklık davranışı)' : name === 'vim' ? 'artıyor (bu yönde artık terimi baskın)' : 'artıyor';
+    return name === 'msp' || name === 'energy' ? 'düşüyor (softmax doygunluğu)' : name === 'vim' ? 'düşüyor (bu yönde −logsumexp terimi baskın)' : 'düşüyor';
+  }
+  function preset(kind) {
+    const rng = G.makeRng(seed ^ 0x2545f491), sep = parseFloat($('sep').value);
+    const key = `${kind}|${seed}|${$('sep').value}|${$('spread').value}`;       // the same preset with the same inputs gives the same points
+    if (kind === 'clear') { unknown = []; applied.clear(); render(); return; }
+    if (applied.has(key)) { render(); return; }                               // idempotent: do not duplicate points
+    applied.add(key);
+    if (kind === 'clear') unknown = [];
+    else if (kind === 'far') for (let i = 0; i < 24; i++) { const a = rng.range(0, 2 * Math.PI), r = rng.range(6.5, 7.8); unknown.push([r * Math.cos(a), r * Math.sin(a)]); }
+    else if (kind === 'between') for (let i = 0; i < 24; i++) { const c = rng.int(4), a = Math.PI / 2 * c, r = rng.range(0.6, 1.0) * sep; unknown.push([r * Math.cos(a) + 0.3 * rng.normal(), r * Math.sin(a) + 0.3 * rng.normal()]); }
+    else if (kind === 'inside') { const mu = scorers.mahalanobis.means[1]; for (let i = 0; i < 24; i++) unknown.push([mu[0] + 0.5 * rng.normal(), mu[1] + 0.5 * rng.normal()]); }
+    else if (kind === 'ring') for (let i = 0; i < 48; i++) { const a = 2 * Math.PI * i / 48, r = sep + 2.5 * parseFloat($('spread').value) + 1.0; unknown.push([r * Math.cos(a), r * Math.sin(a)]); }
+    else if (kind === 'knnfar') scorers.mahalanobis.means.forEach(mu => {   // far out, but in the direction of a known class mean
+      const a0 = Math.atan2(mu[1], mu[0]); for (let i = 0; i < 6; i++) { const a = a0 + rng.range(-0.04, 0.04), r = rng.range(6.5, 7.8); unknown.push([r * Math.cos(a), r * Math.sin(a)]); } });
+    render();
+  }
+  function current() { if (!data || !scorers) { build(); fitScorers(); } return evaluate($('score').value); }
+  function init(initialSeed) {
+    seed = initialSeed;
+    UI.bindSlider('spread', UI.f.fix(2), () => { build(); scorers = null; render(); }); UI.bindSlider('sep', UI.f.fix(1), () => { build(); scorers = null; render(); });
+    UI.bindSlider('T', UI.f.fix(2), render); UI.bindSlider('reg', UI.f.fix(2), () => { fitScorers(); render(); }); UI.bindSlider('k', UI.f.int, () => { fitScorers(); render(); });
+    $('score').addEventListener('change', render);
+    document.querySelectorAll('#t2 [data-preset]').forEach(b => b.addEventListener('click', () => preset(b.dataset.preset)));
+    // click -> data coordinates: subtract the border (clientLeft/clientTop) and scale by the content box (clientWidth/clientHeight)
+    const cv = $('c_emb'); cv.addEventListener('click', (e) => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left - cv.clientLeft) * cv.width / cv.clientWidth, y = (e.clientY - r.top - cv.clientTop) * cv.height / cv.clientHeight, m = MARGIN; const ux = -LIM + (x - m.l) / (cv.width - m.l - m.r) * 2 * LIM, uy = -LIM + (cv.height - m.b - y) / (cv.height - m.t - m.b) * 2 * LIM; if (Math.abs(ux) <= LIM && Math.abs(uy) <= LIM) { unknown.push([ux, uy]); render(); } });
+  }
+  return { init, render, current, setSeed(s) { seed = s; data = null; scorers = null; unknown = []; applied.clear(); version++; }, ensure() { if (!data) build(); if (!scorers) fitScorers(); }, get version() { return version; } };
+})();
+
+/* ============================ TAB 3: threshold and metrics ============================ */
+const TAB3 = (function () {
+  const $ = UI.$, G = GEOSIM; let seed = 0, cur = null, useTau95 = true, tau95Pos = null, tab2Version = null;   // tab2Version: TAB2.version the shown 'Sekme 2' data came from   // tau95Pos: slider position that stands for the exact tau95
+  function synth() {
+    const rng = G.makeRng(seed ^ 0x3c6ef372), n = parseInt($('mn').value, 10), m = parseInt($('mm').value, 10), sep = parseFloat($('msep').value), sig = parseFloat($('msig').value), acc = parseFloat($('macc').value);
+    const cal = Array.from({ length: n }, () => rng.normal()), known = Array.from({ length: n }, () => rng.normal()), unknown = Array.from({ length: m }, () => sep + sig * rng.normal());
+    return { name: 'sentetik', cal, known, unknown, correct: known.map(() => rng.uniform() < acc) };
+  }
+  // the five synthetic-data sliders act only when synthetic data is shown: disabled and dimmed while tab-2 scores are used
+  function synthControls(on) { ['msep', 'msig', 'mn', 'mm', 'macc'].forEach(id => { $(id).disabled = !on; $(id).closest('.ctl').classList.toggle('off', !on); }); $('m_srcnote').hidden = on; }
+  function source() {
+    if ($('m_src').value === 'tab2') { const e = TAB2.current(); tab2Version = TAB2.version; if (!e.unknown.length) { synthControls(true); $('t3status').textContent = 'Sekme 2\'de bilinmeyen nokta yok; bir ön ayar seçin. Şimdilik sentetik veri gösteriliyor.'; return synth(); } synthControls(false); $('t3status').textContent = `Sekme 2'nin ${e.name} skorları: kalib. ${e.cal.length}, test-bilinen ${e.known.length}, bilinmeyen ${e.unknown.length}.`; return { name: e.name, cal: e.cal, known: e.known, unknown: e.unknown, correct: e.correct }; }
+    synthControls(true); $('t3status').textContent = 'Sentetik: bilinen ~ N(0,1), kalibrasyon ~ N(0,1) (ayrı çekiliş), bilinmeyen ~ N(ayrım, σ²).'; return synth();
+  }
+  function tauRange(d) { const all = d.cal.concat(d.known, d.unknown); return [Math.min(...all), Math.max(...all)]; }
+  // slider 0..1000 -> [lo, hi]; the ends are exact (0 -> lo: only scores equal to the minimum are accepted; 1000 -> hi: nothing is
+  // rejected), interior positions use the convex combination (lo*(1000-v) + hi*v)/1000
+  function tauFromSlider(d) { const [lo, hi] = tauRange(d), v = parseInt($('tau').value, 10); if (v <= 0) return lo; if (v >= 1000) return hi; return (lo * (1000 - v) + hi * v) / 1000; }
+  function posOf(d, t) { const [lo, hi] = tauRange(d); return hi > lo ? Math.round((t - lo) / (hi - lo) * 1000) : 0; }
+  function setTau95() { useTau95 = true; const d = cur || source(); $('tau').value = posOf(d, G.thresholdHigher(d.cal, 0.95)); render(true); }
+  function render(keepData) {
+    const d = keepData && cur ? cur : source(); cur = d;
+    const tau95 = G.thresholdHigher(d.cal, 0.95), n = d.known.length, m = d.unknown.length;
+    tau95Pos = posOf(d, tau95);
+    if (useTau95) $('tau').value = tau95Pos;
+    const tau = useTau95 ? tau95 : tauFromSlider(d);
+    $('v_tau').textContent = UI.fx(tau, 4);
+    const [lo, hi] = tauRange(d), nb = 40, hk = UI.histogram(d.known, lo, hi, nb), hu = UI.histogram(d.unknown, lo, hi, nb), hc = UI.histogram(d.cal, lo, hi, nb);
+    const ymax = Math.max(...hk.counts, ...hu.counts, ...hc.counts) * 1.1;
+    UI.plot($('c_hist'), { xlim: [lo, hi], ylim: [0, ymax], xlabel: 'skor (büyük = daha bilinmeyen-benzeri)', ylabel: 'sayım', title: `Skor histogramları — ${d.name}`,
+      series: [{ x: hc.edges.slice(0, nb), y: Array.from(hc.counts), bars: hc.width, color: 'rgba(120,130,150,0.35)' }, { x: hk.edges.slice(0, nb), y: Array.from(hk.counts), bars: hk.width, color: 'rgba(43,108,176,0.6)' }, { x: hu.edges.slice(0, nb), y: Array.from(hu.counts), bars: hu.width, color: 'rgba(210,81,47,0.6)' }],
+      vlines: [{ x: tau95, color: '#2d8a4e', dash: [5, 4], width: 1.5, label: 'τ₉₅ (kalib.)' }, { x: tau, color: '#c00', width: 2, label: 'τ' }],
+      legend: [{ color: 'rgba(120,130,150,0.6)', label: 'kalibrasyon (bilinen)' }, { color: 'rgba(43,108,176,0.8)', label: 'test-bilinen' }, { color: 'rgba(210,81,47,0.8)', label: 'bilinmeyen' }] });
+    const roc = G.rocCurve(d.known, d.unknown), au = G.auroc(d.known, d.unknown), ap = G.averagePrecision(d.known, d.unknown), fpr95 = G.fprAtTpr(d.known, d.unknown, 0.95), osc = G.oscr(d.known, d.unknown, d.correct), oscCurve = G.oscr.lastCurve;
+    const kRej = d.known.filter(s => s > tau).length, uRej = d.unknown.filter(s => s > tau).length;
+    const need = Math.ceil(0.95 * m - 1e-9), thr95 = d.unknown.slice().sort((a, b) => b - a)[need - 1];
+    const kFpr = d.known.filter(s => s >= thr95).length, uTpr = d.unknown.filter(s => s >= thr95).length, nCorrect = d.correct.filter(Boolean).length;
+    UI.plot($('c_roc'), { xlim: [0, 1], ylim: [0, 1], xlabel: 'FPR = bilinen ret oranı (s ≥ eşik)', ylabel: 'TPR = bilinmeyen ret oranı', title: `ROC — AUROC = ${UI.fx(au, 4)} (n=${n} bilinen, m=${m} bilinmeyen)`, series: [{ x: roc.map(p => p[0]), y: roc.map(p => p[1]), color: '#1f5fa8', width: 2 }, { x: [0, 1], y: [0, 1], color: '#9aa3b2', dash: [4, 4], ref: true }],
+      markers: [{ x: fpr95, y: uTpr / m, color: '#c8572b', label: `FPR@95%TPR = ${UI.fx(fpr95, 3)} (${kFpr}/${n})` }, { x: kRej / n, y: uRej / m, color: '#c00', square: true, label: `τ işletim noktası (${kRej}/${n}, ${uRej}/${m})` }] });
+    // OSCR: the curve never exceeds the closed-set accuracy, so the space just above that dashed line is always free of it. The y
+    // range reaches 1.1 so that this space exists even at accuracy 1: the line label goes below the line (right end, then left end)
+    // when the curve leaves room there, and above it otherwise.
+    UI.plot($('c_oscr'), { xlim: [0, 1], ylim: [0, 1.1], xlabel: 'bilinmeyen yanlış kabul oranı (s ≤ eşik)', ylabel: 'doğru sınıflanan ve kabul edilen bilinen / n', title: `OSCR alanı = ${UI.fx(osc, 4)} (kapalı küme doğruluğu ${nCorrect}/${n} = ${UI.fx((nCorrect / n), 3)})`,
+      series: [{ x: oscCurve.map(p => p[0]), y: oscCurve.map(p => p[1]), color: '#8e44ad', width: 2 }], hlines: [{ y: nCorrect / n, color: '#9aa3b2', dash: [4, 4], label: `kapalı küme doğruluğu ${nCorrect}/${n}`, labelRight: true }] });
+    const ranks = G.rankdata(d.known.concat(d.unknown)); let U = 0; for (let j = n; j < n + m; j++) U += ranks[j]; U -= m * (m + 1) / 2;
+    UI.kv($('t3kv'), [
+      ['τ (' + (useTau95 ? 'tam τ₉₅' : 'kaydırıcı') + ') / τ₉₅ kalibrasyon', `${UI.fx(tau, 4)} / ${UI.fx(tau95, 4)} (sıralı indeks ⌈0.95·(${d.cal.length}−1)⌉ = ${Math.ceil(0.95 * (d.cal.length - 1))}; kalib. kabul ${d.cal.filter(s => s <= tau95).length}/${d.cal.length})`],
+      ['Bilinen kabul (s ≤ τ)', `${n - kRej}/${n} = ${UI.pct(100 * (n - kRej) / n, 2)}  (payda: tüm test-bilinen)`],
+      ['Bilinmeyen ret (s > τ)', `${uRej}/${m} = ${UI.pct(100 * uRej / m, 2)}  (payda: tüm bilinmeyen; pozitif sınıf = bilinmeyen)`],
+      ['AUROC', `${UI.fx(au, 6)} (n=${n}, m=${m})`], ['AP (AUPR)', `${UI.fx(ap, 6)}; şans düzeyi m/(n+m) = ${UI.fx((m / (n + m)), 4)}`],
+      ['FPR@95%TPR', `${UI.fx(fpr95, 6)} = ${kFpr}/${n} bilinen (s ≥ eşik) — ⌈0.95·${m} − 1e-9⌉ = ${need} bilinmeyen yakalanır (gerçekte ${uTpr}/${m}), eşik ${UI.fx(thr95, 4)}`],
+      ['OSCR', `${UI.fx(osc, 6)} (n=${n} bilinen, ${nCorrect}/${n} doğru sınıflanmış; m=${m} bilinmeyen)`]]);
+    UI.kv($('t3u'), [['Σ R_j (bilinmeyen orta-sıraları)', UI.fmtNum(U + m * (m + 1) / 2, 1)], ['m(m+1)/2', UI.fmtNum(m * (m + 1) / 2, 1)], ['U', UI.fmtNum(U, 1)], ['U / (n·m)', `${UI.fmtNum(U, 1)} / ${UI.fmtInt(n * m)} = ${UI.fx((U / (n * m)), 6)}`]]);
+  }
+  function init(initialSeed) {
+    seed = initialSeed;
+    ['msep', 'msig', 'mn', 'mm', 'macc'].forEach(id => UI.bindSlider(id, { msep: UI.f.fix(1), msig: UI.f.fix(1), mn: UI.f.int, mm: UI.f.int, macc: UI.f.fix(2) }[id], () => render(false)));
+    // the slider position of tau95 keeps the exact tau95 (no snap to the rounded position)
+    $('tau').addEventListener('input', () => { const v = parseInt($('tau').value, 10); useTau95 = v === tau95Pos && v > 0 && v < 1000; render(true); });
+    $('m_src').addEventListener('change', () => render(false)); $('tau95').addEventListener('click', setTau95);
+  }
+  // stale: the source is tab 2 and tab 2 was re-rendered (score, unknown points, sliders, seed) since tab 3 last read it
+  function isStale() { return $('m_src').value === 'tab2' && tab2Version !== TAB2.version; }
+  return { init, render: () => { render(false); setTau95(); }, isStale, setSeed(s) { seed = s; cur = null; tab2Version = null; } };
+})();
+</script>
+<script>
+'use strict';
+/* ============================ TAB 4: group bootstrap ============================ */
+const TAB4 = (function () {
+  const $ = UI.$, G = GEOSIM, V = 4; let seed = 0, d = null, stepIdx = 1;
+  function build() {
+    const rng = G.makeRng(seed ^ 0x7f4a7c15), Gn = parseInt($('G').value, 10), sg = parseFloat($('sg').value), sn = parseFloat($('sn').value), B = parseInt($('B').value, 10);
+    const y = [], groups = []; const effects = Array.from({ length: Gn }, () => sg * rng.normal());
+    for (let g = 0; g < Gn; g++) for (let v = 0; v < V; v++) { y.push(0.7 + effects[g] + sn * rng.normal()); groups.push(g); }
+    const mean = (rows) => rows.reduce((a, i) => a + y[i], 0) / rows.length;
+    const res = G.groupResample(groups, B, G.mulberry32((seed ^ 0x1234567) >>> 0));                  // identity first, then whole groups
+    const grp = res.map(mean), iidR = G.mulberry32((seed ^ 0x89abcdef) >>> 0), N = y.length, iid = [grp[0]];
+    for (let b = 0; b < B; b++) { let s = 0; for (let i = 0; i < N; i++) s += y[Math.floor(iidR() * N)]; iid.push(s / N); }
+    d = { y, groups, Gn, B, res, grp, iid, point: grp[0], ciG: G.percentileInterval(grp.slice(1)), ciI: G.percentileInterval(iid.slice(1)), effects };
+    stepIdx = 1;
+  }
+  function render() {
+    build();
+    const all = d.grp.slice(1).concat(d.iid.slice(1)), lo = Math.min(...all), hi = Math.max(...all), nb = 50, hg = UI.histogram(d.grp.slice(1), lo, hi, nb), hi2 = UI.histogram(d.iid.slice(1), lo, hi, nb);
+    UI.plot($('c_boot'), { xlim: [lo, hi], ylim: [0, Math.max(...hg.counts, ...hi2.counts) * 1.1], xlabel: 'yeniden örneklenmiş ortalama', ylabel: 'sayım (B = ' + d.B + ')', title: 'Bootstrap dağılımları: i.i.d. (gri) ve grup (mavi)',
+      series: [{ x: hi2.edges.slice(0, nb), y: Array.from(hi2.counts), bars: hi2.width, color: 'rgba(120,130,150,0.5)' }, { x: hg.edges.slice(0, nb), y: Array.from(hg.counts), bars: hg.width, color: 'rgba(43,108,176,0.55)' }],
+      vlines: [{ x: d.ciI[0], color: '#5b6678', dash: [3, 3] }, { x: d.ciI[1], color: '#5b6678', dash: [3, 3], label: 'i.i.d. %95' }, { x: d.ciG[0], color: '#1f5fa8', width: 2 }, { x: d.ciG[1], color: '#1f5fa8', width: 2, label: 'grup %95' }, { x: d.point, color: '#c00', dash: [6, 3], label: 'nokta kestirimi' }] });
+    const xs = [], ys = [], cols = []; d.y.forEach((v, i) => { xs.push(d.groups[i] + 0.15 + 0.23 * (i % V)); ys.push(v); });
+    const gm = Array.from({ length: d.Gn }, (_, g) => d.y.slice(g * V, g * V + V).reduce((a, b) => a + b, 0) / V);
+    // group means: one short horizontal tick inside each group's column; NaN separators keep groups unconnected (groups are unordered)
+    const gmX = [], gmY = []; gm.forEach((v, g) => { gmX.push(g + 0.08, g + 0.92, g + 0.92); gmY.push(v, v, NaN); });
+    UI.plot($('c_groups'), { xlim: [0, d.Gn], ylim: [Math.min(...d.y) - 0.3, Math.max(...d.y) + 0.3], xlabel: 'grup indeksi g (her sütun 4 eşli varyant)', ylabel: 'gözlem değeri y', title: `G = ${d.Gn} grup × 4 varyant = ${d.y.length} gözlem`,
+      series: [{ x: xs, y: ys, points: true, color: 'rgba(200,87,43,0.75)', radius: 2.6 }, { x: gmX, y: gmY, color: '#1f5fa8', width: 2.2 }], hlines: [{ y: d.point, color: '#c00', dash: [6, 3], label: 'genel ortalama' }] });
+    UI.table($('t4table'), ['Yeniden örnekleme', 'Nokta kestirimi (kimlik)', '%2.5 yüzdelik', '%97.5 yüzdelik', 'Genişlik', 'Birim'],
+      [['i.i.d. (satır bazında, yanlış)', UI.fx(d.point, 4), UI.fx(d.ciI[0], 4), UI.fx(d.ciI[1], 4), UI.fx((d.ciI[1] - d.ciI[0]), 4), `${d.y.length} satır, tek tek`],
+       ['grup (stats.group_resamples)', UI.fx(d.point, 4), UI.fx(d.ciG[0], 4), UI.fx(d.ciG[1], 4), UI.fx((d.ciG[1] - d.ciG[0]), 4), `${d.Gn} grup, 4 satır birlikte`],
+       ['oran grup/i.i.d.', '', '', '', UI.fx(((d.ciG[1] - d.ciG[0]) / (d.ciI[1] - d.ciI[0])), 3), '']]);
+    showStep();
+  }
+  function showStep() {
+    const rows = d.res[stepIdx], g = rows.map(i => d.groups[i]), m = rows.reduce((a, i) => a + d.y[i], 0) / rows.length;
+    const lim = 64, fmt = (a) => a.length > lim ? a.slice(0, lim).join(', ') + `, … (${a.length} toplam)` : a.join(', ');
+    $('stepbox').textContent = `yeniden örnek ${stepIdx} / ${d.B}  (0 = kimlik, nokta kestirimi)\nçekilen gruplar (G=${d.Gn}, yerine koymalı): [${fmt([...new Set(g)].length === g.length / V ? g.filter((_, i) => i % V === 0) : g.filter((_, i) => i % V === 0))}]\nsatır indeksleri: [${fmt(rows)}]\nsatır sayısı ${rows.length} (= 4·G her zaman; gruplar eşit boyutlu); ortalama = ${UI.fx(m, 4)}\nbenzersiz grup sayısı: ${new Set(g).size} / ${d.Gn}`;
+    $('t4status').textContent = `Grup aralığı genişliği / i.i.d. genişliği = ${UI.fx(((d.ciG[1] - d.ciG[0]) / (d.ciI[1] - d.ciI[0])), 2)}. σ_grup = 0 iken ikisi benzer; σ_grup büyüdükçe i.i.d. aralık fazla iyimser kalır.`;
+  }
+  function init(initialSeed) {
+    seed = initialSeed;
+    ['G', 'sg', 'sn', 'B'].forEach(id => UI.bindSlider(id, { G: UI.f.int, sg: UI.f.fix(2), sn: UI.f.fix(2), B: UI.f.int }[id], render));
+    $('stepNext').addEventListener('click', () => { stepIdx = Math.min(d.B, stepIdx + 1); showStep(); }); $('stepPrev').addEventListener('click', () => { stepIdx = Math.max(0, stepIdx - 1); showStep(); });
+  }
+  return { init, render, setSeed(s) { seed = s; } };
+})();
+
+/* ============================ TAB 5: calibration / ECE ============================ */
+const TAB5 = (function () {
+  const $ = UI.$, G = GEOSIM, K = 4; let seed = 0;
+  function render() {
+    const rng = G.makeRng(seed ^ 0x6a09e667), N = parseInt($('eN').value, 10), acc = parseFloat($('eacc').value), sharp = parseFloat($('esharp').value), T = parseFloat($('eT').value), sig = parseFloat($('enoise').value);
+    const probs = [], labels = [];
+    for (let i = 0; i < N; i++) {
+      const y = rng.int(K), pred = rng.uniform() < acc ? y : (y + 1 + rng.int(K - 1)) % K;
+      const z = Array.from({ length: K }, (_, k) => sharp * (2 * (k === pred ? 1 : 0) + sig * rng.normal()) / T);
+      probs.push(G.softmax(z)); labels.push(y);
+    }
+    const e = G.ece(probs, labels, 15), tbl = G.ece.lastTable, nonempty = tbl.filter(r => r.n);
+    const conf = probs.map(p => Math.max(...p)), correct = probs.map((p, i) => p.indexOf(Math.max(...p)) === labels[i]);
+    const cv = $('c_rel'), P = UI.plot(cv, { xlim: [0, 1], ylim: [0, 1], xlabel: 'güven (çubuk = bin aralığı; turuncu çentik = bin ortalaması conf_b)', ylabel: 'doğruluk (bin içinde)', title: `Güvenilirlik diyagramı — ECE(15 bin) = ${UI.fx(e, 4)}`, series: [{ x: [0, 1], y: [0, 1], color: '#9aa3b2', dash: [4, 4] }] });
+    const ctx = cv.getContext('2d'); nonempty.forEach(r => { ctx.fillStyle = `rgba(31,95,168,${0.25 + 0.7 * Math.min(1, r.n / (N / 5))})`; const x0 = P.px(r.lo), x1 = P.px(r.hi); ctx.fillRect(x0 + 1, P.py(r.acc), x1 - x0 - 2, P.py(0) - P.py(r.acc)); ctx.strokeStyle = '#c8572b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(P.px(r.conf), P.py(r.acc) - 6); ctx.lineTo(P.px(r.conf), P.py(r.acc) + 6); ctx.stroke(); });
+    const nb = 15, hc = UI.histogram(conf.filter((_, i) => correct[i]), 0, 1, nb), hw = UI.histogram(conf.filter((_, i) => !correct[i]), 0, 1, nb);
+    UI.plot($('c_conf'), { xlim: [0, 1], ylim: [0, Math.max(...Array.from(hc.counts).map((c, i) => c + hw.counts[i])) * 1.1], xlabel: 'güven = max softmax', ylabel: 'sayım', title: `Güven histogramı — doğruluk ${correct.filter(Boolean).length}/${N} = ${UI.fx((correct.filter(Boolean).length / N), 3)}, ortalama güven ${UI.fx((conf.reduce((a, b) => a + b, 0) / N), 3)} (N=${N})`,
+      series: [{ x: hw.edges.slice(0, nb), y: Array.from(hw.counts).map((c, i) => c + hc.counts[i]), bars: hw.width, color: 'rgba(200,60,40,0.6)' }, { x: hc.edges.slice(0, nb), y: Array.from(hc.counts), bars: hc.width, color: 'rgba(45,138,78,0.7)' }], legend: [{ color: 'rgba(45,138,78,0.9)', label: 'doğru' }, { color: 'rgba(200,60,40,0.8)', label: 'yanlış (üstte yığılı)' }] });
+    // mean confidence minus accuracy: the sign is taken after rounding to the shown 4 decimals, so no '-0.0000' and no label for a zero gap
+    const gap = conf.reduce((a, b) => a + b, 0) / N - correct.filter(Boolean).length / N, gapShown = Math.abs(gap) < 5e-5 ? 0 : gap;
+    const gapText = gapShown === 0 ? '0.0000 (kalibre: ortalama güven = doğruluk, 4 ondalıkta)' : UI.fx(gapShown, 4) + (gapShown > 0 ? ' (aşırı güven)' : ' (düşük güven)');
+    UI.kv($('t5kv'), [['ECE', `${UI.fx(e, 6)} = Σ_b (n_b/N)·|acc_b − conf_b|, N = ${N}`], ['Boş olmayan bin', `${nonempty.length}/15`], ['Ortalama güven − doğruluk', gapText]]);
+    UI.table($('t5table'), ['bin b', 'aralık (lo, hi]', 'n_b', 'acc_b', 'conf_b', '|acc − conf|', '(n_b/N)·|acc − conf|'],
+      tbl.map(r => [r.bin, `(${UI.fx(r.lo, 4)}, ${UI.fx(r.hi, 4)}]`, r.n, r.n ? UI.fx(r.acc, 4) : '—', r.n ? UI.fx(r.conf, 4) : '—', r.n ? UI.fx(Math.abs(r.acc - r.conf), 4) : '—', r.n ? UI.fx(r.contrib, 5) : '0']));
+    $('t5status').textContent = 'Bin indeksi = clip(⌈15·c⌉ − 1, 0, 14): c = 0.6 → bin 8 (0.5333, 0.6]; c = 1.0 → bin 14.';
+  }
+  function init(initialSeed) { seed = initialSeed; ['eN', 'eacc', 'esharp', 'eT', 'enoise'].forEach(id => UI.bindSlider(id, { eN: UI.f.int, eacc: UI.f.fix(2), esharp: UI.f.fix(2), eT: UI.f.fix(2), enoise: UI.f.fix(2) }[id], render)); }
+  return { init, render, setSeed(s) { seed = s; } };
+})();
+
+/* ============================ TAB 6: SmallResNet parameter counter and shape trace ============================ */
+const TAB6 = (function () {
+  const $ = UI.$, G = GEOSIM;
+  function render() {
+    const w = parseInt($('mw').value, 10), ch = parseInt($('mch').value, 10), K = parseInt($('mK').value, 10), bd = G.smallResNetBreakdown(w, ch, K);
+    const shapes = [[ch, 32, 512], [w, 32, 512], [w, 32, 256], [2 * w, 16, 128], [4 * w, 8, 64], [8 * w, 4, 32]];
+    const labels = ['giriş', 'stem 5×5 s1', 'blok0 s(1,2)', 'blok1 s2', 'blok2 s2', 'blok3 s2'];
+    UI.table($('t6table'), ['Modül', 'Tanım', 'konv/lineer ağırlık', 'BN (w+b) / bias', '1×1 atlama (+BN)', 'Toplam'], bd.rows.map(r => [r.name, r.detail, UI.fmtInt(r.conv), UI.fmtInt(r.bn), UI.fmtInt(r.skip), UI.fmtInt(r.total)]).concat([['<b>toplam</b>', '', '', '', '', '<b>' + UI.fmtInt(bd.total) + '</b>']]));
+    UI.kv($('t6kv'), [['Toplam parametre', UI.fmtInt(bd.total)], ['Gömme boyutu', `16·w = ${bd.embeddingDim} (ortalama ${8 * w} ⊕ maksimum ${8 * w})`], ['Son öznitelik haritası', `${8 * w} × 4 × 32 (kanal × zaman × frekans)`], ['Makale (w=8, 2 kanal, K=4)', UI.fmtInt(78132) + ' — dondurma (freeze) kaydındaki n_parameters ile aynı']]);
+    // two rows of four boxes (fits an 800-px canvas, i.e. ~1:1 on screen at a 1100-px viewport); the text below is wrapped
+    // to the canvas width first and the canvas height is set to fit it (setting the height resets the context state)
+    const cv = $('c_model'), W = cv.width, n = 8, perRow = 4, bw = 130, bh = 86, gap = (W - 40 - perRow * bw) / (perRow - 1), rowY = [44, 206];
+    const paras = [`Şekil izi (N, kanal, zaman, frekans): zaman 32 → 32 → 32 → 16 → 8 → 4; frekans 512 → 512 → 256 → 128 → 64 → 32.`,
+     `Blok: y = ReLU(BN₂(Conv₂(ReLU(BN₁(Conv₁ x)))) + BN_s(Conv_{1×1,s} x)); konvlarda bias yok; BN: 2 parametre/kanal; her bloğun atlama yolu projeksiyondur (stride ≠ 1 veya c_in ≠ c_out).`,
+     `Gömme = concat(mean_{t,f}, max_{t,f}) → ${16 * w}-B; logit = W·e + b. Toplam ${UI.fmtInt(bd.total)} parametre (w=${w}, ${ch} kanal, K=${K}).`];
+    let ctx = cv.getContext('2d'); ctx.font = '12px system-ui';
+    const lines = [];
+    paras.forEach(p => { let line = ''; p.split(' ').forEach(word => { const t = line ? line + ' ' + word : word; if (line && ctx.measureText(t).width > W - 40) { lines.push(line); line = word; } else line = t; }); if (line) lines.push(line); });
+    const textTop = rowY[1] + bh + 50, Hneed = textTop + 18 * lines.length;
+    if (cv.height !== Hneed) cv.height = Hneed;
+    ctx = cv.getContext('2d'); const H = cv.height; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const boxes = [['giriş\n' + shapes[0].join('×')], ['kök (stem)\nkonv 5×5 s1\nBN, ReLU'], ['Blok 0\n3×3 s(1,2) → 3×3\n+ 1×1 atlama'], ['Blok 1\n3×3 s2 → 3×3\n+ 1×1 atlama'], ['Blok 2\n3×3 s2 → 3×3\n+ 1×1 atlama'], ['Blok 3\n3×3 s2 → 3×3\n+ 1×1 atlama'], ['ortalama ⊕ maks.\nhavuzlama'], ['doğrusal baş\n(' + 16 * w + ' → ' + K + ')']];
+    const arrowHead = (x, y, dir) => { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6 * dir, y - 4); ctx.lineTo(x - 6 * dir, y + 4); ctx.fill(); };
+    boxes.forEach((b, i) => {
+      const col = i % perRow, y0 = rowY[Math.floor(i / perRow)], x = 20 + col * (bw + gap);
+      ctx.fillStyle = i === 0 ? '#eef1f5' : i >= 6 ? '#fbf6ea' : '#e8f0fa'; ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1; ctx.fillRect(x, y0, bw, bh); ctx.strokeRect(x, y0, bw, bh);
+      ctx.fillStyle = '#1d2430'; ctx.font = '11.5px system-ui'; ctx.textAlign = 'center'; b[0].split('\n').forEach((line, j) => ctx.fillText(line, x + bw / 2, y0 + 20 + j * 15));
+      ctx.strokeStyle = '#5b6678'; ctx.fillStyle = '#5b6678'; ctx.lineWidth = 1;
+      if (i < n - 1 && col < perRow - 1) { ctx.beginPath(); ctx.moveTo(x + bw, y0 + bh / 2); ctx.lineTo(x + bw + gap - 2, y0 + bh / 2); ctx.stroke(); arrowHead(x + bw + gap - 2, y0 + bh / 2, 1); }
+      else if (i < n - 1) {   // end of row 1: loop around the right edge, back along the gap between the rows, into row 2 from the left
+        const yMid = rowY[0] + bh + 32, xR = Math.min(W - 6, x + bw + 10), xL = 9, y1 = rowY[1] + bh / 2;
+        ctx.beginPath(); ctx.moveTo(x + bw, y0 + bh / 2); ctx.lineTo(xR, y0 + bh / 2); ctx.lineTo(xR, yMid); ctx.lineTo(xL, yMid); ctx.lineTo(xL, y1); ctx.lineTo(18, y1); ctx.stroke(); arrowHead(20, y1, 1);
+      }
+      // shape below / params above
+      ctx.fillStyle = '#1f5fa8'; ctx.font = '11px ui-monospace, monospace';
+      const shape = i < 6 ? '(N, ' + shapes[i].join(', ') + ')' : i === 6 ? '(N, ' + 16 * w + ')' : '(N, ' + K + ')  logit';
+      ctx.fillText(shape, x + bw / 2, y0 + bh + 18);
+      const params = i === 0 ? '' : i <= 5 ? UI.fmtInt(bd.rows[i - 1].total) + ' param' : i === 6 ? '0 param' : UI.fmtInt(bd.rows[5].total) + ' param';
+      ctx.fillStyle = '#c8572b'; ctx.fillText(params, x + bw / 2, y0 - 10);
+    });
+    ctx.fillStyle = '#5b6678'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
+    lines.forEach((line, i) => ctx.fillText(line, 20, textTop + 18 * i));
+  }
+  function init() { ['mw', 'mch'].forEach(id => $(id).addEventListener('change', render)); UI.bindSlider('mK', UI.f.int, render); }
+  return { init, render, setSeed() {} };
+})();
+
+/* ============================ main: tabs and seed ============================ */
+(function main() {
+  const $ = UI.$, TABS = { t1: TAB1, t2: TAB2, t3: TAB3, t4: TAB4, t5: TAB5, t6: TAB6 }, rendered = {};
+  // The PRNG (mulberry32) uses a 32-bit unsigned state, so the seed is reduced modulo 2^32 and the field shows the value used;
+  // an empty or non-integer field counts as 0. Both cases are reported next to the field instead of being silent.
+  function readSeed() {
+    const raw = $('seed').value.trim(), v = /^[+-]?\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+    let eff = Number.isFinite(v) ? ((v % 4294967296) + 4294967296) % 4294967296 : 0, note = '';
+    if (!Number.isFinite(v)) note = `boş/geçersiz tohum → 0 kullanıldı`;
+    else if (eff !== v) note = `${raw} → ${eff} (32-bit, 2³² modunda)`;
+    if (String(eff) !== raw) $('seed').value = String(eff);
+    $('seednote').textContent = note;
+    return eff;
+  }
+  let seed = readSeed();
+  Object.values(TABS).forEach(t => t.init(seed));
+  function activate(id) {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.toggle('active', p.id === id));
+    // render once per seed; tab 3 is also re-rendered when its source is tab 2 and tab 2 has changed since (TAB3.isStale)
+    if (!rendered[id] || (TABS[id].isStale && TABS[id].isStale())) { TABS[id].render(); rendered[id] = true; }
+  }
+  document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => activate(b.dataset.tab)));
+  $('regen').addEventListener('click', () => { seed = readSeed(); Object.values(TABS).forEach(t => t.setSeed(seed)); Object.keys(rendered).forEach(k => delete rendered[k]); activate(document.querySelector('nav.tabs button.active').dataset.tab); });
+  $('seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('regen').click(); });
+  window.GEOSIM_UI = { activate, tabs: TABS };
+  activate('t1');
+})();
+</script>
+</body>
+</html>

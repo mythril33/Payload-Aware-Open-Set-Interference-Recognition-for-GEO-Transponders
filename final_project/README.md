@@ -7,7 +7,10 @@ GNSS Laboratory Data"). It is an **additive layer** of the research repository
 `Payload-Aware-Open-Set-Interference-Recognition-for-GEO-Transponders`: every
 code, configuration, result and figure file in it is a byte copy of a
 repository file (listed in `PACKAGE_MAP.md`, hashed in `MANIFEST.sha256`), plus
-a small number of files generated or written for the package. Nothing in the
+a small number of files generated or written for the package and a few byte
+copies of recorded external files whose SHA-256 is pinned in `build_package.py`
+(the IEEE PDF, the training records under `demo/pano_runs/`, the concept
+simulator). Nothing in the
 repository was moved, because its frozen records bind the original paths by
 SHA-256 (`research/geo_pub/audit.py`, checkpoint provenance, continuous-integration
 (CI) guards).
@@ -64,6 +67,11 @@ baseline with documented limits, not a new method.
 | `environment.yml` | `environment.yml` | recorded run environment and seeds (`seeds.json` is the machine-readable twin) |
 | `CONTRIBUTIONS.md` | `CONTRIBUTIONS.md` | **template only**, every slot is `<<FILL IN>>` |
 | `README.md` | `README.md` | this file |
+| (extra, not a W14 item) | `dashboard/` | byte copies of the five repository files behind the read-only "GEO-PUB training" dashboard page (`dashboard/geodash/{__init__,paths,geo_pub_runs}.py`, `dashboard/ui/{__init__,geo_pub}.py`); Section 12 |
+| (extra, not a W14 item) | `docs/results/` | `geo_pub_1/FREEZE.json`, `geo_pub_2/FREEZE.json` byte copies (identical to `results/raw_seed_outputs/geo_pub_{1,2}/FREEZE.json`) and a two-line `README.md`; present only because the copied comparison code resolves the committed record at this repository-relative path (Section 12) |
+| (extra, not a W14 item) | `demo/pano_runs/` | training records only (`FREEZE.json`, `fits/*/freeze.json`) of the original GEO-PUB/1 (18 fits) and GEO-PUB/2 (6 fits) runs; no weights, no training outputs, no score tables, no data; `demo/pano_runs/README.md` |
+| (extra, not a W14 item) | `demo/simulator/` | `geo_openset_simulator.html`, an offline single-file concept simulator (teaching aid, toy data; not evidence) and its `README.md`; Section 13 |
+| (extra, not a W14 item) | `demo/pano_app.py`, `demo/requirements_pano.txt` | Streamlit entry point of the dashboard page and its one extra pin (`streamlit==1.65.0`); Section 12 |
 
 ### 2.2 Syllabus package tree -> this package
 
@@ -121,7 +129,9 @@ recorded environment:
 Bit-identical results are only claimed for the recorded environment
 (Section 8). The demo, the figure regeneration, the split check and the
 checkpoint-manifest check need **only numpy, scipy and matplotlib**; torch is
-never imported by them. CPU model and RAM (random-access memory) of the GEO-PUB and
+never imported by them. The optional dashboard page (Section 12) additionally
+needs `streamlit==1.65.0` (`demo/requirements_pano.txt`); it imports no torch
+either. CPU model and RAM (random-access memory) of the GEO-PUB and
 FIOT-CNN/2 runs: NOT STATED; the CPU-delivery record names two CPUs and 8 GiB RAM
 (`data/DATA_CARD.md`).
 
@@ -296,9 +306,11 @@ message if Python 3.12 or newer (required by the numpy/scipy pins) or
 
 | Launcher | Does |
 |---|---|
-| `Masaustu/KUR.bat`, `Masaustu/kur.sh` | create `.venv_demo` next to the launcher and `pip install numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2` |
+| `Masaustu/KUR.bat`, `Masaustu/kur.sh` | create `.venv_demo` next to the launcher and `pip install numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2`, then `pip install streamlit==1.65.0` with the three demo pins restated in the same command (so that second step cannot move them) for the dashboard launcher (if only that second install fails: warning, exit code 6; demo and figures still work) |
 | `Masaustu/DEMO_CALISTIR.bat`, `Masaustu/demo_calistir.sh` | run `python final_project/demo/run_demo.py` (Section 4) |
 | `Masaustu/SEKILLER.bat`, `Masaustu/sekiller.sh` | run `python final_project/demo/run_demo.py --figures` (Section 5) |
+| `Masaustu/PANO.bat`, `Masaustu/pano.sh` | run `python -m streamlit run final_project/demo/pano_app.py --server.address 127.0.0.1 --server.port 8501` with `.venv_demo` and open http://127.0.0.1:8501 (Section 12); exit 4 with a message pointing to KUR when streamlit is missing |
+| `Masaustu/SIMULATOR.bat`, `Masaustu/simulator.sh` | open `final_project/demo/simulator/geo_openset_simulator.html` in the default browser (no Python needed; Section 13); exit 2 when the file is missing |
 | `Masaustu/make_desktop_bundle.py` | build `dist/GEO_Final_Project_Masaustu.zip` (deterministic zip; prints size and sha256; `--dry-run` lists members) |
 | `Masaustu/README.md` (English), `Masaustu/KULLANIM.md` (Turkish) | step-by-step instructions |
 
@@ -309,7 +321,9 @@ message if Python 3.12 or newer (required by the numpy/scipy pins) or
   records carry the SHA-256 of every checkpoint instead;
   `checkpoints/MANIFEST.json` lists all 58 (18 GEO-PUB/1, 6 GEO-PUB/2, 31
   FIOT-CNN/2, 3 CPU delivery) and `checkpoints/README.md` explains how to
-  verify a locally regenerated checkpoint against them.
+  verify a locally regenerated checkpoint against them. The same rule is why
+  `demo/pano_runs/` holds training records only (no `model.pt`, no
+  `train_outputs.npz`; Section 12).
 * **Simulated observations.** 4,851 GEO-PUB/1 and 954 new GEO-PUB/2 test
   observations are regenerated by Section 7; their identities are in
   `data/data_manifest_geo_pub_{1,2}.json`.
@@ -348,3 +362,126 @@ message if Python 3.12 or newer (required by the numpy/scipy pins) or
 | Development-only diagnostic and post hoc breakdowns | `results/raw_seed_outputs/geo_pub_1/development_diagnostic.json`, `posthoc.json` |
 | FIOT-CNN/2 and CPU-delivery rows, rerun tables | `results/raw_seed_outputs/fiot_cnn2_2026-12-08.json`, `fiot_cnn2_2026-12-08.freeze.json`, `cpu_delivery_2026-11-04.json`, `cpu_delivery_2026-11-04/`, `reproduction_2026-12-08.json` (copied aggregates; not recomputed by the GEO-PUB audit) |
 | Figures | `figures/`; regenerated from the summaries by Section 5 |
+
+## 12. Training dashboard (optional)
+
+The repository's read-only "GEO-PUB training" dashboard page is included as byte
+copies (`dashboard/ui/geo_pub.py`, `dashboard/geodash/geo_pub_runs.py`,
+`dashboard/geodash/paths.py` and the two `__init__.py` files) with a small
+Streamlit entry point written for the package, `demo/pano_app.py`. It needs
+the demo environment plus `streamlit==1.65.0`:
+
+```bash
+cd final_project
+python -m pip install -r demo/requirements_pano.txt
+python -m streamlit run demo/pano_app.py --server.address 127.0.0.1 --server.port 8501
+# then open http://127.0.0.1:8501 in a browser; Ctrl+C in the terminal stops the server
+```
+
+(`Masaustu/PANO.bat` / `Masaustu/pano.sh` run the same command (plus `--server.headless false
+--server.showEmailPrompt false --browser.gatherUsageStats false`) with `.venv_demo`.)
+
+**What is shown.** A protocol selectbox (GEO-PUB/1, 18 fits; GEO-PUB/2, 6
+fits), a "Run directory" text box, an arm selectbox; a badge line; for
+GEO-PUB/2 an A320 check against the GEO-PUB/1 A320 checkpoints; for the chosen
+arm the per-epoch **training loss** and **validation-select macro-F1** curves
+of its three seeds with the selected epoch marked (epochs are 0-based, as
+stored); the "All fits" table (epochs, selected epoch, val macro-F1, final
+train loss, the first 12 hexadecimal characters of the checkpoint SHA-256,
+and whether the fit matches the committed `FREEZE.json`); and an expander
+titled "Data, configuration, code and score-table hashes" with the data /
+configuration / code hash comparison (inside the package it contains no
+score-table row; see "No score-table comparison inside the package" below). The page
+reads saved records only: it starts no process, trains nothing, writes no
+file, and never shows test observations, score values or thresholds
+(thresholds are compared for equality inside the comparison code, not
+displayed).
+
+**The bundled run directories hold training records only.** `demo/pano_app.py`
+points the page at `demo/pano_runs/geo-pub-1` and `demo/pano_runs/geo-pub-2`
+(byte copies of `FREEZE.json` and `fits/<arm>-s<seed>/freeze.json` of the
+original paper runs; SHA-256 pinned in `build_package.py`). `model.pt`,
+`train_outputs.npz` and the score tables are deliberately not shipped: weights
+are not redistributed (Section 9) and the score tables are already in
+`results/raw_seed_outputs/`. Because the checkpoint files are absent, the
+frozen page renders, for GEO-PUB/1, the badges
+`0/18 checkpoints match the committed FREEZE.json` and
+`18 fits: model.pt or train_outputs.npz absent, not hashed (recorded hash only)`,
+the warning `RESULT: 0/18 fits reproduced bit for bit; 0 DIFFERENT, 18 MISSING.
+The run does not reproduce the committed record bit for bit.`, and in every
+row of the table `missing (model.pt and train_outputs.npz absent; checkpoint
+hash equal)` (GEO-PUB/2: `0/6`, `6 MISSING`, and the A320 badge
+`not comparable (3/3 checkpoints absent on at least one side)`). This wording
+means that **nothing was re-hashed** because the files are absent; the
+recorded hashes equal the committed ones. It does not mean that anything
+differs. In the first table of the details expander the run's data manifest is
+listed as `MISSING` (the records-only directories carry no `data/manifest.json`),
+while the configuration, the 73 training source files, the `research/geo_pub`
+package and the protocol text compare `SAME`; there is no score-table row (next
+paragraph). The second table of the same expander ("This checkout compared with
+the committed code identity") compares the package's `research/geo_pub` copy
+with the frozen code identity and reads `DIFFERENT` for `research/geo_pub
+package`, with the detail `analysis only; edited after the freeze: audit.py,
+figures.py, tables.py; added later: analyze2.py, devcheck.py, posthoc.py`
+(GEO-PUB/2: `analysis only; edited after the freeze: figures.py, tables.py`);
+none of the training-relevant files (`run.py`, `data.py`, `scores.py`,
+`__init__.py`) differ. That line describes the code copy in the package, not
+the run directory, and it appears for every run directory. An explanatory
+block above the page repeats this.
+
+**No score-table comparison inside the package.** The package copy of the
+committed record, `docs/results/geo_pub_<n>/`, holds `FREEZE.json` only: it has
+no `scores/` directory (the score tables are under
+`results/raw_seed_outputs/geo_pub_<n>/scores/`, where the comparison code does
+not look). The comparison therefore finds 0 committed score tables and the
+expander shows no score-table row. With a complete run directory and all fits
+`same` the page shows the green badge `18/18 checkpoints match the committed
+FREEZE.json` (`6/6` for GEO-PUB/2) and no result line at all: the page prints
+the `RESULT:` line only when some fit is not `same`. Inside the comparison
+package the `bit_identical` flag of the report stays `False` (it requires at
+least one identical committed score table, and the package copy has none), but
+the page does not display that flag. The details expander then lists one note,
+`score tables without a committed counterpart: A160-s0.npz, A160-s1.npz, ...`
+(the run's 18 score tables, 6 for GEO-PUB/2, which have nothing to be compared
+with in the package; observed with `/opt/runs/geo-pub` and `/opt/runs/geo-pub2`
+on 2026-12-19). The per-fit verdicts (`same` / `DIFFERENT` / `missing`) and the
+data-manifest row (compared through the `data_manifest_sha256` recorded in
+`FREEZE.json`) are unaffected.
+
+**Using a complete run directory.** Type its path in "Run directory" (a
+directory containing `fits/` or `FREEZE.json`), or set `GEO_PUB_RUN_DIR` /
+`GEO_PUB2_RUN_DIR` before starting Streamlit; the bundled records are used only
+while these variables are unset or empty. With a complete run directory
+(Section 7) the checkpoint files `model.pt` and `train_outputs.npz` are hashed
+and compared with the committed record, so the per-fit verdicts become `same` or
+`DIFFERENT`; when all are `same` the badge turns green and no result line is
+shown (previous paragraph). A path that is not a run directory is refused with an error line and
+the page falls back to the committed `FREEZE.json` summaries (no curves, since
+per-epoch histories are not stored in the repository).
+
+**Why `docs/results/` exists in the package.** The copied comparison code
+(`research/geo_pub_repro/compare.py`) resolves the committed record at the
+repository-relative path `docs/results/geo_pub_<n>/FREEZE.json` below its root,
+which inside the package is `final_project/`. The two files there are byte
+copies of the repository records and identical to
+`results/raw_seed_outputs/geo_pub_<n>/FREEZE.json`; nothing else from the
+repository's `docs/` is copied.
+
+## 13. Concept simulator (optional)
+
+`demo/simulator/geo_openset_simulator.html` is a single self-contained HTML
+file (Turkish text, six tabs: transponder and spectrum; embedding space and
+unknown scores; threshold and metrics; grouped bootstrap; calibration (ECE);
+model and parameter counter). Open it by double-clicking or with any modern
+browser (`Masaustu/SIMULATOR.bat` / `Masaustu/simulator.sh` do the same); it
+needs no Python, no server and no network (no `http(s)` reference inside). It
+is a teaching aid built in this project with toy data and simplified physics
+(64 MHz sample rate, no IMUX/OMUX filters, simplified carrier placement). It
+produces none of the paper's numbers and is not evidence for any claim. A
+self-test comparison of its JavaScript functions against the repository's
+Python functions (`geosim`, `geoml`) was performed before the file was handed
+over; its record (number of tests, script, log) is NOT STATED in this package,
+and the package does not repeat it. Its SHA-256 is pinned in `build_package.py`
+and checked by `--check` (`demo/simulator/README.md`); that pinned hash is the
+authoritative provenance of the file (the recorded source path is a scratch
+location of the build machine).
