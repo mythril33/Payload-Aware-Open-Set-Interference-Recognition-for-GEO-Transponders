@@ -1,0 +1,6 @@
+PASS: freeze identities (configuration, protocol, 6 execution files, 73 src files, data manifest); 18 fits; 90 fit-by-condition group-range checks; 2250 ranking/count populations recomputed with geoml.openset_metrics; 690 seed means; 5 bootstrap intervals reproduced.
+PASS: 231 generated table rows found verbatim in paper/source/geo_cnn_paper.md.
+NOTE: reporting file changed after the freeze (does not affect scores): research/geo_pub/audit.py
+NOTE: reporting file changed after the freeze (does not affect scores): research/geo_pub/figures.py
+NOTE: reporting file changed after the freeze (does not affect scores): research/geo_pub/tables.py
+Boundary: score tables are taken as given; regenerating them needs the data and checkpoints outside Git.

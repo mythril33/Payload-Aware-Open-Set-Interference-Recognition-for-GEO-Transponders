@@ -1,0 +1,1142 @@
+{
+  "schema": "checkpoint-manifest/1",
+  "generator": "final_project/checkpoints/build_manifest.py",
+  "weights_included": false,
+  "reason": "Checkpoints, generated data and run directories stay outside Git by binding repository rule (AGENTS.md / .claude/rules/artifacts-and-reuse.md); only configs, commands, tests and small result summaries are committed. The frozen records therefore carry the SHA-256 of each checkpoint instead of the file. Bit-identical regeneration is documented only for the recorded environment (FREEZE.json runtime: Python 3.13.18, numpy 2.5.5, torch 2.15.0+cu132 executed on CPU with 2 threads); a checkpoint trained elsewhere is expected to differ in hash and must not be relabelled.",
+  "hash_definitions": {
+    "geo_pub_1": "checkpoint_sha256 = SHA-256 of the file fits/<arm>-s<seed>/model.pt written by research/geo_pub/run.py (torch.save of the fitted model); train_outputs_sha256 = SHA-256 of fits/<arm>-s<seed>/train_outputs.npz.",
+    "geo_pub_2": "same definition as geo_pub_1 (research/geo_pub/run.py, config configs/geo_pub2.json).",
+    "fiot_cnn2": "state_sha256 = SHA-256 of the concatenated raw bytes of every tensor in model.state_dict().values(), in state-dict order (research/public_data/fiot_cnn2.py develop()); it is not the hash of a file.",
+    "cpu_delivery": "checkpoint_sha256 as recorded in docs/results/cpu_delivery_2026-11-04/seed-<s>.json (B1-dev/2 campaign CPU-delivery-B1/1); the seed records hold no explicit selected-epoch field, so the recorded training_history is copied instead and selected_epoch is NOT STATED."
+  },
+  "sources": {
+    "geo_pub_1": [
+      {
+        "path": "results/raw_seed_outputs/geo_pub_1/FREEZE.json",
+        "sha256": "e392ec527364c906762e897b3659fccb6e8cb84354a85a7b613d24fc0b3fe92b"
+      }
+    ],
+    "geo_pub_2": [
+      {
+        "path": "results/raw_seed_outputs/geo_pub_2/FREEZE.json",
+        "sha256": "4cddeec56214f2da6d085a0718afd9c4ff5873c08029f167e3070a7604df5cfa"
+      }
+    ],
+    "fiot_cnn2": [
+      {
+        "path": "results/raw_seed_outputs/fiot_cnn2_2026-12-08.freeze.json",
+        "sha256": "2e436a3ab62d89263c23de5aa4e772c30865a6938a524c298835c248ce5af9f1"
+      }
+    ],
+    "cpu_delivery": [
+      {
+        "path": "results/raw_seed_outputs/cpu_delivery_2026-11-04/seed-0.json",
+        "sha256": "46dcdfa1b5bfed63835a4e428a5be1e398e65ca834d7ece000fcfbab6d628e95"
+      },
+      {
+        "path": "results/raw_seed_outputs/cpu_delivery_2026-11-04/seed-1.json",
+        "sha256": "677622f8fcebc1fbe2349fb3a7c84db862cb7205e84adf3654a6f2c19921249e"
+      },
+      {
+        "path": "results/raw_seed_outputs/cpu_delivery_2026-11-04/seed-2.json",
+        "sha256": "a9d13dfdd634079a73b1bee2474566e90c175ec35be9c2bf4d5cff28a8f8146c"
+      }
+    ]
+  },
+  "counts": {
+    "geo_pub_1": 18,
+    "geo_pub_2": 6,
+    "fiot_cnn2": 31,
+    "cpu_delivery": 3,
+    "total": 58
+  },
+  "groups": {
+    "geo_pub_1": {
+      "protocol": "GEO-PUB/1",
+      "config": {
+        "protocol": "GEO-PUB/1",
+        "source_protocol": "A1, frozen 2026-10-09",
+        "unknown_protocol": "U1-dev/1 families with GEO-PUB/1 link overrides",
+        "known": {
+          "train": {
+            "split": "train_nl",
+            "offset": 1680,
+            "n": 320
+          },
+          "val": {
+            "split": "val_nl",
+            "offset": 220,
+            "n": 80
+          },
+          "test_id": {
+            "split": "test_id_nl",
+            "offset": 380,
+            "n": 120
+          },
+          "test_ibo": {
+            "split": "test_ibo",
+            "offset": 240,
+            "n": 60
+          },
+          "test_bw72": {
+            "split": "test_bw72",
+            "offset": 240,
+            "n": 60
+          },
+          "test_amp_lin": {
+            "split": "test_amp_lin",
+            "offset": 240,
+            "n": 60
+          },
+          "test_amp_saleh": {
+            "split": "test_amp_saleh",
+            "offset": 240,
+            "n": 60
+          }
+        },
+        "unknown": {
+          "test_id": {
+            "first_seed": 910000,
+            "n": 120
+          },
+          "test_ibo": {
+            "first_seed": 920000,
+            "n": 60
+          },
+          "test_bw72": {
+            "first_seed": 930000,
+            "n": 60
+          },
+          "test_amp_lin": {
+            "first_seed": 940000,
+            "n": 60
+          },
+          "test_amp_saleh": {
+            "first_seed": 950000,
+            "n": 60
+          }
+        },
+        "holdout_label": "swept_cw",
+        "calibration_fraction": 0.5,
+        "split_seed": 0,
+        "target_acceptance": 0.95,
+        "training_seeds": [
+          0,
+          1,
+          2
+        ],
+        "training": {
+          "batch": 16,
+          "width": 8,
+          "time_pool": 4,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "augment": true
+        },
+        "arms": {
+          "A40": {
+            "train_groups": 40,
+            "epochs": 10,
+            "view": "plan_ref"
+          },
+          "A160": {
+            "train_groups": 160,
+            "epochs": 10,
+            "view": "plan_ref"
+          },
+          "A320": {
+            "train_groups": 320,
+            "epochs": 10,
+            "view": "plan_ref"
+          },
+          "A40x80": {
+            "train_groups": 40,
+            "epochs": 80,
+            "view": "plan_ref"
+          },
+          "M320": {
+            "train_groups": 320,
+            "epochs": 10,
+            "view": "co_planmask"
+          },
+          "N320": {
+            "train_groups": 320,
+            "epochs": 10,
+            "view": "co_noplan"
+          }
+        },
+        "primary_arm": "A320",
+        "scorers": [
+          "msp",
+          "energy",
+          "mahalanobis",
+          "knn",
+          "vim"
+        ],
+        "mahalanobis_regularization": 0.1,
+        "knn_k": 5,
+        "vim_principal_dim": 64,
+        "plan_shift_hz": [
+          -1000000.0,
+          -500000.0,
+          -250000.0,
+          250000.0,
+          500000.0,
+          1000000.0
+        ],
+        "bootstrap": {
+          "n": 2000,
+          "seed": 20261208
+        },
+        "c_over_i_bins_db": [
+          5.0,
+          15.0,
+          25.0,
+          35.0
+        ]
+      },
+      "code_revision": "90aab883a42aab94f9d5f76e087bb8e5188d02af",
+      "data_manifest_sha256": "d25f62ebf99714b161220c737f03b20e4f313761f3401c3681aab87f16ab57eb",
+      "fits": [
+        {
+          "fit": "A40-s0",
+          "arm": "A40",
+          "seed": 0,
+          "checkpoint_file": "fits/A40-s0/model.pt",
+          "train_outputs_file": "fits/A40-s0/train_outputs.npz",
+          "checkpoint_sha256": "e7f3d5d3477e783f468ef4b5283fa8582edbd7bff158ece8a1401b26bc72069c",
+          "train_outputs_sha256": "4c0ac19f14a5730ac69026b4291f758d54b02280e819173659108f7c81bc3157",
+          "best_epoch": 7,
+          "best_val_macro_f1": 0.7256159984818521,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A40-s1",
+          "arm": "A40",
+          "seed": 1,
+          "checkpoint_file": "fits/A40-s1/model.pt",
+          "train_outputs_file": "fits/A40-s1/train_outputs.npz",
+          "checkpoint_sha256": "a7ea5cfa62259715e56853ba8a014790155a142df2377a27de38a663ec958e93",
+          "train_outputs_sha256": "39d591f519971c0c24e1391390dee9d7d73a097719729aacb6f119bec7d0c783",
+          "best_epoch": 8,
+          "best_val_macro_f1": 0.6537345032303126,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A40-s2",
+          "arm": "A40",
+          "seed": 2,
+          "checkpoint_file": "fits/A40-s2/model.pt",
+          "train_outputs_file": "fits/A40-s2/train_outputs.npz",
+          "checkpoint_sha256": "f43b4a274159acc3657333d3b03bc805576409fb8ca38aa11bd4ad9f7d3b5fbd",
+          "train_outputs_sha256": "1309fb42c34dea97ea10a86a947bcd916ee0c86e7e0c0724e21694ab3d8a4b5d",
+          "best_epoch": 8,
+          "best_val_macro_f1": 0.7065117698000314,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A160-s0",
+          "arm": "A160",
+          "seed": 0,
+          "checkpoint_file": "fits/A160-s0/model.pt",
+          "train_outputs_file": "fits/A160-s0/train_outputs.npz",
+          "checkpoint_sha256": "2372c4657deb7f58d46d657034ef531779473f2ec73904176162a4b4902181f8",
+          "train_outputs_sha256": "e2f2644ae87fe016ff2c774ce2de9f97f6bf3093575b0494324c682961774a44",
+          "best_epoch": 8,
+          "best_val_macro_f1": 0.7664835164835164,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A160-s1",
+          "arm": "A160",
+          "seed": 1,
+          "checkpoint_file": "fits/A160-s1/model.pt",
+          "train_outputs_file": "fits/A160-s1/train_outputs.npz",
+          "checkpoint_sha256": "1d741e3ebee94b29d39da5c056f8ad320edcc09f057c7ee63c931ca5f071c3c3",
+          "train_outputs_sha256": "28dec19c187ed4cc3c8e4c1c6da93b077adc84033facae99b488e8e92c7911f4",
+          "best_epoch": 8,
+          "best_val_macro_f1": 0.768224043715847,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A160-s2",
+          "arm": "A160",
+          "seed": 2,
+          "checkpoint_file": "fits/A160-s2/model.pt",
+          "train_outputs_file": "fits/A160-s2/train_outputs.npz",
+          "checkpoint_sha256": "6261e09b86e0777c40fdfb82e106e54ea77234376eb29df116fa5f71a08a08d8",
+          "train_outputs_sha256": "a68151f444b3b4285b54758f06c8b269f17d8225ba6e46fc9a47cdce06323720",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.766303588884234,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A320-s0",
+          "arm": "A320",
+          "seed": 0,
+          "checkpoint_file": "fits/A320-s0/model.pt",
+          "train_outputs_file": "fits/A320-s0/train_outputs.npz",
+          "checkpoint_sha256": "0e2711b398e05950ee3f9963b9e7a236ac0fe776670a46a501e903d372ac4261",
+          "train_outputs_sha256": "3d576b4ca20be73dd0e9b3de4f6799c3a9a77c17eab5111ab83640454792d3ad",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.7809419496166484,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A320-s1",
+          "arm": "A320",
+          "seed": 1,
+          "checkpoint_file": "fits/A320-s1/model.pt",
+          "train_outputs_file": "fits/A320-s1/train_outputs.npz",
+          "checkpoint_sha256": "6bd112285bea61b0bc71b916638555a962363f101e39f6e0a4ddc7667132ca6a",
+          "train_outputs_sha256": "06aa53e515f816387dfdb40abb7a9891dcfb0ff2bf6dff8fcd3108ffa6773b0e",
+          "best_epoch": 5,
+          "best_val_macro_f1": 0.7809419496166484,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A320-s2",
+          "arm": "A320",
+          "seed": 2,
+          "checkpoint_file": "fits/A320-s2/model.pt",
+          "train_outputs_file": "fits/A320-s2/train_outputs.npz",
+          "checkpoint_sha256": "0d51ab030cc5ed326a6b03ef3ef75376f9f538008260ad8203c585e5e96da391",
+          "train_outputs_sha256": "cb1fdcf6489c260bee9952f3c0aae4f390268aeb337d4728d9347ee0c7656424",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.8288347597103358,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A40x80-s0",
+          "arm": "A40x80",
+          "seed": 0,
+          "checkpoint_file": "fits/A40x80-s0/model.pt",
+          "train_outputs_file": "fits/A40x80-s0/train_outputs.npz",
+          "checkpoint_sha256": "5e154dbd1fbc1c88c7a8c867450e6c76f9fa8a0ddd8ceb9cf5be5b7b7afcf92b",
+          "train_outputs_sha256": "ee24554bc96fffd1ca125ab3d97cfd831634a49991b194517b98e22337a405e2",
+          "best_epoch": 62,
+          "best_val_macro_f1": 0.7724061631139945,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A40x80-s1",
+          "arm": "A40x80",
+          "seed": 1,
+          "checkpoint_file": "fits/A40x80-s1/model.pt",
+          "train_outputs_file": "fits/A40x80-s1/train_outputs.npz",
+          "checkpoint_sha256": "8ae1d82052243e28c0e8cb39916fe70c833bbf61713a6f7a35105b5c0664497a",
+          "train_outputs_sha256": "31512f808e337c7d38927216feb30f699ce0b6cacf42c2d4b4bfc39350165c2b",
+          "best_epoch": 55,
+          "best_val_macro_f1": 0.7568207282913166,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A40x80-s2",
+          "arm": "A40x80",
+          "seed": 2,
+          "checkpoint_file": "fits/A40x80-s2/model.pt",
+          "train_outputs_file": "fits/A40x80-s2/train_outputs.npz",
+          "checkpoint_sha256": "ab041149f864486a87692ce0051bf3a3620c63446a365cb95ce6dec583e5f2bc",
+          "train_outputs_sha256": "9f5137dbfc4356e6e7225a4817a4c9992cf062d6ee75aea8363ad22f642a048a",
+          "best_epoch": 39,
+          "best_val_macro_f1": 0.7635634251364589,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "M320-s0",
+          "arm": "M320",
+          "seed": 0,
+          "checkpoint_file": "fits/M320-s0/model.pt",
+          "train_outputs_file": "fits/M320-s0/train_outputs.npz",
+          "checkpoint_sha256": "37e9b7def446604bbfcaaf912cf44cb63d89f6dc28d5ce37c5d9ce15ef031e98",
+          "train_outputs_sha256": "fa92f4ecc13456d1d13f3740b4a60103e8eefe5eafb58a07835b435210a24b14",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.8095238095238095,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "M320-s1",
+          "arm": "M320",
+          "seed": 1,
+          "checkpoint_file": "fits/M320-s1/model.pt",
+          "train_outputs_file": "fits/M320-s1/train_outputs.npz",
+          "checkpoint_sha256": "8e3e02b182370ea59b04a7dddaa91ca64ff7c9a4efc8eba6b635d2927bf64c90",
+          "train_outputs_sha256": "7d4440b6bd6b14bbdaee1eb264a0313bd883b57f7cfe0d97499f6bc48c565c42",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.7761685319289006,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "M320-s2",
+          "arm": "M320",
+          "seed": 2,
+          "checkpoint_file": "fits/M320-s2/model.pt",
+          "train_outputs_file": "fits/M320-s2/train_outputs.npz",
+          "checkpoint_sha256": "3390e207358e336f46f403da8a5d17e11eddadffcc96d626e041c0fab1640949",
+          "train_outputs_sha256": "3aacedfc13771006c5ede1fb7fa15b6de4906077a5015c89dbe280c044fcbfc4",
+          "best_epoch": 6,
+          "best_val_macro_f1": 0.7687138615408657,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "N320-s0",
+          "arm": "N320",
+          "seed": 0,
+          "checkpoint_file": "fits/N320-s0/model.pt",
+          "train_outputs_file": "fits/N320-s0/train_outputs.npz",
+          "checkpoint_sha256": "247628283e13ee30e78bd41be407a65e65b0d5489d78da8e0420a318a2813357",
+          "train_outputs_sha256": "a346e7f6d2f43808bc8ce87acfbed27d88b747b8b8f33e34c4a48b831af6942b",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.6216035208572522,
+          "n_parameters": 77932,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "N320-s1",
+          "arm": "N320",
+          "seed": 1,
+          "checkpoint_file": "fits/N320-s1/model.pt",
+          "train_outputs_file": "fits/N320-s1/train_outputs.npz",
+          "checkpoint_sha256": "cd585c666f7dcdbf719c85526629b4492c0418524acd7b56a3b7a3e257162f9a",
+          "train_outputs_sha256": "13fc28dbc43699e16684c9edac0d6e7390359f5970b23962817267a03973f832",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.7016894087069525,
+          "n_parameters": 77932,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "N320-s2",
+          "arm": "N320",
+          "seed": 2,
+          "checkpoint_file": "fits/N320-s2/model.pt",
+          "train_outputs_file": "fits/N320-s2/train_outputs.npz",
+          "checkpoint_sha256": "cdb1be709a19f23bf193233008d3bbbe352a8cb14c283fcff37bcbeb22f00c69",
+          "train_outputs_sha256": "46a5c6755d3b76b86809fd360f36dac24ac13f95e879cb58ea897f5c25004fa8",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.6964340516947418,
+          "n_parameters": 77932,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        }
+      ]
+    },
+    "geo_pub_2": {
+      "protocol": "GEO-PUB/2",
+      "config": {
+        "protocol": "GEO-PUB/2",
+        "source_protocol": "A1, frozen 2026-10-09",
+        "unknown_protocol": "U1-dev/1 families with GEO-PUB/1 link overrides",
+        "known": {
+          "train": {
+            "split": "train_nl",
+            "offset": 1680,
+            "n": 320
+          },
+          "val": {
+            "split": "val_nl",
+            "offset": 220,
+            "n": 80
+          },
+          "test_id": {
+            "split": "test_id_nl",
+            "offset": 140,
+            "n": 120
+          }
+        },
+        "unknown": {
+          "test_id": {
+            "first_seed": 960000,
+            "n": 120
+          }
+        },
+        "holdout_label": "swept_cw",
+        "calibration_fraction": 0.5,
+        "split_seed": 0,
+        "target_acceptance": 0.95,
+        "training_seeds": [
+          0,
+          1,
+          2
+        ],
+        "training": {
+          "batch": 16,
+          "width": 8,
+          "time_pool": 4,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "augment": true
+        },
+        "arms": {
+          "A320": {
+            "train_groups": 320,
+            "epochs": 10,
+            "view": "plan_ref"
+          },
+          "L320": {
+            "train_groups": 320,
+            "epochs": 40,
+            "view": "plan_ref"
+          }
+        },
+        "primary_arm": "L320",
+        "scorers": [
+          "msp",
+          "energy",
+          "mahalanobis",
+          "knn",
+          "vim"
+        ],
+        "mahalanobis_regularization": 0.1,
+        "knn_k": 5,
+        "vim_principal_dim": 64,
+        "plan_shift_hz": [
+          -1000000.0,
+          -500000.0,
+          -250000.0,
+          250000.0,
+          500000.0,
+          1000000.0
+        ],
+        "bootstrap": {
+          "n": 2000,
+          "seed": 20261208
+        },
+        "c_over_i_bins_db": [
+          5.0,
+          15.0,
+          25.0,
+          35.0
+        ]
+      },
+      "code_revision": "5a7a7e3c37a98afc199764caba84742b83b9f2f0",
+      "data_manifest_sha256": "b2e89bbc9310f77e2f1b86c7ba0ae1d67ef009335fa78939451d9bdb70058483",
+      "fits": [
+        {
+          "fit": "A320-s0",
+          "arm": "A320",
+          "seed": 0,
+          "checkpoint_file": "fits/A320-s0/model.pt",
+          "train_outputs_file": "fits/A320-s0/train_outputs.npz",
+          "checkpoint_sha256": "0e2711b398e05950ee3f9963b9e7a236ac0fe776670a46a501e903d372ac4261",
+          "train_outputs_sha256": "3d576b4ca20be73dd0e9b3de4f6799c3a9a77c17eab5111ab83640454792d3ad",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.7809419496166484,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A320-s1",
+          "arm": "A320",
+          "seed": 1,
+          "checkpoint_file": "fits/A320-s1/model.pt",
+          "train_outputs_file": "fits/A320-s1/train_outputs.npz",
+          "checkpoint_sha256": "6bd112285bea61b0bc71b916638555a962363f101e39f6e0a4ddc7667132ca6a",
+          "train_outputs_sha256": "06aa53e515f816387dfdb40abb7a9891dcfb0ff2bf6dff8fcd3108ffa6773b0e",
+          "best_epoch": 5,
+          "best_val_macro_f1": 0.7809419496166484,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "A320-s2",
+          "arm": "A320",
+          "seed": 2,
+          "checkpoint_file": "fits/A320-s2/model.pt",
+          "train_outputs_file": "fits/A320-s2/train_outputs.npz",
+          "checkpoint_sha256": "0d51ab030cc5ed326a6b03ef3ef75376f9f538008260ad8203c585e5e96da391",
+          "train_outputs_sha256": "cb1fdcf6489c260bee9952f3c0aae4f390268aeb337d4728d9347ee0c7656424",
+          "best_epoch": 9,
+          "best_val_macro_f1": 0.8288347597103358,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "L320-s0",
+          "arm": "L320",
+          "seed": 0,
+          "checkpoint_file": "fits/L320-s0/model.pt",
+          "train_outputs_file": "fits/L320-s0/train_outputs.npz",
+          "checkpoint_sha256": "dbfe2dbbbe5f0e4cfc77e097c37cd526c604d10347b6e405c6f7998aa1a5806a",
+          "train_outputs_sha256": "934a1c45a70e8cf88a3c2a3c964aae76f20dd439a0c790eb705f4a0308487523",
+          "best_epoch": 33,
+          "best_val_macro_f1": 0.8769230769230769,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "L320-s1",
+          "arm": "L320",
+          "seed": 1,
+          "checkpoint_file": "fits/L320-s1/model.pt",
+          "train_outputs_file": "fits/L320-s1/train_outputs.npz",
+          "checkpoint_sha256": "3d634a71bb8ccfb6bcd6b8788fe40324ece5ac94596c9215896714813023e46e",
+          "train_outputs_sha256": "2c980a9fcc6ffc4dd778d59e038cca5a06560311fd2dbe8b60d5723d867cb060",
+          "best_epoch": 34,
+          "best_val_macro_f1": 0.8683344305464121,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        },
+        {
+          "fit": "L320-s2",
+          "arm": "L320",
+          "seed": 2,
+          "checkpoint_file": "fits/L320-s2/model.pt",
+          "train_outputs_file": "fits/L320-s2/train_outputs.npz",
+          "checkpoint_sha256": "3609a8199c31bfa17e48f75755cb7f4aad50e13742c95778fae58dbe75f3a0a4",
+          "train_outputs_sha256": "214513e6de03b77ccd5849a4563eea3065448fd5b6d2852a05e11ffef6264333",
+          "best_epoch": 37,
+          "best_val_macro_f1": 0.8839458413926499,
+          "n_parameters": 78132,
+          "runtime": {
+            "python": "3.13.18",
+            "numpy": "2.5.5",
+            "torch": "2.15.0+cu132",
+            "torch_threads": 2
+          }
+        }
+      ]
+    },
+    "fiot_cnn2": {
+      "protocol": "FIOT-CNN/2",
+      "publisher_revision": "2ae2c4d092db5a86de3ecdc058d8c3f2cbf97c26",
+      "source_revision": "a63828a2343180022ed747f1056f8971256566b2",
+      "split_sha256": {
+        "train": "d295bababaa6938626be0fd43bc190479b6aec6d730ea4bb7cf3ec94cbb663b5",
+        "test": "7fa00209df88ec5bcf42c08f22e5f26dfe02f727be75375f7121360a65a51155"
+      },
+      "runtime": {
+        "python": "3.13.18",
+        "torch": "2.15.0+cu132",
+        "numpy": "2.5.5",
+        "torch_threads": 2
+      },
+      "statement": "No publisher-test image had been read when this record was written.",
+      "fits": [
+        {
+          "holdout": 2,
+          "seed": 0,
+          "selected_epoch": 10,
+          "state_sha256": "a431f40249e9a78b62b1c002393a5ce30e1e4e8fbf13377d32d31dc695894c22"
+        },
+        {
+          "holdout": 2,
+          "seed": 1,
+          "selected_epoch": 6,
+          "state_sha256": "d609973c3b4e87cd4d0ecbba01807923e9c7fbf18f571ab4bf0b14f43f51365e"
+        },
+        {
+          "holdout": 2,
+          "seed": 2,
+          "selected_epoch": 9,
+          "state_sha256": "419651d5fb19eb0ac8fb7f634427e95655fb1467d794bdc2bb57c52d2a43a333"
+        },
+        {
+          "holdout": 2,
+          "seed": 3,
+          "selected_epoch": 9,
+          "state_sha256": "2469ff53e20710f68b108b2ff5857dd472a71d44cda57c8c4fe56e827e197672"
+        },
+        {
+          "holdout": 2,
+          "seed": 4,
+          "selected_epoch": 10,
+          "state_sha256": "aefd0b36c3eeb659a976005baa4ec16aef373705fe4cea315986cd1ef4de5323"
+        },
+        {
+          "holdout": 2,
+          "seed": 5,
+          "selected_epoch": 8,
+          "state_sha256": "5e5c61c3fdacddc39c9a8af1d922fb0114b4106f90687f63c0574a69c312c08e"
+        },
+        {
+          "holdout": 2,
+          "seed": 6,
+          "selected_epoch": 8,
+          "state_sha256": "30b65f7d5f5d1b959477ec578cb4405c1d72cae548b493a4149397b659f98155"
+        },
+        {
+          "holdout": 2,
+          "seed": 7,
+          "selected_epoch": 6,
+          "state_sha256": "e71f421aa239dd067b66b7c6558e5315041be25a331d0dc1ceab1e6e88996639"
+        },
+        {
+          "holdout": 2,
+          "seed": 8,
+          "selected_epoch": 9,
+          "state_sha256": "aee8c294adad461b527e857994efcb218864bc6eb9fd010dab27dbdeb1b27c2f"
+        },
+        {
+          "holdout": 2,
+          "seed": 9,
+          "selected_epoch": 8,
+          "state_sha256": "cca14f926c7b16c164f43f57510667652f32c7db183603b0d49eaee86ea2ddce"
+        },
+        {
+          "holdout": 1,
+          "seed": 0,
+          "selected_epoch": 8,
+          "state_sha256": "ebeeff6ac2817d6ea28dad0292afd9b415ceaa6cac43396c87b3ddc0fa34d16a"
+        },
+        {
+          "holdout": 1,
+          "seed": 1,
+          "selected_epoch": 7,
+          "state_sha256": "97aeabb6ed86ab083feac7e982a776585cfb27ff9c85a26a9ae146e1a2fa2f53"
+        },
+        {
+          "holdout": 1,
+          "seed": 2,
+          "selected_epoch": 9,
+          "state_sha256": "2397347a25ab0d13c32d0e2ac37eec68e959c974be8addf3c48e4104f25c3657"
+        },
+        {
+          "holdout": 3,
+          "seed": 0,
+          "selected_epoch": 10,
+          "state_sha256": "20bdcac1db0ff207d0bc6232bb437a641ca5fe4fefa44e06e9da802daa43db02"
+        },
+        {
+          "holdout": 3,
+          "seed": 1,
+          "selected_epoch": 9,
+          "state_sha256": "04aaacfc8dc482bd25fbeab277b01fefe1d16241505db8f1c8f8727777405836"
+        },
+        {
+          "holdout": 3,
+          "seed": 2,
+          "selected_epoch": 7,
+          "state_sha256": "110c373f38e246ca23e670540707e62992d71d037460dc25823e0e348ab4760f"
+        },
+        {
+          "holdout": 4,
+          "seed": 0,
+          "selected_epoch": 10,
+          "state_sha256": "1239ace229822dfbea2f6b5f192cda6ebf0df36b962de6b8258bb41c43d49930"
+        },
+        {
+          "holdout": 4,
+          "seed": 1,
+          "selected_epoch": 8,
+          "state_sha256": "c67fa11ee0ea7ca097ff96a2d942d08ec7971f350c24afc277f03961ab5a7115"
+        },
+        {
+          "holdout": 4,
+          "seed": 2,
+          "selected_epoch": 9,
+          "state_sha256": "e8365de040ffaf9996c7bf624daa84147b125a819271cb679931ffaea7aff115"
+        },
+        {
+          "holdout": 5,
+          "seed": 0,
+          "selected_epoch": 9,
+          "state_sha256": "ba8a5d676065c5b04b252918b853db88f905df0385aa8cdcef46a2a6efbeb970"
+        },
+        {
+          "holdout": 5,
+          "seed": 1,
+          "selected_epoch": 9,
+          "state_sha256": "f1e997a8f70d65758880787f2b02fc76afbd50a11d6e745b9a057a3e8bcac5db"
+        },
+        {
+          "holdout": 5,
+          "seed": 2,
+          "selected_epoch": 8,
+          "state_sha256": "cf822cd38f2b3b4990a24adf351ae93a0cce1fada17be3947ba0f43a8cb3a9db"
+        },
+        {
+          "holdout": 6,
+          "seed": 0,
+          "selected_epoch": 8,
+          "state_sha256": "fff9c6f2cf6662a0b1b027873b3f67a8ac91b609b3f981e8face5eabab4ffeeb"
+        },
+        {
+          "holdout": 6,
+          "seed": 1,
+          "selected_epoch": 8,
+          "state_sha256": "12959042d3bca0bbdd3bd38f8c7251fb0e76add290d50b9f6309f51d956a9308"
+        },
+        {
+          "holdout": 6,
+          "seed": 2,
+          "selected_epoch": 8,
+          "state_sha256": "f29f0d4dc653b62f20900efc22f63d7b078b4fcee118d1c85f1dc74ad6522408"
+        },
+        {
+          "holdout": 7,
+          "seed": 0,
+          "selected_epoch": 10,
+          "state_sha256": "919c0b9545a596e47f54d601b6199f1685f21561dafb527cdcc688419a4ba294"
+        },
+        {
+          "holdout": 7,
+          "seed": 1,
+          "selected_epoch": 8,
+          "state_sha256": "274a3cf8974637bc780ee3314ae10cc7d86941d7a11a12c025b6a5fd46a47467"
+        },
+        {
+          "holdout": 7,
+          "seed": 2,
+          "selected_epoch": 8,
+          "state_sha256": "35a6ae7333fce0791f4e15ad91138b57a7f2f85dad2bd3d37b5979d489c093db"
+        },
+        {
+          "holdout": 8,
+          "seed": 0,
+          "selected_epoch": 9,
+          "state_sha256": "f7df6b64d41264c9b5ccf5ba058e145dac2d462e2240e061dd46d4e71effe633"
+        },
+        {
+          "holdout": 8,
+          "seed": 1,
+          "selected_epoch": 9,
+          "state_sha256": "8da3d58753ee463a78fb581d91172cacb488747787d980c9da21c978e64e7095"
+        },
+        {
+          "holdout": 8,
+          "seed": 2,
+          "selected_epoch": 9,
+          "state_sha256": "f6a953ccf98e5557022ca5fe8ccf3ff2ac3a5f5b90dce222dc9c282f8f063eeb"
+        }
+      ]
+    },
+    "cpu_delivery": {
+      "campaign": "CPU-delivery-B1/1",
+      "fits": [
+        {
+          "record": "seed-0.json",
+          "protocol": "B1-dev/2",
+          "training_seed": 0,
+          "configured_epochs": 10,
+          "selected_epoch": "NOT STATED",
+          "checkpoint_sha256": "93771dd221f1709897721d9d76319a5069745f407f43f5446930d6b7f0587dac",
+          "n_parameters": 78132,
+          "training_source_revision": "4f4b74aaa78d5bc3942e57ac6bdf4775d5b83b85",
+          "runtime": {
+            "python": "3.12.14",
+            "numpy": "2.3.5",
+            "torch": "2.15.0+cpu",
+            "device": "cpu"
+          },
+          "training_history": [
+            {
+              "epoch": 0,
+              "train_loss": 1.8485045650470182,
+              "val_macro_f1": 0.1
+            },
+            {
+              "epoch": 1,
+              "train_loss": 1.5357893600403887,
+              "val_macro_f1": 0.14583333333333334
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.3931953464664004,
+              "val_macro_f1": 0.2995675239303425
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.1435369440594558,
+              "val_macro_f1": 0.6062780559576235
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.8725884837924309,
+              "val_macro_f1": 0.6242823992823994
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.7100492400943108,
+              "val_macro_f1": 0.698742516892163
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.5957832231461627,
+              "val_macro_f1": 0.5605988391211016
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.5448355558533339,
+              "val_macro_f1": 0.7125
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.5132987236826675,
+              "val_macro_f1": 0.7128679994918171
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.5054894250893743,
+              "val_macro_f1": 0.7279790439095841
+            }
+          ]
+        },
+        {
+          "record": "seed-1.json",
+          "protocol": "B1-dev/2",
+          "training_seed": 1,
+          "configured_epochs": 10,
+          "selected_epoch": "NOT STATED",
+          "checkpoint_sha256": "45e6991cd8b883e10f4b19756571f9688252d63ae896149e71c8541e738ec20c",
+          "n_parameters": 78132,
+          "training_source_revision": "4f4b74aaa78d5bc3942e57ac6bdf4775d5b83b85",
+          "runtime": {
+            "python": "3.12.14",
+            "numpy": "2.3.5",
+            "torch": "2.15.0+cpu",
+            "device": "cpu"
+          },
+          "training_history": [
+            {
+              "epoch": 0,
+              "train_loss": 1.762468524698941,
+              "val_macro_f1": 0.1
+            },
+            {
+              "epoch": 1,
+              "train_loss": 1.3049315259141743,
+              "val_macro_f1": 0.1
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.9900444997181682,
+              "val_macro_f1": 0.4659289758106021
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.7571304016893015,
+              "val_macro_f1": 0.6463963963963963
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.6930564105885584,
+              "val_macro_f1": 0.5612789987789988
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.6907277744521135,
+              "val_macro_f1": 0.4941228480782233
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.6250465013695963,
+              "val_macro_f1": 0.7291267942583732
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.48996228504480804,
+              "val_macro_f1": 0.6030152643055868
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.5221075209431678,
+              "val_macro_f1": 0.7067041077338561
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.5203865807761187,
+              "val_macro_f1": 0.7080883515094042
+            }
+          ]
+        },
+        {
+          "record": "seed-2.json",
+          "protocol": "B1-dev/2",
+          "training_seed": 2,
+          "configured_epochs": 10,
+          "selected_epoch": "NOT STATED",
+          "checkpoint_sha256": "f303b94169a9ac2479919f0d75d9596e5107d67c8a73552c0ec1bbec7def8584",
+          "n_parameters": 78132,
+          "training_source_revision": "4f4b74aaa78d5bc3942e57ac6bdf4775d5b83b85",
+          "runtime": {
+            "python": "3.12.14",
+            "numpy": "2.3.5",
+            "torch": "2.15.0+cpu",
+            "device": "cpu"
+          },
+          "training_history": [
+            {
+              "epoch": 0,
+              "train_loss": 2.2805650976468934,
+              "val_macro_f1": 0.1
+            },
+            {
+              "epoch": 1,
+              "train_loss": 1.6028012404651761,
+              "val_macro_f1": 0.1
+            },
+            {
+              "epoch": 2,
+              "train_loss": 1.3743032449446384,
+              "val_macro_f1": 0.11979166666666666
+            },
+            {
+              "epoch": 3,
+              "train_loss": 1.1306132700458262,
+              "val_macro_f1": 0.5790642393320965
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.8250739315770707,
+              "val_macro_f1": 0.45615656417286854
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.7258492378318835,
+              "val_macro_f1": 0.67890559732665
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.6228966879769691,
+              "val_macro_f1": 0.6843915035913755
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.5945078434434327,
+              "val_macro_f1": 0.6709150687809224
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.5636571253995476,
+              "val_macro_f1": 0.728657581453634
+            },
+            {
+              "epoch": 9,
+              "train_loss": 0.5459821621576945,
+              "val_macro_f1": 0.6987080103359173
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

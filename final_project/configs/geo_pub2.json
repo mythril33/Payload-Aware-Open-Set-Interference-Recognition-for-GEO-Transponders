@@ -1,0 +1,86 @@
+{
+  "protocol": "GEO-PUB/2",
+  "source_protocol": "A1, frozen 2026-10-09",
+  "unknown_protocol": "U1-dev/1 families with GEO-PUB/1 link overrides",
+  "known": {
+    "train": {
+      "split": "train_nl",
+      "offset": 1680,
+      "n": 320
+    },
+    "val": {
+      "split": "val_nl",
+      "offset": 220,
+      "n": 80
+    },
+    "test_id": {
+      "split": "test_id_nl",
+      "offset": 140,
+      "n": 120
+    }
+  },
+  "unknown": {
+    "test_id": {
+      "first_seed": 960000,
+      "n": 120
+    }
+  },
+  "holdout_label": "swept_cw",
+  "calibration_fraction": 0.5,
+  "split_seed": 0,
+  "target_acceptance": 0.95,
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "training": {
+    "batch": 16,
+    "width": 8,
+    "time_pool": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "augment": true
+  },
+  "arms": {
+    "A320": {
+      "train_groups": 320,
+      "epochs": 10,
+      "view": "plan_ref"
+    },
+    "L320": {
+      "train_groups": 320,
+      "epochs": 40,
+      "view": "plan_ref"
+    }
+  },
+  "primary_arm": "L320",
+  "scorers": [
+    "msp",
+    "energy",
+    "mahalanobis",
+    "knn",
+    "vim"
+  ],
+  "mahalanobis_regularization": 0.1,
+  "knn_k": 5,
+  "vim_principal_dim": 64,
+  "plan_shift_hz": [
+    -1000000.0,
+    -500000.0,
+    -250000.0,
+    250000.0,
+    500000.0,
+    1000000.0
+  ],
+  "bootstrap": {
+    "n": 2000,
+    "seed": 20261208
+  },
+  "c_over_i_bins_db": [
+    5.0,
+    15.0,
+    25.0,
+    35.0
+  ]
+}

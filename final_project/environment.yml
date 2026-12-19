@@ -1,0 +1,42 @@
+# Recorded run environment of the GEO-PUB/1 and GEO-PUB/2 results in this package.
+#
+# Source of the versions: results/raw_seed_outputs/geo_pub_1/FREEZE.json and
+# geo_pub_2/FREEZE.json, fits[*].runtime {python 3.13.18, numpy 2.5.5,
+# torch 2.15.0+cu132, torch_threads 2}; scipy and matplotlib versions are those
+# of the paper environment the package was built with (/opt/geovenv, Python
+# 3.13.18). The recorded torch wheel string is 2.15.0+cu132 and torch_threads 2
+# (FREEZE.json fits[*].runtime); CPU execution with OMP_NUM_THREADS=2 is stated
+# in the paper (Section 10) and the reproduction guide, not in FREEZE.json.
+# CPU model and RAM: NOT STATED in the records.
+#
+# Seed configuration (a 'seeds' key is not valid conda YAML, so it is kept
+# here as a comment and machine-readably in the sibling file seeds.json):
+#   training_seeds: [0, 1, 2]            configs/geo_pub.json, configs/geo_pub2.json
+#   split_seed: 0                        configs/geo_pub*.json (validation permutation)
+#   bootstrap: {n: 2000, seed: 20261208} configs/geo_pub*.json
+#   torch_threads: 2                     FREEZE.json fits[*].runtime
+#   PYTHONHASHSEED=0 is set by demo/run_demo.py for the audit subprocess only.
+#
+# Alternative environments mentioned elsewhere (not the recorded one; results
+# are not guaranteed bit-identical there, see README.md "Limits"):
+#   - repository README.md (CPU experiment): Python 3.12 + torch 2.15.0+cpu
+#     from the PyTorch CPU index;
+#   - repository CI workflows (.github/workflows/*): Python 3.12 + torch 2.14.1+cpu;
+#   - cpu_delivery_2026-11-04 records: Python 3.12.14, numpy 2.3.5, torch 2.15.0+cpu;
+#   - the demo and the Masaustu launchers need only numpy, scipy, matplotlib
+#     (no torch): Masaustu/KUR.bat or kur.sh creates .venv_demo with the pins below.
+name: geo-final-project
+channels:
+  - defaults
+dependencies:
+  - python=3.13.18
+  - pip
+  - pip:
+      - numpy==2.5.5
+      - scipy==1.18.1
+      - matplotlib==3.11.2
+      # recorded wheel string 2.15.0+cu132 (FREEZE.json); CPU execution per the paper.
+      # Install the plain PyPI wheel (below) or the exact +cu132 build from the
+      # PyTorch package index; checkpoint bit-identity was shown for the
+      # recorded build only (docs/guides/geo_pub_yeniden_uretim.md).
+      - torch==2.15.0
