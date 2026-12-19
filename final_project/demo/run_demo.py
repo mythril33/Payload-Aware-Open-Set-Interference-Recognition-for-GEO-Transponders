@@ -28,7 +28,12 @@ Steps of the plain demo:
    generated table row appears verbatim in the manuscript copy.  The GEO-PUB/2 audit cannot run
    inside the package because ``audit.py`` resolves the GEO-PUB/1 development artefacts at the
    fixed repository path ``docs/results/geo_pub_1``; it is run from the repository root only.
-3. The captured stdout of the action is compared byte for byte with ``demo/expected_output.txt``.
+3. The captured stdout of the action is compared with ``demo/expected_output.txt`` after a
+   platform normalisation: CRLF -> LF, trailing whitespace removed, and backslashes replaced by
+   forward slashes (the frozen audit prints its ``--paper`` argument as a ``Path``, which Windows
+   renders as ``paper\\source\\geo_cnn_paper.md``; the content is otherwise identical).  On a
+   mismatch the demo prints a unified diff and writes ``demo/last_run_stdout.txt`` and
+   ``demo/last_run_stderr.txt`` for diagnosis.
 
 Exit codes: 0 ok, 2 input mismatch, 3 output (or figure) mismatch, 4 missing dependency.
 
@@ -42,6 +47,7 @@ stdout layout of a passing run (deterministic; the machine-specific root path go
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import importlib.util
 import json
@@ -58,6 +64,8 @@ EXPECTED_OUTPUT = f"{DEMO_DIR}/expected_output.txt"
 EXPECTED_OUTPUT_SHA = f"{DEMO_DIR}/expected_output.sha256"
 EXPECTED_FIGURES_SHA = f"{DEMO_DIR}/expected_figures.sha256"
 OUT_FIGURES = f"{DEMO_DIR}/out_figures"
+LAST_STDOUT = f"{DEMO_DIR}/last_run_stdout.txt"
+LAST_STDERR = f"{DEMO_DIR}/last_run_stderr.txt"
 GENERATED = (INPUT_MANIFEST, EXPECTED_OUTPUT, EXPECTED_OUTPUT_SHA, EXPECTED_FIGURES_SHA)
 MANIFEST_FORMAT = "final_project-demo-input-manifest/1"
 
@@ -136,7 +144,9 @@ def is_score_table(rel: str) -> bool:
 def subprocess_env() -> dict:
     env = dict(os.environ)
     env.update({"OMP_NUM_THREADS": "2", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1",
-                "PYTHONIOENCODING": "utf-8", "MPLBACKEND": "Agg"})
+                "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "MPLBACKEND": "Agg"})
+    # PYTHONUTF8=1: the frozen audit reads tables.md and the manuscript with the locale default
+    # encoding; on a Windows console that is cp1252 and both files contain UTF-8 characters.
     return env
 
 
@@ -283,6 +293,32 @@ def run_action() -> subprocess.CompletedProcess:
                           env=subprocess_env())
 
 
+def normalise_output(text: str) -> str:
+    """Platform-independent form of the action's stdout: LF line endings, no trailing whitespace,
+    forward slashes.  Windows renders the audit's ``Path`` argument with backslashes."""
+    lines = [line.rstrip().replace("\\", "/") for line in text.replace("\r\n", "\n").split("\n")]
+    while lines and lines[-1] == "":
+        lines.pop()
+    return "\n".join(lines) + "\n"
+
+
+def write_last_run(proc: subprocess.CompletedProcess) -> None:
+    for rel, text in ((LAST_STDOUT, proc.stdout), (LAST_STDERR, proc.stderr)):
+        try:
+            (ROOT / rel).write_bytes(text.encode("utf-8", "replace"))
+        except OSError as exc:  # read-only media: diagnosis file is optional
+            warn(f"could not write {rel}: {exc}")
+
+
+def unified_diff(actual: str, expected: str, limit: int = 40) -> str:
+    diff = difflib.unified_diff(expected.splitlines(), actual.splitlines(), "expected_output.txt",
+                                "actual stdout", lineterm="", n=1)
+    lines = list(diff)
+    if len(lines) > limit:
+        lines = lines[:limit] + [f"... ({len(lines) - limit} more diff lines; full stdout in {LAST_STDOUT})"]
+    return "\n".join(lines)
+
+
 def first_difference(actual: str, expected: str) -> str:
     got, want = actual.splitlines(), expected.splitlines()
     for i, (a, b) in enumerate(zip(got, want), start=1):
@@ -301,19 +337,23 @@ def run_demo_action_or_exit() -> None:
     if not expected_path.is_file():
         warn(f"expected output missing: {EXPECTED_OUTPUT} (produced by `python demo/run_demo.py --record`)")
         sys.exit(EXIT_OUTPUT)
-    expected = expected_path.read_bytes().decode("utf-8")
+    expected = normalise_output(expected_path.read_bytes().decode("utf-8"))
     proc = run_action()
     sys.stdout.write(proc.stdout)
     sys.stdout.flush()
     if proc.returncode != 0:
-        say(f"DEMO FAIL: action exited {proc.returncode}")
+        write_last_run(proc)
+        say(f"DEMO FAIL: action exited {proc.returncode} (stderr saved to {LAST_STDERR})")
         warn(proc.stderr[-4000:])
         sys.exit(EXIT_OUTPUT)
-    actual_bytes = proc.stdout.encode("utf-8")
-    if actual_bytes != expected.encode("utf-8"):
-        say("OUTPUT MISMATCH: " + first_difference(proc.stdout, expected))
+    actual = normalise_output(proc.stdout)
+    if actual != expected:
+        write_last_run(proc)
+        say("OUTPUT MISMATCH: " + first_difference(actual, expected))
+        say(unified_diff(actual, expected))
+        say(f"(actual stdout saved to {LAST_STDOUT}, stderr to {LAST_STDERR})")
         sys.exit(EXIT_OUTPUT)
-    say(f"DEMO PASS sha256={sha256_bytes(actual_bytes)}")
+    say(f"DEMO PASS sha256={sha256_bytes(actual.encode('utf-8'))}")
 
 
 # ---------------------------------------------------------------------------
@@ -469,7 +509,7 @@ def record(force: bool) -> None:
     if proc.returncode != 0:
         warn(proc.stderr[-4000:])
         raise SystemExit(f"action exited {proc.returncode}; nothing recorded for the output")
-    output = proc.stdout.encode("utf-8")
+    output = normalise_output(proc.stdout).encode("utf-8")
     (ROOT / EXPECTED_OUTPUT).write_bytes(output)
     digest = sha256_bytes(output)
     (ROOT / EXPECTED_OUTPUT_SHA).write_bytes(f"{digest}  expected_output.txt\n".encode("utf-8"))

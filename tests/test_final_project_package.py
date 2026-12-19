@@ -514,6 +514,21 @@ def test_demo_action_stdout_equals_expected_output():
     assert proc.stdout.encode("utf-8") == expected, "audit stdout differs from demo/expected_output.txt"
 
 
+def test_demo_comparison_is_platform_independent():
+    """Windows renders the audit's --paper Path with backslashes and CRLF line endings; the demo
+    must normalise both before comparing (regression: exit code 3 on a Windows desktop run)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_demo_under_test", PACKAGE / "demo" / "run_demo.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    expected = (PACKAGE / "demo" / "expected_output.txt").read_text(encoding="utf-8")
+    windows = expected.replace("paper/source/geo_cnn_paper.md", "paper\\source\\geo_cnn_paper.md")
+    windows = windows.replace("\n", "\r\n") + "\r\n"
+    assert module.normalise_output(windows) == module.normalise_output(expected) == expected
+    assert module.normalise_output(expected.replace("231", "999")) != expected
+    assert "PYTHONUTF8" in module.subprocess_env()
+
+
 def test_demo_full_run_matches_expected_output():
     if np is None:
         pytest.skip("numpy is unavailable; the demo requires numpy")

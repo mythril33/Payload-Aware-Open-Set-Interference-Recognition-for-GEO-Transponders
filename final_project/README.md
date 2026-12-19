@@ -173,8 +173,14 @@ DEMO PASS sha256=b4a12a071c0e31b22868c2c325813c5225785b5b4df5b4bdd6e3a3444c1a8f9
 
 The sha256 after `DEMO PASS` is the value in `demo/expected_output.sha256`.
 Runtime is a few seconds on CPU. Exit codes: 0 pass, 2 input mismatch (the
-differing path is printed), 3 output mismatch (the first differing line is
-printed), 4 missing dependency. `python demo/run_demo.py --self-test` prints
+differing path is printed), 3 output mismatch (the first differing line and a
+unified diff are printed, and the actual output is saved to
+`demo/last_run_stdout.txt` / `demo/last_run_stderr.txt`), 4 missing dependency.
+The comparison is platform independent: CRLF line endings, trailing whitespace
+and backslashes are normalised before comparing, because the frozen audit prints
+its `--paper` argument as a `Path` and Windows renders that with backslashes.
+There is no graphical interface: the demo is a console check whose evidence is
+the printed text above. `python demo/run_demo.py --self-test` prints
 the manifest counts and the environment versions and runs no action. If the
 live run fails, follow `demo/fallback/README.md` (cached output, committed
 figures; no video is stored in the package).

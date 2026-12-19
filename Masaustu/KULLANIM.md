@@ -55,6 +55,9 @@ kurmaz. Yeniden çalıştırmak zararsızdır (var olan ortamı kullanır).
 
 ## Adım 3: DEMO_CALISTIR.bat
 
+Not: Demonun grafik arayüzü yoktur. Siyah komut penceresinde yazan metin demonun
+kendisidir; başarılı bitiş `DEMO PASS sha256=...` satırıdır.
+
 1. `DEMO_CALISTIR.bat` dosyasına **çift tıklayın**.
 2. Demo birkaç saniye sürer (işlemcide). Beklenen ekran:
 
@@ -109,7 +112,7 @@ Pencerenin sonundaki `(exit code N)` satırına bakın:
 | `ERROR: the demo environment ... does not exist` (exit code 3) | `KUR.bat` henüz çalıştırılmamış. | Önce `KUR.bat`, sonra `DEMO_CALISTIR.bat`. |
 | `missing dependency: ...` (exit code 4) | `.venv_demo` içinde paketler eksik. | `KUR.bat` dosyasını yeniden çalıştırın. |
 | `INPUT MISMATCH` ve dosya yolları (exit code 2) | Paketteki bir dosya kayıtlı özetle uyuşmuyor (örneğin bir düzenleyiciyle yeniden kaydedilmiş, satır sonları değişmiş). | Zip'i temiz bir klasöre yeniden açın. Dosyaları düzenlemeyin. |
-| `OUTPUT MISMATCH: line N` veya `DEMO FAIL: action exited N` (exit code 3) | Denetim çalıştı ama çıktısı kayıtlı çıktıdan farklı. | Yazılan `expected`/`actual` satırlarını not alın; `final_project\demo\fallback\README.md` dosyasındaki yedek anlatımı kullanın. |
+| `OUTPUT MISMATCH: line N` veya `DEMO FAIL: action exited N` (exit code 3) | Denetim çalıştı ama çıktısı kayıtlı çıktıdan farklı. | Pencerede yazılan farkı (`---`/`+++` ile başlayan satırlar) ve `final_project\demo\last_run_stdout.txt`, `last_run_stderr.txt` dosyalarını saklayın; yedek anlatım `final_project\demo\fallback\README.md` dosyasındadır. 19 Aralık 2026'dan önce indirilen zip'te bu hata Windows'ta her zaman çıkıyordu (yol ayırıcı `\` farkı); güncel zip'i kullanın. |
 
 Hiçbir durumda `final_project` içindeki dosyaları elle düzeltmeyin; demo, dosyaların
 değişmediğini kanıtlamak için vardır. Canlı demo çalışmazsa gösterilecekler
