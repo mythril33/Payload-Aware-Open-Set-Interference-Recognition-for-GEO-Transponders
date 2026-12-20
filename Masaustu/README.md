@@ -25,8 +25,8 @@ directory: `./final_project` (extracted bundle) first, then `../final_project`
 (exit 2; `SIMULATOR` also exit 2 when the HTML file itself is missing), if no suitable
 Python is found (`KUR`, exit 3), if `.venv_demo` is missing (`DEMO_CALISTIR`/`SEKILLER`/
 `PANO`, exit 3), if the venv or the demo pip step fails (`KUR`, exit 4/5), if the demo
-packages installed but the second pip step (streamlit) failed (`KUR`, exit 6, with a
-WARNING that `PANO` will not work while the demo and the figures do), or if streamlit is
+packages installed but the second pip step (streamlit) failed or was skipped (`KUR`, exit 6,
+with a WARNING that `PANO` will not work while the demo and the figures do), or if streamlit is
 not importable from `.venv_demo` (`PANO`, exit 4, pointing to `KUR`). Otherwise the run
 launchers exit with the demo's own code: 0 pass, 2 input mismatch, 3 output or figure
 mismatch, 4 missing dependency (`final_project/demo/run_demo.py`); `PANO` exits with
@@ -46,10 +46,23 @@ recorded paper environment (`final_project/environment.yml`); on PyPI `numpy 2.5
 and `scipy 1.18.1` declare `Requires-Python >=3.12` (`matplotlib 3.11.2` `>=3.11`),
 so a Python 3.11 interpreter cannot install them and the launchers refuse it with a
 message instead of letting `pip` fail later. The recorded environment used Python
-3.13.18. Windows: install from python.org and tick "Add python.exe to PATH"; the
-batch files try the python.org launcher `py -3` first, then `python`. Linux/macOS:
-`python3` is tried first, then `python3.13`, `python3.12`, `python`; Debian/Ubuntu
-may additionally need `python3-venv`.
+3.13.18.
+
+The dashboard step is narrower: `pyarrow`, a streamlit dependency, publishes prebuilt
+wheels only for 64-bit Python 3.10 to 3.14 (PyPI, checked 2026-12-20; Windows: AMD64
+only), while `numpy 2.5.5` also ships 3.15, 32-bit and ARM64 wheels. On a Python
+without a pyarrow wheel, pip tries to compile pyarrow from source and fails (observed on
+a Windows machine on 2026-12-20: `Failed building wheel for pyarrow`,
+`CMAKE_C_COMPILER not set`). `KUR` therefore prefers an interpreter that can run the
+dashboard (`py -3.13`, `py -3.12`, `py -3.14` on Windows; `python3.13`, `python3.12`,
+`python3.14` on Linux/macOS), falls back to any Python 3.12+ (`py -3`/`python`, or
+`python3`/`python`) for the demo alone, installs the dashboard packages with
+`--only-binary=:all:` so that no source build is ever attempted, skips that step with a
+WARNING and exit 6 when the environment's Python cannot have prebuilt wheels, and
+recreates its own `.venv_demo` when an earlier run created it with such a Python while a
+suitable interpreter is now available. Windows: install the 64-bit Python 3.13 from
+python.org and tick "Add python.exe to PATH". Debian/Ubuntu may additionally need
+`python3-venv`.
 
 ### Windows batch files
 
@@ -176,7 +189,7 @@ run and exit code:
 
 | Command (repository root) | Expected last line | Exit code |
 |---|---|---|
-| `bash Masaustu/kur.sh` (needs PyPI access) | `INSTALL DONE. Next: run demo_calistir.sh (demo), sekiller.sh (figures) or pano.sh (dashboard).`; a run whose only failure is the streamlit install prints a three-line block starting `WARNING: pip install of streamlit==1.65.0 failed ...` (stderr) instead of INSTALL DONE | 0 (6 when only the streamlit install failed) |
+| `bash Masaustu/kur.sh` (needs PyPI access) | `INSTALL DONE. Next: run demo_calistir.sh (demo), sekiller.sh (figures) or pano.sh (dashboard).`; a run whose only failure is the streamlit install prints a WARNING block (stderr) starting `WARNING: pip install of streamlit==1.65.0 failed ...` or, when the step was skipped for a Python without prebuilt pyarrow wheels, `WARNING: the dashboard packages were NOT installed. ...` instead of INSTALL DONE | 0 (6 when only the streamlit install failed or was skipped) |
 | `bash Masaustu/demo_calistir.sh` | `RESULT: demo passed (exit code 0).`, preceded by `DEMO PASS sha256=b4a12a07...` | 0 |
 | `bash Masaustu/sekiller.sh` | `RESULT: figures step passed (exit code 0). PNG files: <path>/final_project/demo/out_figures/` followed by two explanatory lines; before it `FIGURES PASS 12/12 identical to the recorded sha256` or `FIGURES PASS WITH TOOLCHAIN DIFFERENCES ...` | 0 |
 | `bash Masaustu/pano.sh` (interactive; stop with Ctrl+C) | before the server starts: `The dashboard opens in the browser at http://127.0.0.1:8501`; after Ctrl+C: `RESULT: dashboard server stopped (exit code N).` plus two explanatory lines | streamlit's own code |

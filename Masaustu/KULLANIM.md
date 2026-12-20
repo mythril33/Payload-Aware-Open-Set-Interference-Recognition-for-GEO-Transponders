@@ -27,10 +27,17 @@ veya parantez olması sorun değildir (örneğin `GEO_Final_Project_Masaustu (1)
 ## Adım 1: Python kurun (bir kez)
 
 1. Tarayıcıda https://www.python.org/downloads/ adresine gidin.
-2. **Python 3.12 veya daha yeni** bir sürüm indirin (sarı "Download Python 3.x.y"
-   düğmesi). 3.11 ve daha eski sürümler çalışmaz: demonun kullandığı sabitlenmiş
-   numpy 2.5.5 ve scipy 1.18.1 paketleri Python 3.12 veya daha yenisini ister.
-   Kayıtlı deney ortamı Python 3.13.18 idi.
+2. **64-bit Python 3.13** indirin: sayfadaki sarı düğme en yeni sürümü verir, onu
+   değil https://www.python.org/downloads/windows/ sayfasından "Python 3.13.x"
+   altındaki **"Windows installer (64-bit)"** bağlantısını kullanın. Neden 3.13:
+   demo için Python 3.12 veya daha yenisi yeter (numpy 2.5.5 ve scipy 1.18.1 bunu
+   ister; 3.11 ve eskisi çalışmaz), ama pano için streamlit'in bağımlılığı olan
+   pyarrow yalnızca 64-bit Python 3.12, 3.13 ve 3.14 için hazır Windows paketi
+   yayımlıyor (PyPI, 20 Aralık 2026). Daha yeni bir Python'da (örneğin 3.15) ya da
+   32-bit Python'da pip pyarrow'u kaynaktan derlemeye çalışır ve "Failed building
+   wheel for pyarrow" / "CMAKE_C_COMPILER not set" hatasıyla durur. Kayıtlı deney
+   ortamı Python 3.13.18 idi. Birden fazla Python kurulu olabilir; `KUR.bat` önce
+   `py -3.13`, `py -3.12`, `py -3.14` dener, yoksa en yeni Python'u alır.
 3. Kurulum penceresinin en altındaki **"Add python.exe to PATH"** kutusunu mutlaka
    işaretleyin, sonra "Install Now" düğmesine basın.
 4. Kurulum bitince pencereyi kapatın. Bilgisayarı yeniden başlatmak gerekmez.
@@ -45,24 +52,32 @@ uygun değilse söyler.
    yer), `python: ...` (bulunan Python), `creating "...\.venv_demo" ...`,
    `installing: numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2`, ardından pip'in
    indirme satırları (internet hızına göre 1-5 dakika), sonra ikinci bir kurulum:
-   `installing: streamlit==1.65.0   (dashboard, PANO.bat; numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2 restated so pip keeps them)`
+   `installing: streamlit==1.65.0   (dashboard, PANO.bat; numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2 restated so pip keeps them; prebuilt wheels only)`
    ve yine pip satırları (demo paketlerinin sürümleri aynı komutta yinelenir; bu adım onları değiştiremez)
-   (streamlit'in bağımlılıkları pandas, pyarrow, altair, protobuf vb. ile birlikte gelir).
+   (streamlit'in bağımlılıkları pandas, pyarrow, altair, protobuf vb. ile birlikte gelir; yalnızca
+   hazır paketler kurulur, kaynaktan derleme denenmez). `.venv_demo` içindeki Python 64-bit
+   3.12–3.14 değilse bu adım atlanır: `skipping: streamlit==1.65.0 (this Python has no prebuilt pyarrow wheels; ...)`.
 3. Başarılı bitişte `versions in .venv_demo:` altında sürümler (python, numpy, scipy,
    matplotlib, streamlit) ve
    `INSTALL DONE. Next: double-click DEMO_CALISTIR.bat (demo), SEKILLER.bat (figures) or PANO.bat (dashboard).`
    satırı görünür; en altta `(exit code 0) Press any key to close this window.`
    yazar. Bir tuşa basıp pencereyi kapatın.
 
-Yalnızca ikinci kurulum (streamlit) başarısız olursa pencere
-`WARNING: pip install of streamlit==1.65.0 failed. The dashboard launcher PANO.bat will NOT work.`
-uyarısıyla ve `(exit code 6)` ile biter. Bu durumda demo ve şekiller (`DEMO_CALISTIR.bat`,
-`SEKILLER.bat`) çalışır, yalnızca pano (`PANO.bat`) çalışmaz; interneti denetleyip
-`KUR.bat` dosyasını yeniden çalıştırın.
+Yalnızca ikinci kurulum (streamlit) başarısız olur ya da atlanırsa pencere
+`WARNING: pip install of streamlit==1.65.0 failed. ...` ya da
+`WARNING: the dashboard packages were NOT installed. ...` uyarısıyla ve `(exit code 6)`
+ile biter. Bu durumda demo ve şekiller (`DEMO_CALISTIR.bat`, `SEKILLER.bat`) çalışır,
+yalnızca pano (`PANO.bat`) çalışmaz. En sık neden, `.venv_demo` içindeki Python'un
+64-bit 3.12–3.14 olmaması (örneğin 3.15 ya da 32-bit): Adım 1'deki gibi 64-bit Python 3.13
+kurup `KUR.bat` dosyasını yeniden çalıştırın; `py -3.13` bulunur ve `.venv_demo`
+bu Python ile yeniden oluşturulur (önce `the existing "...\.venv_demo" uses a Python
+without prebuilt dashboard wheels; recreating it with py -3.13 ...` yazar). Python uygunsa
+neden internettir: bağlantıyı denetleyip yeniden çalıştırın.
 
 `KUR.bat` yalnızca `.bat` dosyalarının yanına `.venv_demo` adlı bir klasör oluşturur ve
 içine önce üç demo paketini, sonra streamlit'i PyPI'dan indirir. Başka hiçbir şey indirmez
-ve değiştirmez; torch kurmaz. Yeniden çalıştırmak zararsızdır (var olan ortamı kullanır).
+ve değiştirmez; torch kurmaz. Yeniden çalıştırmak zararsızdır: var olan ortamı kullanır,
+yalnızca yukarıdaki durumda kendi oluşturduğu `.venv_demo` klasörünü silip yeniden kurar.
 
 ## Adım 3: DEMO_CALISTIR.bat
 
@@ -206,7 +221,8 @@ Pencerenin sonundaki `(exit code N)` satırına bakın:
 | `ERROR: no Python 3.12 or newer was found` (KUR, exit code 3) | Python kurulu değil, PATH'e eklenmemiş veya 3.11 ya da daha eski. | Adım 1'i yineleyin; kurulumda "Add python.exe to PATH" işaretli olsun. Gerekirse bilgisayarı yeniden başlatın. |
 | `ERROR: could not create the virtual environment` (KUR, exit code 4) | Python kurulumu eksik. | Python'u python.org kurucusuyla yeniden kurun. |
 | `ERROR: pip install failed` (KUR, exit code 5) | İnternet yok veya PyPI erişimi engelli. | Bağlantıyı denetleyip `KUR.bat` dosyasını yeniden çalıştırın. |
-| `WARNING: pip install of streamlit==1.65.0 failed` (KUR, exit code 6) | Demo paketleri kuruldu, streamlit kurulamadı. Demo ve şekiller çalışır, pano çalışmaz. | Bağlantıyı denetleyip `KUR.bat` dosyasını yeniden çalıştırın (var olan ortamı kullanır, yalnızca eksik olanı kurar). |
+| `WARNING: pip install of streamlit==1.65.0 failed` (KUR, exit code 6) | Demo paketleri kuruldu, streamlit kurulamadı. Demo ve şekiller çalışır, pano çalışmaz. | pip çıktısında `No matching distribution` ya da `Failed building wheel for pyarrow` varsa Python uygun değil: bir alttaki satır. Yoksa bağlantıyı denetleyip `KUR.bat` dosyasını yeniden çalıştırın. |
+| `WARNING: the dashboard packages were NOT installed` ya da `Failed building wheel for pyarrow` / `CMAKE_C_COMPILER not set` (KUR, exit code 6) | `.venv_demo` içindeki Python 64-bit 3.12, 3.13 veya 3.14 değil (örneğin 3.15 ya da 32-bit); pyarrow için hazır paket yok. Demo ve şekiller çalışır, pano çalışmaz. | python.org'dan 64-bit Python 3.13 kurun ("Windows installer (64-bit)"), `KUR.bat` dosyasını yeniden çalıştırın; `.venv_demo` bu Python ile yeniden oluşturulur. |
 | `ERROR: streamlit is not installed` (PANO, exit code 4) | `.venv_demo` var ama streamlit yok (`KUR.bat` 6 ile bitmiş ya da eski bir kurulum). | `KUR.bat` dosyasını yeniden çalıştırın; `(exit code 0)` ile bitmeli. |
 | `Port 8501 is not available` (PANO) | Başka bir pano penceresi zaten çalışıyor ya da başka bir program 8501'i kullanıyor. | Önceki pano penceresini kapatın; ya da `PANO.bat` içinde `8501` geçen iki yeri (`--server.port` ve `URL`) başka bir sayıyla (örn. 8502) değiştirin. |
 | Pano penceresi açık ama tarayıcı açılmadı | Varsayılan tarayıcı başlatılamadı. | Tarayıcıya elle http://127.0.0.1:8501 yazın. |
@@ -245,7 +261,7 @@ Pakette model ağırlıkları, FIOT verisi ve benzetim verisi yoktur; nedenleri
 Aynı adımlar, `.sh` dosyalarıyla. Bir terminal açın, bu klasöre gelin ve:
 
 ```bash
-bash kur.sh             # bir kez; Python 3.12+ ister (python3), .venv_demo oluşturur, üç paketi ve streamlit'i kurar
+bash kur.sh             # bir kez; önce python3.13/3.12/3.14, yoksa python3 (3.12+); .venv_demo oluşturur, üç paketi ve streamlit'i kurar
 bash demo_calistir.sh   # demo; sonda "DEMO PASS sha256=..." ve "RESULT: demo passed (exit code 0)."
 bash pano.sh            # pano; tarayıcıda http://127.0.0.1:8501 (xdg-open / open); durdurmak için Ctrl+C
 bash simulator.sh       # simülatör; HTML dosyasını xdg-open (Linux) / open (macOS) ile açar, yoksa yolunu yazar
@@ -256,4 +272,6 @@ bash sekiller.sh        # şekiller
 yok; `kur.sh` 6 ile bittiyse yeniden çalıştırın). Tarayıcı açılmazsa adresi elle yazın.
 
 Debian/Ubuntu'da `kur.sh` sanal ortam oluşturamazsa `sudo apt install python3-venv`
-gerekir. macOS'ta python.org kurucusu veya Homebrew'daki `python@3.12` ve üstü uygundur.
+gerekir. macOS'ta python.org kurucusu veya Homebrew'daki `python@3.13` uygundur. Pano için
+Python 3.12–3.14 gerekir (pyarrow hazır paketleri); yalnızca daha yeni bir Python varsa
+`kur.sh` streamlit adımını atlar ve 6 ile biter, demo ve şekiller yine çalışır.

@@ -306,7 +306,7 @@ message if Python 3.12 or newer (required by the numpy/scipy pins) or
 
 | Launcher | Does |
 |---|---|
-| `Masaustu/KUR.bat`, `Masaustu/kur.sh` | create `.venv_demo` next to the launcher and `pip install numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2`, then `pip install streamlit==1.65.0` with the three demo pins restated in the same command (so that second step cannot move them) for the dashboard launcher (if only that second install fails: warning, exit code 6; demo and figures still work) |
+| `Masaustu/KUR.bat`, `Masaustu/kur.sh` | create `.venv_demo` next to the launcher and `pip install numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2`, then `pip install --only-binary=:all: streamlit==1.65.0` with the three demo pins restated in the same command (so that second step cannot move them) for the dashboard launcher; the second step needs a 64-bit Python 3.12–3.14 (pyarrow, a streamlit dependency, has prebuilt wheels only for those) and is skipped with a warning on any other Python (if it fails or is skipped: exit code 6; demo and figures still work). The launcher prefers such an interpreter (`py -3.13`/`python3.13` first) when several are installed |
 | `Masaustu/DEMO_CALISTIR.bat`, `Masaustu/demo_calistir.sh` | run `python final_project/demo/run_demo.py` (Section 4) |
 | `Masaustu/SEKILLER.bat`, `Masaustu/sekiller.sh` | run `python final_project/demo/run_demo.py --figures` (Section 5) |
 | `Masaustu/PANO.bat`, `Masaustu/pano.sh` | run `python -m streamlit run final_project/demo/pano_app.py --server.address 127.0.0.1 --server.port 8501` with `.venv_demo` and open http://127.0.0.1:8501 (Section 12); exit 4 with a message pointing to KUR when streamlit is missing |

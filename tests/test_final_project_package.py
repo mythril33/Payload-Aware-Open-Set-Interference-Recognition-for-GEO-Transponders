@@ -898,6 +898,27 @@ def test_install_launchers_and_requirements_agree_on_the_streamlit_pin():
     assert pin in readme, f"final_project/README.md does not name the pin {pin}"
 
 
+def test_install_launchers_only_install_the_dashboard_on_a_python_with_prebuilt_pyarrow_wheels():
+    """pyarrow (streamlit dependency) ships wheels for 64-bit Python 3.12-3.14 only (PyPI, 2026-12-20); on any
+    other Python pip compiles it from source and fails. The installers must (1) define a 3.12..3.14 / 64-bit
+    check, (2) prefer an interpreter that passes it, (3) install the dashboard packages with
+    --only-binary=:all: and (4) skip that step with exit code 6 instead of attempting a build."""
+    for name, preferred in (("KUR.bat", ("py -3.13", "py -3.12", "py -3.14")),
+                            ("kur.sh", ("python3.13", "python3.12", "python3.14"))):
+        text = (MASAUSTU / name).read_bytes().decode("utf-8", errors="replace")
+        assert re.search(r"\(3, 12\) <= sys\.version_info\[:2\] <= \(3, 14\)", text), f"{name}: no 3.12..3.14 check"
+        assert "struct.calcsize(" in text, f"{name}: no 64-bit check"
+        for candidate in preferred:
+            assert candidate in text, f"{name}: does not try {candidate}"
+        pip_lines = [line for line in text.splitlines() if "-m pip install" in line and "PANO_PINS" in line]
+        assert pip_lines and all("--only-binary=:all:" in line for line in pip_lines), \
+            f"{name}: the dashboard pip step may attempt a source build: {pip_lines}"
+        assert "skipping:" in text and "PANO_SKIPPED" in text, f"{name}: no skip path for an unsuitable Python"
+        assert "3.12, 3.13 or 3.14" in text, f"{name}: the WARNING does not name the supported versions"
+    kullanim = (MASAUSTU / "KULLANIM.md").read_text(encoding="utf-8")
+    assert "Failed building wheel for pyarrow" in kullanim and "64-bit Python 3.13" in kullanim
+
+
 def test_make_desktop_bundle_launchers_equal_the_on_disk_launcher_set():
     module = load_module("Masaustu/make_desktop_bundle.py")
     on_disk = {p.name for p in MASAUSTU.iterdir() if p.is_file() and p.suffix in {".bat", ".sh"}}
